@@ -11,7 +11,7 @@
 
   var baseUrl = scriptActual && scriptActual.src
     ? scriptActual.src.replace(/\/[^/?#]*(\?.*)?$/, "/")
-    : "https://radionube-widgets.pages.dev/";
+    : "https://widgets.radionube.online/";
 
   var VISTA_PAGINA = {
     dolar: "argentina.html",
@@ -154,11 +154,31 @@
       });
   }
 
+  function vincularUtmHost(el) {
+    try {
+      var wrap = el.closest ? el.closest(".rn-widget-wrap") : el.parentNode;
+      if (!wrap) return;
+      var link = wrap.querySelector('a[href*="radionube.online"]');
+      if (!link || link.getAttribute("data-rn-utm") === "1") return;
+      link.setAttribute("data-rn-utm", "1");
+      link.addEventListener("mousedown", function () {
+        try {
+          var host = (window.location && window.location.hostname) || "";
+          if (!host) return;
+          var u = new URL(link.href);
+          u.searchParams.set("utm_content", host);
+          link.href = u.toString();
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
   function inicializarTodos() {
     asegurarFuente();
     var nodos = document.querySelectorAll(".rn-widget[data-vista]");
     for (var i = 0; i < nodos.length; i++) {
       montarWidget(nodos[i]);
+      vincularUtmHost(nodos[i]);
     }
   }
 

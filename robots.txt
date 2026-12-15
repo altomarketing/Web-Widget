@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://widgets.radionube.online/sitemap.xml

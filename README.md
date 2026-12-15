@@ -2,7 +2,7 @@
 
 Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) listos para embeber mediante `<iframe>` en cualquier sitio web y desplegar directamente en **Cloudflare Pages**.
 
-🌐 **Demo / Producción:** https://radionube-widgets.pages.dev/
+🌐 **Producción:** https://widgets.radionube.online/
 
 ## Estructura por Secciones
 - `index.html` (**Inicio**): Portada explicativa con acceso a las categorías y CTA a modelos completos.
@@ -10,7 +10,8 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 - `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País) y Próximos Feriados.
 - `deportes.html` (**Deportes**): 6 tarjetas individuales de Fútbol en vivo (Liga Profesional AR, Libertadores, Sudamericana, La Liga, Premier League, Champions League), NBA, Fórmula 1 y Tenis ATP.
 - `cristiano.html` (**Cristiano**): Salmo del Día, Proverbio del Día, Caja de Promesas Bíblicas, Motivo de Oración, Cuenta Regresiva al Próximo Culto y Lectura Bíblica Anual.
-- `css/style.css` y `js/widgets.js`: Estilos y lógica compartida.
+- `css/style.css`, `js/widgets.js` y `embed.js`: Estilos, motor de widgets y cargador embebible por Script (Shadow DOM) o `<iframe>`.
+- `SEO.md`: Directivas obligatorias de atribución SEO (*micro-firma dofollow `RadioNube`*), destinos contextuales hacia `https://www.radionube.online` y estructura de UTMs.
 
 ## Características
 - **Navegación por secciones y anclas:** Barra superior fija con pestañas por sección y accesos rápidos a cada widget (se oculta automáticamente cuando está embebido).

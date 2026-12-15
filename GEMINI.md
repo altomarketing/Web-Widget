@@ -1,7 +1,7 @@
 # Web-Widget — Reglas y Conocimiento del Proyecto
 
 ## Descripción General
-**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, con una portada informativa (`index.html`) y páginas HTML por sección (`generales.html`, `argentina.html`, `deportes.html`, `cristiano.html`) que comparten estilos (`css/style.css`) y lógica (`js/widgets.js`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** (`https://radionube-widgets.pages.dev/`).
+**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, con una portada informativa (`index.html`) y páginas HTML por sección (`generales.html`, `argentina.html`, `deportes.html`, `cristiano.html`) que comparten estilos (`css/style.css`), motor (`js/widgets.js`) y cargador Shadow DOM (`embed.js`), sin PHP, sin dependencias externas y desplegado en **Cloudflare Pages** bajo el dominio canónico **`https://widgets.radionube.online/`**.
 
 ## Flujo de Trabajo (Local primero, Producción con confirmación)
 - **Trabajar siempre en local en esta PC:** Después de cada cambio, levantar o mantener activo un servidor HTTP local (ej. `python3 -m http.server 8090`) y entregar al usuario el enlace local (`http://localhost:8090/`) para que pueda probarlo antes de publicar.
@@ -26,6 +26,10 @@
 4. **APIs gratuitas y resiliencia:**
    - Usar únicamente APIs públicas con CORS abierto y sin API key.
    - Incluir `AbortController` / timeout y respaldo local cuando aplique (como en Salmo y Proverbio del Día con `bolls.life`).
+5. **Directivas SEO y Micro-Firma Obligatoria (`SEO.md`):**
+   - **ANTES de agregar un nuevo widget, modificar los botones de copiado o crear una nueva página de sección, es OBLIGATORIO leer y cumplir `SEO.md`.**
+   - Registrar siempre la clave del nuevo widget en `DESTINO_SEO_WIDGET` (`js/widgets.js`) para que tanto `📋 Copiar Script` como `🖼️ iframe` incluyan en el HTML plano (*Light DOM*) la micro-firma dofollow (`rel="noopener"`) con el isotipo `13×13` (`alt="RadioNube"`) y enlace contextual con UTMs hacia `https://www.radionube.online/...`.
+   - Utilizar siempre `https://widgets.radionube.online/` como dominio público canónico (nunca `radionube-widgets.pages.dev`) y mantener actualizado `sitemap.xml` si se agregan nuevas páginas HTML.
 
 ## Catálogo Actual (28 Widgets en 4 Secciones)
 | Clave (`?vista=`) | Página | Widget | Fuente / API |

@@ -898,3 +898,39 @@ body.modo-embed .seccion-header { display: none; }
   opacity: .92;
   transform: translateY(-1px);
 }
+
+.home-cta-secundario {
+  background: var(--carta-2);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+}
+
+.home-cta-secundario:hover {
+  border-color: var(--acento-borde);
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.footer-catalogo {
+  max-width: 1080px;
+  margin: 28px auto 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linea);
+  text-align: center;
+  font-size: .8rem;
+  color: var(--texto-suave);
+}
+
+.footer-catalogo a {
+  color: var(--acento);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-catalogo a:hover {
+  text-decoration: underline;
+}
+
+body.modo-embed .footer-catalogo {
+  display: none;
+}

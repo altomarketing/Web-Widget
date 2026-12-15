@@ -510,7 +510,55 @@
     }, 2500);
   }
 
-  var dirBase = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
+  var isLocalOrigin = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  var originPublico = isLocalOrigin ? window.location.origin : "https://widgets.radionube.online";
+  var dirBase = originPublico + window.location.pathname.replace(/\/[^/]*$/, "/");
+
+  var DESTINO_SEO_WIDGET = {
+    dolar: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "dolar-simple": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    conversor: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    economia: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    feriados: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    clima: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "clima-5d": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    efemerides: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "futbol-arg": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-libertadores": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-sudamericana": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-laliga": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-premier": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-champions": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    nba: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
+    f1: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
+    tenis: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
+    salmo: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    proverbio: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    promesas: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    oracion: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    culto: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    lectura: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    radio: { path: "/apps", title: "RadioNube - Apps Móviles y Streaming para Radios Online" }
+  };
+
+  function construirFirmaSeoHtml(tipo, medium) {
+    var cfg = DESTINO_SEO_WIDGET[tipo] || {
+      path: "/",
+      title: "RadioNube - Streaming, Apps y Páginas Web para Radios"
+    };
+    var camp = "w_" + String(tipo || "general").replace(/[^a-z0-9_-]/gi, "").toLowerCase();
+    var href = "https://www.radionube.online" + cfg.path +
+      "?utm_source=rn_widgets&amp;utm_medium=" + esc(medium) +
+      "&amp;utm_campaign=" + esc(camp);
+    return (
+      '  <div style="text-align:right;font:500 11px/1.35 system-ui,-apple-system,sans-serif;margin-top:4px;opacity:.72;">\n' +
+      '    <a href="' + href + '" target="_blank" rel="noopener" title="' + esc(cfg.title) + '" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">\n' +
+      '      <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="13" height="13" style="border-radius:3px;vertical-align:middle;">\n' +
+      '      <span>RadioNube</span>\n' +
+      '    </a>\n' +
+      '  </div>'
+    );
+  }
 
   [].forEach.call(root.querySelectorAll(".btn-copiar"), function (btn) {
     var tipo = btn.getAttribute("data-copiar");
@@ -529,7 +577,13 @@
       var attrs = Object.keys(o).map(function (k) {
         return ' data-' + k + '="' + esc(o[k]) + '"';
       }).join("");
-      var codigo = '<div class="rn-widget"' + attrs + '></div>\n<script src="' + dirBase + 'embed.js" async><\/script>';
+      var firma = construirFirmaSeoHtml(tipo, "embed_script");
+      var codigo =
+        '<div class="rn-widget-wrap">\n' +
+        '  <div class="rn-widget"' + attrs + '></div>\n' +
+        firma + '\n' +
+        '</div>\n' +
+        '<script src="' + dirBase + 'embed.js" async><\/script>';
       copiarAlPortapapeles(codigo).then(function () {
         feedbackCopiar(btn, "📋 Copiar Script");
       });
@@ -541,8 +595,8 @@
       Object.keys(o).forEach(function (k) { q.set(k, o[k]); });
       q.set("embed", "1");
 
-      var base = window.location.origin + window.location.pathname;
-      var url = base + "?" + q.toString();
+      var paginaDestino = vistaPagina[o.vista] || window.location.pathname.replace(/^\//, "") || "index.html";
+      var url = dirBase + paginaDestino + "?" + q.toString().replace(/&/g, "&amp;");
       var altos = {
         dolar: "260px", "dolar-simple": "185px", conversor: "260px",
         cripto: "200px", economia: "190px", clima: "155px", "clima-5d": "240px", reloj: "210px",
@@ -556,7 +610,12 @@
         nba: "520px", f1: "340px", tenis: "360px"
       };
       var alto = altos[tipo] || "400px";
-      var codigo = '<iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;" loading="lazy"></iframe>';
+      var firma = construirFirmaSeoHtml(tipo, "embed_iframe");
+      var codigo =
+        '<div class="rn-widget-wrap">\n' +
+        '  <iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;display:block;" loading="lazy" title="Widget en vivo RadioNube"></iframe>\n' +
+        firma + '\n' +
+        '</div>';
 
       copiarAlPortapapeles(codigo).then(function () {
         feedbackCopiar(btnIframe, "🖼️ iframe");
