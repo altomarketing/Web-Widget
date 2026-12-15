@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widgets en Vivo · Deportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar-widgets">
+    <div class="topbar-inner">
+      <div class="topbar-fila">
+        <div class="topbar-marca">⚡ Widgets en Vivo</div>
+        <nav class="nav-secciones" aria-label="Secciones de widgets">
+          <a href="index.html">🏠 Inicio</a>
+          <a href="generales.html">🌐 Generales</a>
+          <a href="argentina.html">🇦🇷 Argentina</a>
+          <a href="deportes.html" class="activo">⚽ Deportes</a>
+          <a href="cristiano.html">✝️ Cristiano</a>
+        </nav>
+      </div>
+      <nav class="nav-anclas" aria-label="Ir a widget">
+        <a href="#widget-futbol-arg">🇦🇷 Liga Profesional</a>
+        <a href="#widget-futbol-libertadores">🏆 Libertadores</a>
+        <a href="#widget-futbol-sudamericana">🏆 Sudamericana</a>
+        <a href="#widget-futbol-laliga">🇪🇸 La Liga</a>
+        <a href="#widget-futbol-premier">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</a>
+        <a href="#widget-futbol-champions">⭐ Champions</a>
+        <a href="#widget-nba">🏀 NBA</a>
+        <a href="#widget-f1">🏎️ Fórmula 1</a>
+        <a href="#widget-tenis">🎾 Tenis ATP</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="seccion-header">
+    <h1>⚽ Widgets de Deportes</h1>
+    <p>Fútbol en vivo por competición, NBA, Fórmula 1 y Tenis ATP listos para embeber.</p>
+  </div>
+
+  <div class="contenedor">
+    <!-- Fútbol: Liga Profesional (AR) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-arg" data-liga="arg.1" data-vista="futbol-arg">
+      <header class="widget-head">
+        <div class="widget-titulo">🇦🇷 Liga Profesional (Argentina)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-arg">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Copa Libertadores -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-libertadores" data-liga="conmebol.libertadores" data-vista="futbol-libertadores">
+      <header class="widget-head">
+        <div class="widget-titulo">🏆 Copa Libertadores</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-libertadores">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Copa Sudamericana -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-sudamericana" data-liga="conmebol.sudamericana" data-vista="futbol-sudamericana">
+      <header class="widget-head">
+        <div class="widget-titulo">🏆 Copa Sudamericana</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-sudamericana">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: La Liga (ES) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-laliga" data-liga="esp.1" data-vista="futbol-laliga">
+      <header class="widget-head">
+        <div class="widget-titulo">🇪🇸 La Liga (España)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-laliga">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Premier League (EN) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-premier" data-liga="eng.1" data-vista="futbol-premier">
+      <header class="widget-head">
+        <div class="widget-titulo">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League (Inglaterra)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-premier">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Champions League -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-champions" data-liga="uefa.champions" data-vista="futbol-champions">
+      <header class="widget-head">
+        <div class="widget-titulo">⭐ UEFA Champions League</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-champions">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deporte No Fútbol 1: NBA -->
+    <section class="widget" id="widget-nba">
+      <header class="widget-head">
+        <div class="widget-titulo">🏀 NBA en Vivo y Posiciones</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="nba">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div id="nba-partidos">
+          <div class="estado">Cargando partidos NBA...</div>
+        </div>
+        <div id="nba-tabla" hidden>
+          <div class="estado">Cargando posiciones NBA...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deporte No Fútbol 2: Fórmula 1 -->
+    <section class="widget" id="widget-f1">
+      <header class="widget-head">
+        <div class="widget-titulo">🏎️ Fórmula 1 · Gran Premio</div>
+        <div class="controles">
+          <span class="widget-meta" id="f1-meta">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="f1">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div id="f1-contenido">
+          <div class="estado">Cargando Fórmula 1...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deporte No Fútbol 3: Tenis ATP -->
+    <section class="widget" id="widget-tenis">
+      <header class="widget-head">
+        <div class="widget-titulo">🎾 Tenis ATP en Vivo</div>
+        <div class="controles">
+          <span class="widget-meta" id="tenis-meta">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="tenis">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div id="tenis-contenido">
+          <div class="estado">Cargando circuito ATP...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/widgets.js"></script>
+</body>
+</html>

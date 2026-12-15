@@ -7,7 +7,8 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 ## Estructura por Secciones
 - `index.html` (**Inicio**): Portada explicativa con acceso a las categorías y CTA a modelos completos.
 - `generales.html` (**Generales**): Criptomonedas, Clima por Ciudad, Reloj Mundial, Efemérides, Frase del Día, Horóscopo y Radio en Vivo.
-- `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País), Próximos Feriados y Fútbol Argentino.
+- `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País) y Próximos Feriados.
+- `deportes.html` (**Deportes**): 6 tarjetas individuales de Fútbol en vivo (Liga Profesional AR, Libertadores, Sudamericana, La Liga, Premier League, Champions League), NBA, Fórmula 1 y Tenis ATP.
 - `cristiano.html` (**Cristiano**): Salmo del Día, Proverbio del Día, Caja de Promesas Bíblicas, Motivo de Oración, Cuenta Regresiva al Próximo Culto y Lectura Bíblica Anual.
 - `css/style.css` y `js/widgets.js`: Estilos y lógica compartida.
 
@@ -18,7 +19,7 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 - **Sin backend / Sin PHP:** Todas las consultas se realizan directo desde el navegador hacia APIs abiertas con CORS habilitado.
 
 ## Parámetros por URL
-- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol`).
+- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol-arg`, `futbol-libertadores`, `futbol-sudamericana`, `futbol-laliga`, `futbol-premier`, `futbol-champions`, `nba`, `f1`, `tenis`).
 - `?embed=1`: Oculta la barra superior, el encabezado de sección y los formularios de configuración.
 - `?tema=oscuro`: Activa el modo oscuro.
 - `?color=%232563EB`: Personaliza el color de acento.

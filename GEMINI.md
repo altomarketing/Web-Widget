@@ -1,7 +1,7 @@
 # Web-Widget — Reglas y Conocimiento del Proyecto
 
 ## Descripción General
-**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, con una portada informativa (`index.html`) y páginas HTML por sección (`generales.html`, `argentina.html`, `cristiano.html`) que comparten estilos (`css/style.css`) y lógica (`js/widgets.js`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** (`https://radionube-widgets.pages.dev/`).
+**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, con una portada informativa (`index.html`) y páginas HTML por sección (`generales.html`, `argentina.html`, `deportes.html`, `cristiano.html`) que comparten estilos (`css/style.css`) y lógica (`js/widgets.js`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** (`https://radionube-widgets.pages.dev/`).
 
 ## Estética y Diseño
 - Basado en la estética de `https://miradio.link/modelos`:
@@ -23,7 +23,7 @@
    - Usar únicamente APIs públicas con CORS abierto y sin API key.
    - Incluir `AbortController` / timeout y respaldo local cuando aplique (como en Salmo y Proverbio del Día con `bolls.life`).
 
-## Catálogo Actual (19 Widgets en 3 Secciones)
+## Catálogo Actual (27 Widgets en 4 Secciones)
 | Clave (`?vista=`) | Página | Widget | Fuente / API |
 |---|---|---|---|
 | `cripto` | `generales.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
@@ -38,7 +38,15 @@
 | `conversor` | `argentina.html` | Conversor USD / EUR ↔ ARS | `dolarapi.com/v1/dolares` y `/cotizaciones/eur` |
 | `economia` | `argentina.html` | Inflación y Riesgo País (AR) | `api.argentinadatos.com/v1/finanzas/indices/` |
 | `feriados` | `argentina.html` | Próximos Feriados (Argentina) | `api.argentinadatos.com/v1/feriados/` |
-| `futbol` | `argentina.html` | Fútbol en Vivo y Posiciones | ESPN `scoreboard` y `standings` |
+| `futbol-arg` | `deportes.html` | Liga Profesional (Argentina) | ESPN `soccer/arg.1` |
+| `futbol-libertadores` | `deportes.html` | Copa Libertadores | ESPN `soccer/conmebol.libertadores` |
+| `futbol-sudamericana` | `deportes.html` | Copa Sudamericana | ESPN `soccer/conmebol.sudamericana` |
+| `futbol-laliga` | `deportes.html` | La Liga (España) | ESPN `soccer/esp.1` |
+| `futbol-premier` | `deportes.html` | Premier League (Inglaterra) | ESPN `soccer/eng.1` |
+| `futbol-champions` | `deportes.html` | UEFA Champions League | ESPN `soccer/uefa.champions` |
+| `nba` | `deportes.html` | NBA en Vivo y Posiciones | ESPN `basketball/nba` |
+| `f1` | `deportes.html` | Fórmula 1 · Gran Premio | ESPN `racing/f1/scoreboard` |
+| `tenis` | `deportes.html` | Tenis ATP en Vivo | ESPN `tennis/atp/scoreboard` |
 | `salmo` | `cristiano.html` | Salmo del Día (RVR1960) | `bolls.life` + respaldo local |
 | `proverbio` | `cristiano.html` | Proverbio del Día (1 al 31) | `bolls.life` + respaldo local |
 | `promesas` | `cristiano.html` | Caja de Promesas Bíblicas | Colección RVR1960 interactiva |

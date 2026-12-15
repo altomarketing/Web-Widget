@@ -14,6 +14,18 @@
   }
 
   var vista = params.get("vista") || "todo";
+  if (vista === "futbol") {
+    var mapaLigaVista = {
+      "arg.1": "futbol-arg",
+      "conmebol.libertadores": "futbol-libertadores",
+      "conmebol.sudamericana": "futbol-sudamericana",
+      "esp.1": "futbol-laliga",
+      "eng.1": "futbol-premier",
+      "uefa.champions": "futbol-champions"
+    };
+    vista = mapaLigaVista[params.get("liga") || "arg.1"] || "futbol-arg";
+  }
+
   var vistasMap = {
     dolar: "widget-dolar",
     "dolar-simple": "widget-dolar-simple",
@@ -33,7 +45,15 @@
     frase: "widget-frase",
     horoscopo: "widget-horoscopo",
     radio: "widget-radio",
-    futbol: "widget-futbol"
+    "futbol-arg": "widget-futbol-arg",
+    "futbol-libertadores": "widget-futbol-libertadores",
+    "futbol-sudamericana": "widget-futbol-sudamericana",
+    "futbol-laliga": "widget-futbol-laliga",
+    "futbol-premier": "widget-futbol-premier",
+    "futbol-champions": "widget-futbol-champions",
+    nba: "widget-nba",
+    f1: "widget-f1",
+    tenis: "widget-tenis"
   };
   var vistaPagina = {
     dolar: "argentina.html",
@@ -41,7 +61,6 @@
     conversor: "argentina.html",
     economia: "argentina.html",
     feriados: "argentina.html",
-    futbol: "argentina.html",
     salmo: "cristiano.html",
     proverbio: "cristiano.html",
     promesas: "cristiano.html",
@@ -54,7 +73,16 @@
     efemerides: "generales.html",
     frase: "generales.html",
     horoscopo: "generales.html",
-    radio: "generales.html"
+    radio: "generales.html",
+    "futbol-arg": "deportes.html",
+    "futbol-libertadores": "deportes.html",
+    "futbol-sudamericana": "deportes.html",
+    "futbol-laliga": "deportes.html",
+    "futbol-premier": "deportes.html",
+    "futbol-champions": "deportes.html",
+    nba: "deportes.html",
+    f1: "deportes.html",
+    tenis: "deportes.html"
   };
 
   if (vista !== "todo") {
@@ -67,12 +95,6 @@
       var el = document.getElementById(vistasMap[k]);
       if (el) el.hidden = vista !== k;
     });
-  }
-
-  var ligaActual = params.get("liga") || "arg.1";
-  var selectLiga = document.getElementById("select-liga");
-  if (selectLiga && [].some.call(selectLiga.options, function (o) { return o.value === ligaActual; })) {
-    selectLiga.value = ligaActual;
   }
 
   function esc(str) {
@@ -221,11 +243,12 @@
     return '<span>Programado</span>';
   }
 
-  function cargarPartidos(liga) {
-    var cont = document.getElementById("futbol-partidos");
+  function cargarPartidos(liga, cont, deporte) {
+    if (!cont) return;
+    var sport = deporte || "soccer";
     cont.innerHTML = '<div class="estado">Cargando partidos...</div>';
 
-    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + encodeURIComponent(liga) + "/scoreboard")
+    fetch("https://site.api.espn.com/apis/site/v2/sports/" + sport + "/" + encodeURIComponent(liga) + "/scoreboard")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         var eventos = (data && data.events) || [];
@@ -271,11 +294,12 @@
     return s && s.displayValue != null ? s.displayValue : "0";
   }
 
-  function cargarTabla(liga) {
-    var cont = document.getElementById("futbol-tabla");
+  function cargarTabla(liga, cont, deporte) {
+    if (!cont) return;
+    var sport = deporte || "soccer";
     cont.innerHTML = '<div class="estado">Cargando tabla de posiciones...</div>';
 
-    fetch("https://site.api.espn.com/apis/v2/sports/soccer/" + encodeURIComponent(liga) + "/standings")
+    fetch("https://site.api.espn.com/apis/v2/sports/" + sport + "/" + encodeURIComponent(liga) + "/standings")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         var grupos = (data && data.children) || [];
@@ -285,16 +309,28 @@
           return;
         }
 
+        var esBasket = sport === "basketball";
         var html = '<div class="grupos-tabla">' + grupos.map(function (g) {
           var entries = ((g.standings && g.standings.entries) || []).slice().sort(function (a, b) {
-            return Number(statVal(a.stats, "rank")) - Number(statVal(b.stats, "rank"));
+            return Number(statVal(a.stats, "rank") || statVal(a.stats, "playoffSeed")) -
+              Number(statVal(b.stats, "rank") || statVal(b.stats, "playoffSeed"));
           });
 
           var filas = entries.map(function (e, idx) {
             var t = e.team || {};
             var logo = t.logos && t.logos[0] && t.logos[0].href
               ? '<img src="' + esc(t.logos[0].href) + '" alt="" loading="lazy">' : "";
-            var pos = statVal(e.stats, "rank") || (idx + 1);
+            var pos = (esBasket ? statVal(e.stats, "playoffSeed") : statVal(e.stats, "rank")) || (idx + 1);
+            if (pos === "0") pos = idx + 1;
+            if (esBasket) {
+              return '<tr>' +
+                '<td>' + esc(pos) + '</td>' +
+                '<td class="col-equipo"><div class="tabla-equipo">' + logo + '<span>' + esc(t.shortDisplayName || t.displayName) + '</span></div></td>' +
+                '<td class="pts">' + esc(statVal(e.stats, "wins")) + '</td>' +
+                '<td>' + esc(statVal(e.stats, "losses")) + '</td>' +
+                '<td>' + esc(statVal(e.stats, "winPercent")) + '</td>' +
+              '</tr>';
+            }
             return '<tr>' +
               '<td>' + esc(pos) + '</td>' +
               '<td class="col-equipo"><div class="tabla-equipo">' + logo + '<span>' + esc(t.shortDisplayName || t.displayName) + '</span></div></td>' +
@@ -307,12 +343,13 @@
             '</tr>';
           }).join("");
 
+          var thead = esBasket
+            ? '<thead><tr><th>#</th><th class="col-equipo">Equipo</th><th>G</th><th>P</th><th>%</th></tr></thead>'
+            : '<thead><tr><th>#</th><th class="col-equipo">Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th></tr></thead>';
+
           return '<div>' +
             (g.name ? '<div class="grupo-titulo">' + esc(g.name) + '</div>' : '') +
-            '<div class="tabla-wrap"><table>' +
-              '<thead><tr><th>#</th><th class="col-equipo">Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th></tr></thead>' +
-              '<tbody>' + filas + '</tbody>' +
-            '</table></div>' +
+            '<div class="tabla-wrap"><table>' + thead + '<tbody>' + filas + '</tbody></table></div>' +
           '</div>';
         }).join("") + '</div>';
 
@@ -323,31 +360,24 @@
       });
   }
 
-  // Tabs de Fútbol
-  var btns = document.querySelectorAll(".tab-btn");
-  var panelPartidos = document.getElementById("futbol-partidos");
-  var panelTabla = document.getElementById("futbol-tabla");
-
-  [].forEach.call(btns, function (btn) {
-    btn.addEventListener("click", function () {
-      [].forEach.call(btns, function (b) { b.classList.remove("activo"); });
-      btn.classList.add("activo");
-      var tab = btn.getAttribute("data-tab");
-      if (tab === "tabla") {
-        panelPartidos.hidden = true;
-        panelTabla.hidden = false;
-      } else {
-        panelPartidos.hidden = false;
-        panelTabla.hidden = true;
-      }
-    });
-  });
-
-  if (selectLiga) {
-    selectLiga.addEventListener("change", function () {
-      ligaActual = selectLiga.value;
-      cargarPartidos(ligaActual);
-      cargarTabla(ligaActual);
+  function inicializarTabsWidget(widgetEl) {
+    if (!widgetEl) return;
+    var btns = widgetEl.querySelectorAll(".tab-btn");
+    var panelPartidos = widgetEl.querySelector(".futbol-partidos") || widgetEl.querySelector("#nba-partidos");
+    var panelTabla = widgetEl.querySelector(".futbol-tabla") || widgetEl.querySelector("#nba-tabla");
+    [].forEach.call(btns, function (btn) {
+      btn.addEventListener("click", function () {
+        [].forEach.call(btns, function (b) { b.classList.remove("activo"); });
+        btn.classList.add("activo");
+        var tab = btn.getAttribute("data-tab");
+        if (tab === "tabla") {
+          if (panelPartidos) panelPartidos.hidden = true;
+          if (panelTabla) panelTabla.hidden = false;
+        } else {
+          if (panelPartidos) panelPartidos.hidden = false;
+          if (panelTabla) panelTabla.hidden = true;
+        }
+      });
     });
   }
 
@@ -402,7 +432,11 @@
         efemerides: "360px", feriados: "340px", salmo: "230px",
         proverbio: "230px", promesas: "240px", oracion: "230px",
         culto: "210px", lectura: "220px", frase: "210px",
-        horoscopo: "310px", radio: "180px", futbol: "560px"
+        horoscopo: "310px", radio: "180px",
+        "futbol-arg": "520px", "futbol-libertadores": "520px",
+        "futbol-sudamericana": "520px", "futbol-laliga": "520px",
+        "futbol-premier": "520px", "futbol-champions": "520px",
+        nba: "520px", f1: "340px", tenis: "360px"
       };
       var alto = altos[tipo] || "400px";
       var codigo = '<iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;" loading="lazy"></iframe>';
@@ -1175,8 +1209,119 @@
   if (document.getElementById("widget-frase")) cargarFrase();
   if (document.getElementById("widget-horoscopo")) cargarHoroscopo(signoActual);
   if (document.getElementById("widget-radio")) cargarRadio(radioSlugActual);
-  if (document.getElementById("widget-futbol") && (vista === "todo" || vista === "futbol")) {
-    cargarPartidos(ligaActual);
-    cargarTabla(ligaActual);
+  // ===== Fórmula 1 (ESPN) =====
+  function cargarF1() {
+    if (vista !== "todo" && vista !== "f1") return;
+    var cont = document.getElementById("f1-contenido");
+    var meta = document.getElementById("f1-meta");
+    if (!cont) return;
+
+    fetch("https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var ev = data && data.events && data.events[0];
+        if (!ev) {
+          cont.innerHTML = '<div class="estado">Sin Gran Premio activo en este momento.</div>';
+          return;
+        }
+        var circuito = ev.circuit && ev.circuit.fullName ? ev.circuit.fullName : "";
+        var estado = textoEstado(ev.status, ev.date);
+        if (meta) meta.textContent = estado;
+
+        var comps = ev.competitions || [];
+        var carrera = comps[comps.length - 1] || {};
+        var pilotos = (carrera.competitors || []).slice().sort(function (a, b) {
+          return Number(a.order || 99) - Number(b.order || 99);
+        }).slice(0, 6);
+
+        var filas = pilotos.map(function (p, i) {
+          var ath = p.athlete || {};
+          return '<div class="equipo-fila">' +
+            '<div class="equipo-info"><strong>' + (p.order || (i + 1)) + '°</strong><span class="equipo-nombre">' + esc(ath.displayName || "Piloto") + '</span></div>' +
+            '<span class="widget-meta">' + esc(ath.flag && ath.flag.alt ? ath.flag.alt : "") + '</span>' +
+          '</div>';
+        }).join("");
+
+        cont.innerHTML =
+          '<div class="horo-card">' +
+            '<div class="dolar-nombre" style="margin-bottom:4px;">🏁 ' + esc(ev.name || "Gran Premio") + '</div>' +
+            (circuito ? '<div class="widget-meta" style="margin-bottom:10px;">📍 ' + esc(circuito) + '</div>' : '') +
+            (filas || '<div class="estado">Clasificación aún no disponible.</div>') +
+          '</div>';
+      })
+      .catch(function () {
+        if (meta) meta.textContent = "";
+        cont.innerHTML = '<div class="estado">No se pudo cargar Fórmula 1.</div>';
+      });
   }
+
+  // ===== Tenis ATP (ESPN) =====
+  function cargarTenis() {
+    if (vista !== "todo" && vista !== "tenis") return;
+    var cont = document.getElementById("tenis-contenido");
+    var meta = document.getElementById("tenis-meta");
+    if (!cont) return;
+
+    fetch("https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var ev = data && data.events && data.events[0];
+        if (!ev) {
+          cont.innerHTML = '<div class="estado">Sin torneos ATP disponibles ahora.</div>';
+          return;
+        }
+        if (meta) meta.textContent = ev.name || "ATP Tour";
+        var grupos = ev.groupings || [];
+        var partidos = [];
+        grupos.forEach(function (g) {
+          (g.competitions || []).forEach(function (c) { partidos.push(c); });
+        });
+        partidos = partidos.slice(0, 6);
+
+        if (!partidos.length) {
+          cont.innerHTML = '<div class="estado">No hay partidos programados en este torneo.</div>';
+          return;
+        }
+
+        cont.innerHTML = '<div class="grilla-partidos">' + partidos.map(function (c) {
+          var cs = c.competitors || [];
+          var est = textoEstado(c.status, c.date);
+          var filas = cs.slice(0, 2).map(function (p) {
+            var nombre = (p.athlete && p.athlete.displayName) || "Jugador";
+            var cls = p.winner ? "equipo-nombre ganador" : "equipo-nombre";
+            var sets = (p.linescores || []).map(function (s) { return s.value; }).join(" ");
+            return '<div class="equipo-fila">' +
+              '<div class="equipo-info"><span class="' + cls + '">' + esc(nombre) + '</span></div>' +
+              '<span class="equipo-gol">' + esc(sets || "-") + '</span>' +
+            '</div>';
+          }).join("");
+          return '<article class="partido"><div class="partido-estado">' + est + '</div>' + filas + '</article>';
+        }).join("") + '</div>';
+      })
+      .catch(function () {
+        if (meta) meta.textContent = "";
+        cont.innerHTML = '<div class="estado">No se pudo cargar Tenis ATP.</div>';
+      });
+  }
+
+  [].forEach.call(document.querySelectorAll(".widget-futbol-liga"), function (w) {
+    inicializarTabsWidget(w);
+    var wVista = w.getAttribute("data-vista");
+    var wLiga = w.getAttribute("data-liga");
+    if (wLiga && (vista === "todo" || vista === wVista)) {
+      cargarPartidos(wLiga, w.querySelector(".futbol-partidos"), "soccer");
+      cargarTabla(wLiga, w.querySelector(".futbol-tabla"), "soccer");
+    }
+  });
+
+  var widgetNba = document.getElementById("widget-nba");
+  if (widgetNba) {
+    inicializarTabsWidget(widgetNba);
+    if (vista === "todo" || vista === "nba") {
+      cargarPartidos("nba", document.getElementById("nba-partidos"), "basketball");
+      cargarTabla("nba", document.getElementById("nba-tabla"), "basketball");
+    }
+  }
+  if (document.getElementById("widget-f1")) cargarF1();
+  if (document.getElementById("widget-tenis")) cargarTenis();
 })();
