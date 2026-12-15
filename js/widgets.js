@@ -48,13 +48,13 @@
     oracion: "cristiano.html",
     culto: "cristiano.html",
     lectura: "cristiano.html",
-    cripto: "index.html",
-    clima: "index.html",
-    reloj: "index.html",
-    efemerides: "index.html",
-    frase: "index.html",
-    horoscopo: "index.html",
-    radio: "index.html"
+    cripto: "generales.html",
+    clima: "generales.html",
+    reloj: "generales.html",
+    efemerides: "generales.html",
+    frase: "generales.html",
+    horoscopo: "generales.html",
+    radio: "generales.html"
   };
 
   if (vista !== "todo") {

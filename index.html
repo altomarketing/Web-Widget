@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Widgets en Vivo · Generales</title>
+  <title>Widgets en Vivo · Catálogo Gratuito</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,160 +13,50 @@
   <header class="topbar-widgets">
     <div class="topbar-inner">
       <div class="topbar-fila">
-        <div class="topbar-marca">⚡ Widgets en Vivo</div>
+        <a href="index.html" class="topbar-marca" style="text-decoration:none;color:inherit;">⚡ Widgets en Vivo</a>
         <nav class="nav-secciones" aria-label="Secciones de widgets">
-          <a href="index.html" class="activo">🌐 Generales</a>
+          <a href="index.html" class="activo">🏠 Inicio</a>
+          <a href="generales.html">🌐 Generales</a>
           <a href="argentina.html">🇦🇷 Argentina</a>
           <a href="cristiano.html">✝️ Cristiano</a>
         </nav>
       </div>
-      <nav class="nav-anclas" aria-label="Ir a widget">
-        <a href="#widget-cripto">₿ Cripto</a>
-        <a href="#widget-clima">🌤️ Clima</a>
-        <a href="#widget-reloj">🕒 Reloj</a>
-        <a href="#widget-efemerides">📅 Efemérides</a>
-        <a href="#widget-frase">💬 Frase</a>
-        <a href="#widget-horoscopo">✨ Horóscopo</a>
-        <a href="#widget-radio">📻 Radio</a>
-      </nav>
     </div>
   </header>
 
-  <div class="seccion-header">
-    <h1>🌐 Widgets Generales</h1>
-    <p>Criptomonedas, clima, reloj mundial, efemérides, frases, horóscopo y radio en vivo.</p>
-  </div>
+  <main class="contenedor home-contenedor">
+    <nav class="home-botones" aria-label="Elegir categoría de widgets">
+      <a href="generales.html" class="home-btn home-btn-primario">🌐 Widgets Generales</a>
+      <a href="argentina.html" class="home-btn">🇦🇷 Argentina</a>
+      <a href="cristiano.html" class="home-btn">✝️ Cristiano</a>
+    </nav>
 
-  <div class="contenedor">
-    <section class="widget" id="widget-cripto">
-      <header class="widget-head">
-        <div class="widget-titulo">₿ Criptomonedas en Vivo</div>
-        <div class="controles">
-          <span class="widget-meta" id="cripto-fecha">Actualizando...</span>
-          <button type="button" class="btn-copiar" data-copiar="cripto">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body">
-        <div class="grilla-dolar" id="cripto-contenido">
-          <div class="estado">Cargando criptomonedas...</div>
-        </div>
-      </div>
+    <section class="widget home-card">
+      <h2 class="home-titulo">¿Qué es esto?</h2>
+      <p class="home-texto">
+        Estos son widgets en vivo que usted puede copiar y pegar en su página web. Incluyen información actualizada automáticamente como cotizaciones, clima, reloj mundial, feriados, fútbol, contenidos cristianos y más, listos para integrarse sin instalar nada.
+      </p>
     </section>
 
-
-    <section class="widget" id="widget-clima">
-      <header class="widget-head">
-        <div class="widget-titulo">🌤️ Clima en Vivo</div>
-        <div class="controles">
-          <span class="widget-meta" id="clima-meta"></span>
-          <button type="button" class="btn-copiar" data-copiar="clima">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body">
-        <form class="clima-form" id="form-clima">
-          <input type="text" id="input-ciudad" placeholder="Escribí una ciudad (ej: Buenos Aires, Londres, Córdoba)" required>
-          <button type="submit">Generar widget</button>
-        </form>
-        <div class="clima-preview" id="clima-resultado">
-          <div class="estado">Cargando clima...</div>
-        </div>
-      </div>
+    <section class="widget home-card">
+      <h2 class="home-titulo">¿Cómo funciona? ¿Cuánto vale?</h2>
+      <p class="home-texto">
+        <strong>Es totalmente sin cargo.</strong> Solo elija una de las secciones de arriba, mire el widget que le gusta y haga clic en el botón <strong>📋 Copiar código</strong> que se encuentra a la derecha. Luego pegue ese código en su página web y quedará funcionando al instante.
+      </p>
     </section>
 
-
-    <section class="widget" id="widget-reloj">
-      <header class="widget-head">
-        <div class="widget-titulo">🕒 Reloj Mundial por Ciudad</div>
-        <div class="controles">
-          <button type="button" class="btn-copiar" data-copiar="reloj">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body">
-        <form class="clima-form" id="form-reloj">
-          <input type="text" id="input-reloj-ciudad" placeholder="Escribí una ciudad (ej: Londres, Miami, Buenos Aires)" required>
-          <button type="submit">Generar reloj</button>
-        </form>
-        <div id="reloj-resultado">
-          <div class="estado">Cargando hora local...</div>
-        </div>
+    <section class="widget home-card">
+      <h2 class="home-titulo">¿Y si mi web no me lo permite o no tengo página web?</h2>
+      <p class="home-texto">
+        Si su plataforma actual no le permite insertar códigos HTML o todavía no cuenta con un sitio propio, tenemos soluciones listas para publicar con todo integrado.
+      </p>
+      <div class="home-cta-wrap">
+        <a href="https://miradio.link/modelos" target="_blank" rel="noopener noreferrer" class="home-cta">
+          Puede ver nuestros modelos para radios o portales de noticias →
+        </a>
       </div>
     </section>
-
-
-    <section class="widget" id="widget-efemerides">
-      <header class="widget-head">
-        <div class="widget-titulo">📅 Efemérides Latinas</div>
-        <div class="controles">
-          <span class="widget-meta" id="efem-fecha"></span>
-          <button type="button" class="btn-copiar" data-copiar="efemerides">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body" id="efem-contenido">
-        <div class="estado">Cargando efemérides...</div>
-      </div>
-    </section>
-
-
-    <section class="widget" id="widget-frase">
-      <header class="widget-head">
-        <div class="widget-titulo">💬 Frase del Día</div>
-        <div class="controles">
-          <span class="widget-meta" id="frase-fecha"></span>
-          <button type="button" class="btn-copiar" data-copiar="frase">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body" id="frase-contenido">
-        <div class="estado">Cargando frase...</div>
-      </div>
-    </section>
-
-
-    <section class="widget" id="widget-horoscopo">
-      <header class="widget-head">
-        <div class="widget-titulo">✨ Horóscopo del Día</div>
-        <div class="controles">
-          <select id="select-signo" aria-label="Seleccionar signo">
-            <option value="aries">♈ Aries</option>
-            <option value="tauro">♉ Tauro</option>
-            <option value="geminis">♊ Géminis</option>
-            <option value="cancer">♋ Cáncer</option>
-            <option value="leo">♌ Leo</option>
-            <option value="virgo">♍ Virgo</option>
-            <option value="libra">♎ Libra</option>
-            <option value="escorpio">♏ Escorpio</option>
-            <option value="sagitario">♐ Sagitario</option>
-            <option value="capricornio">♑ Capricornio</option>
-            <option value="acuario">♒ Acuario</option>
-            <option value="piscis">♓ Piscis</option>
-          </select>
-          <button type="button" class="btn-copiar" data-copiar="horoscopo">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body" id="horoscopo-contenido">
-        <div class="estado">Cargando horóscopo...</div>
-      </div>
-    </section>
-
-
-    <section class="widget" id="widget-radio">
-      <header class="widget-head">
-        <div class="widget-titulo">📻 Mini-Widget "Sonando Ahora" (RadioNube)</div>
-        <div class="controles">
-          <button type="button" class="btn-copiar" data-copiar="radio">📋 Copiar código</button>
-        </div>
-      </header>
-      <div class="widget-body">
-        <form class="clima-form" id="form-radio">
-          <input type="text" id="input-slug" placeholder="Slug de la radio (ej: radiomax, kissmeradio, miradiofiesta)" required>
-          <button type="submit">Cargar radio</button>
-        </form>
-        <div id="radio-resultado">
-          <div class="estado">Cargando radio...</div>
-        </div>
-      </div>
-    </section>
-
-  </div>
+  </main>
 
   <script src="js/widgets.js"></script>
 </body>

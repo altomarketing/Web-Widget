@@ -5,7 +5,8 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 🌐 **Demo / Producción:** https://radionube-widgets.pages.dev/
 
 ## Estructura por Secciones
-- `index.html` (**Generales**): Criptomonedas, Clima por Ciudad, Reloj Mundial, Efemérides, Frase del Día, Horóscopo y Radio en Vivo.
+- `index.html` (**Inicio**): Portada explicativa con acceso a las categorías y CTA a modelos completos.
+- `generales.html` (**Generales**): Criptomonedas, Clima por Ciudad, Reloj Mundial, Efemérides, Frase del Día, Horóscopo y Radio en Vivo.
 - `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País), Próximos Feriados y Fútbol Argentino.
 - `cristiano.html` (**Cristiano**): Salmo del Día, Proverbio del Día, Caja de Promesas Bíblicas, Motivo de Oración, Cuenta Regresiva al Próximo Culto y Lectura Bíblica Anual.
 - `css/style.css` y `js/widgets.js`: Estilos y lógica compartida.
