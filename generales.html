@@ -25,6 +25,7 @@
       <nav class="nav-anclas" aria-label="Ir a widget">
         <a href="#widget-cripto">₿ Cripto</a>
         <a href="#widget-clima">🌤️ Clima</a>
+        <a href="#widget-clima-5d">📅 Clima 5 días</a>
         <a href="#widget-reloj">🕒 Reloj</a>
         <a href="#widget-efemerides">📅 Efemérides</a>
         <a href="#widget-frase">💬 Frase</a>
@@ -71,6 +72,26 @@
         </form>
         <div class="clima-preview" id="clima-resultado">
           <div class="estado">Cargando clima...</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-clima-5d">
+      <header class="widget-head">
+        <div class="widget-titulo">📅 Clima Próximos 5 Días</div>
+        <div class="controles">
+          <span class="widget-meta" id="clima5d-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="clima-5d">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-clima-5d">
+          <input type="text" id="input-ciudad-5d" placeholder="Escribí una ciudad (ej: Buenos Aires, Madrid, Miami)" required>
+          <button type="submit">Ver pronóstico</button>
+        </form>
+        <div class="grilla-dolar" id="clima5d-resultado">
+          <div class="estado">Cargando pronóstico de 5 días...</div>
         </div>
       </div>
     </section>

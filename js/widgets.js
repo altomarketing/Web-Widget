@@ -1,19 +1,31 @@
 (function () {
   "use strict";
 
-  var params = new URLSearchParams(window.location.search);
-  var tema = params.get("tema");
-  if (tema === "oscuro") {
-    document.documentElement.setAttribute("data-theme", "oscuro");
-  }
+  function init(root, opts) {
+    root = root || document;
+    opts = opts || null;
+    var isDoc = (root === document);
+    var params = new URLSearchParams(window.location.search);
+    function getOpt(k) {
+      if (opts && opts[k] != null && opts[k] !== "") return String(opts[k]);
+      return isDoc ? params.get(k) : null;
+    }
 
-  var color = params.get("color");
-  if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) {
-    document.documentElement.style.setProperty("--acento", color);
-    document.documentElement.style.setProperty("--acento-grad", color);
-  }
+    var scopeEl = isDoc ? document.documentElement : (root.querySelector(".rn-scope") || root.host);
+    var embedEl = isDoc ? document.body : scopeEl;
 
-  var vista = params.get("vista") || "todo";
+    var tema = getOpt("tema");
+    if (tema === "oscuro" && scopeEl) {
+      scopeEl.setAttribute("data-theme", "oscuro");
+    }
+
+    var color = getOpt("color");
+    if (color && /^#[0-9a-fA-F]{3,8}$/.test(color) && scopeEl) {
+      scopeEl.style.setProperty("--acento", color);
+      scopeEl.style.setProperty("--acento-grad", color);
+    }
+
+    var vista = getOpt("vista") || "todo";
   if (vista === "futbol") {
     var mapaLigaVista = {
       "arg.1": "futbol-arg",
@@ -23,7 +35,7 @@
       "eng.1": "futbol-premier",
       "uefa.champions": "futbol-champions"
     };
-    vista = mapaLigaVista[params.get("liga") || "arg.1"] || "futbol-arg";
+    vista = mapaLigaVista[getOpt("liga") || "arg.1"] || "futbol-arg";
   }
 
   var vistasMap = {
@@ -33,6 +45,7 @@
     cripto: "widget-cripto",
     economia: "widget-economia",
     clima: "widget-clima",
+    "clima-5d": "widget-clima-5d",
     reloj: "widget-reloj",
     efemerides: "widget-efemerides",
     feriados: "widget-feriados",
@@ -69,6 +82,7 @@
     lectura: "cristiano.html",
     cripto: "generales.html",
     clima: "generales.html",
+    "clima-5d": "generales.html",
     reloj: "generales.html",
     efemerides: "generales.html",
     frase: "generales.html",
@@ -87,12 +101,12 @@
 
   if (vista !== "todo") {
     var targetId = vistasMap[vista];
-    if (targetId && !document.getElementById(targetId) && vistaPagina[vista]) {
+    if (isDoc && targetId && !root.getElementById(targetId) && vistaPagina[vista]) {
       window.location.replace(vistaPagina[vista] + window.location.search);
       return;
     }
     Object.keys(vistasMap).forEach(function (k) {
-      var el = document.getElementById(vistasMap[k]);
+      var el = root.getElementById(vistasMap[k]);
       if (el) el.hidden = vista !== k;
     });
   }
@@ -122,10 +136,10 @@
 
   function cargarDolar() {
     if (vista !== "todo" && vista !== "dolar" && vista !== "dolar-simple") return;
-    var cont = document.getElementById("dolar-contenido");
-    var meta = document.getElementById("dolar-fecha");
-    var contSimple = document.getElementById("dolar-simple-contenido");
-    var metaSimple = document.getElementById("dolar-simple-fecha");
+    var cont = root.getElementById("dolar-contenido");
+    var meta = root.getElementById("dolar-fecha");
+    var contSimple = root.getElementById("dolar-simple-contenido");
+    var metaSimple = root.getElementById("dolar-simple-fecha");
 
     fetch("https://dolarapi.com/v1/dolares")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -158,8 +172,8 @@
   }
 
   // ===== Clima por Ciudad (Estilo Facilweb) =====
-  var ciudadActual = params.get("ciudad") || "Buenos Aires";
-  var inputCiudad = document.getElementById("input-ciudad");
+  var ciudadActual = getOpt("ciudad") || "Buenos Aires";
+  var inputCiudad = root.getElementById("input-ciudad");
   if (inputCiudad) inputCiudad.value = ciudadActual;
 
   function iconoClima(code, isDay) {
@@ -179,8 +193,8 @@
     var q = String(nombre || "").trim();
     if (!q) return;
 
-    var cont = document.getElementById("clima-resultado");
-    var meta = document.getElementById("clima-meta");
+    var cont = root.getElementById("clima-resultado");
+    var meta = root.getElementById("clima-meta");
     cont.innerHTML = '<div class="estado">Buscando clima de ' + esc(q) + '...</div>';
 
     fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
@@ -218,11 +232,75 @@
       });
   }
 
-  var formClima = document.getElementById("form-clima");
+  var formClima = root.getElementById("form-clima");
   if (formClima) {
     formClima.addEventListener("submit", function (e) {
       e.preventDefault();
       cargarClimaCiudad(inputCiudad.value);
+    });
+  }
+
+  // ===== Clima Próximos 5 Días =====
+  var clima5dCiudadActual = getOpt("ciudad") || "Buenos Aires";
+  var inputCiudad5d = root.getElementById("input-ciudad-5d");
+  if (inputCiudad5d) inputCiudad5d.value = clima5dCiudadActual;
+
+  function cargarClima5Dias(nombre) {
+    if (vista !== "todo" && vista !== "clima-5d") return;
+    var q = String(nombre || "").trim();
+    if (!q) return;
+
+    var cont = root.getElementById("clima5d-resultado");
+    var meta = root.getElementById("clima5d-meta");
+    if (!cont) return;
+    cont.innerHTML = '<div class="estado">Buscando pronóstico de ' + esc(q) + '...</div>';
+
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (geo) {
+        var lugar = geo && geo.results && geo.results[0];
+        if (!lugar) throw new Error("NO_FOUND");
+        clima5dCiudadActual = lugar.name || q;
+        if (meta) meta.textContent = [lugar.name, lugar.country].filter(Boolean).join(", ");
+
+        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lugar.latitude) +
+          "&longitude=" + encodeURIComponent(lugar.longitude) +
+          "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto")
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (clima) {
+            var d = clima && clima.daily;
+            if (!d || !Array.isArray(d.time) || !d.time.length) throw new Error("Sin datos");
+
+            cont.innerHTML = d.time.map(function (fechaStr, idx) {
+              var f = new Date(fechaStr + "T12:00:00");
+              var diaLabel = idx === 0 ? "Hoy" : f.toLocaleDateString("es-AR", { weekday: "short", day: "numeric" });
+              var ico = iconoClima(d.weather_code[idx], true);
+              var tMax = Math.round(d.temperature_2m_max[idx]);
+              var tMin = Math.round(d.temperature_2m_min[idx]);
+              var lluvia = d.precipitation_probability_max && d.precipitation_probability_max[idx];
+              return '<div class="dolar-card">' +
+                '<div class="dolar-nombre" style="text-transform:capitalize;">' + esc(ico + " " + diaLabel) + '</div>' +
+                '<div class="dolar-valores">' +
+                  '<div class="dolar-col"><span>Mín / Máx</span><strong>' + tMin + '° / ' + tMax + '°</strong></div>' +
+                  (lluvia != null ? '<div class="dolar-col"><span>Lluvia</span><strong>💧 ' + lluvia + '%</strong></div>' : '') +
+                '</div>' +
+              '</div>';
+            }).join("");
+          });
+      })
+      .catch(function (err) {
+        if (meta) meta.textContent = "";
+        cont.innerHTML = err && err.message === "NO_FOUND"
+          ? '<div class="estado">No encontramos esa ciudad. Probá con otro nombre (ej: Buenos Aires, Madrid).</div>'
+          : '<div class="estado">No se pudo cargar el pronóstico de 5 días.</div>';
+      });
+  }
+
+  var formClima5d = root.getElementById("form-clima-5d");
+  if (formClima5d) {
+    formClima5d.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cargarClima5Dias(inputCiudad5d.value);
     });
   }
 
@@ -382,8 +460,8 @@
   }
 
   // Ocultar botones de copiar si ya está embebido en un iframe
-  if (params.get("embed") === "1" || window.self !== window.top) {
-    document.body.classList.add("modo-embed");
+  if ((opts && opts.embed) || (isDoc && (params.get("embed") === "1" || window.self !== window.top))) {
+    if (embedEl) embedEl.classList.add("modo-embed");
   }
 
   function copiarAlPortapapeles(texto) {
@@ -405,30 +483,69 @@
     return Promise.resolve();
   }
 
-  [].forEach.call(document.querySelectorAll(".btn-copiar"), function (btn) {
+  function construirOpciones(tipo) {
+    var o = { vista: tipo };
+    if (tipo === "futbol") o.liga = ligaActual;
+    if (tipo === "clima") o.ciudad = ciudadActual;
+    if (tipo === "clima-5d") o.ciudad = clima5dCiudadActual;
+    if (tipo === "reloj") o.ciudad = relojCiudadActual;
+    if (tipo === "horoscopo") o.signo = signoActual;
+    if (tipo === "radio") o.slug = radioSlugActual;
+    if (tipo === "culto") {
+      o.titulo = cultoTituloActual;
+      o.dia = String(cultoDiaActual);
+      o.hora = cultoHoraActual;
+    }
+    if (tema === "oscuro") o.tema = "oscuro";
+    if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) o.color = color;
+    return o;
+  }
+
+  function feedbackCopiar(btn, textoOriginal) {
+    btn.classList.add("copiado");
+    btn.textContent = "✅ ¡Copiado!";
+    setTimeout(function () {
+      btn.classList.remove("copiado");
+      btn.textContent = textoOriginal;
+    }, 2500);
+  }
+
+  var dirBase = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
+
+  [].forEach.call(root.querySelectorAll(".btn-copiar"), function (btn) {
+    var tipo = btn.getAttribute("data-copiar");
+    btn.textContent = "📋 Copiar Script";
+    btn.title = "Recomendado: altura automática fluida sin scroll";
+
+    var btnIframe = document.createElement("button");
+    btnIframe.type = "button";
+    btnIframe.className = "btn-copiar";
+    btnIframe.textContent = "🖼️ iframe";
+    btnIframe.title = "Alternativa clásica compatible con cualquier editor";
+    if (btn.parentNode) btn.parentNode.insertBefore(btnIframe, btn.nextSibling);
+
     btn.addEventListener("click", function () {
-      var tipo = btn.getAttribute("data-copiar");
+      var o = construirOpciones(tipo);
+      var attrs = Object.keys(o).map(function (k) {
+        return ' data-' + k + '="' + esc(o[k]) + '"';
+      }).join("");
+      var codigo = '<div class="rn-widget"' + attrs + '></div>\n<script src="' + dirBase + 'embed.js" async><\/script>';
+      copiarAlPortapapeles(codigo).then(function () {
+        feedbackCopiar(btn, "📋 Copiar Script");
+      });
+    });
+
+    btnIframe.addEventListener("click", function () {
+      var o = construirOpciones(tipo);
       var q = new URLSearchParams();
-      q.set("vista", tipo);
-      if (tipo === "futbol") q.set("liga", ligaActual);
-      if (tipo === "clima") q.set("ciudad", ciudadActual);
-      if (tipo === "reloj") q.set("ciudad", relojCiudadActual);
-      if (tipo === "horoscopo") q.set("signo", signoActual);
-      if (tipo === "radio") q.set("slug", radioSlugActual);
-      if (tipo === "culto") {
-        q.set("titulo", cultoTituloActual);
-        q.set("dia", String(cultoDiaActual));
-        q.set("hora", cultoHoraActual);
-      }
-      if (tema === "oscuro") q.set("tema", "oscuro");
-      if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) q.set("color", color);
+      Object.keys(o).forEach(function (k) { q.set(k, o[k]); });
       q.set("embed", "1");
 
       var base = window.location.origin + window.location.pathname;
       var url = base + "?" + q.toString();
       var altos = {
         dolar: "260px", "dolar-simple": "185px", conversor: "260px",
-        cripto: "200px", economia: "190px", clima: "155px", reloj: "210px",
+        cripto: "200px", economia: "190px", clima: "155px", "clima-5d": "240px", reloj: "210px",
         efemerides: "360px", feriados: "340px", salmo: "230px",
         proverbio: "230px", promesas: "240px", oracion: "230px",
         culto: "210px", lectura: "220px", frase: "210px",
@@ -442,12 +559,7 @@
       var codigo = '<iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;" loading="lazy"></iframe>';
 
       copiarAlPortapapeles(codigo).then(function () {
-        btn.classList.add("copiado");
-        btn.textContent = "✅ ¡Copiado!";
-        setTimeout(function () {
-          btn.classList.remove("copiado");
-          btn.textContent = "📋 Copiar código";
-        }, 2500);
+        feedbackCopiar(btnIframe, "🖼️ iframe");
       });
     });
   });
@@ -492,8 +604,8 @@
 
   function cargarSalmo() {
     if (vista !== "todo" && vista !== "salmo") return;
-    var cont = document.getElementById("salmo-contenido");
-    var meta = document.getElementById("salmo-fecha");
+    var cont = root.getElementById("salmo-contenido");
+    var meta = root.getElementById("salmo-fecha");
     var hoy = new Date();
     meta.textContent = hoy.toLocaleDateString("es-AR", { day: "numeric", month: "long" });
 
@@ -525,8 +637,8 @@
   }
 
   // ===== Horóscopo del Día =====
-  var signoActual = params.get("signo") || "aries";
-  var selectSigno = document.getElementById("select-signo");
+  var signoActual = getOpt("signo") || "aries";
+  var selectSigno = root.getElementById("select-signo");
   if (selectSigno) {
     if ([].some.call(selectSigno.options, function (o) { return o.value === signoActual; })) {
       selectSigno.value = signoActual;
@@ -580,7 +692,7 @@
 
   function cargarHoroscopo(signo) {
     if (vista !== "todo" && vista !== "horoscopo") return;
-    var cont = document.getElementById("horoscopo-contenido");
+    var cont = root.getElementById("horoscopo-contenido");
     var hoyStr = new Date().toISOString().slice(0, 10);
     var seed = hashTexto(signo + "_" + hoyStr);
 
@@ -618,9 +730,9 @@
 
   function pintarConversor() {
     if (vista !== "todo" && vista !== "conversor") return;
-    var cont = document.getElementById("conversor-contenido");
-    var monto = parseFloat(document.getElementById("conv-monto").value);
-    var modo = document.getElementById("conv-modo").value;
+    var cont = root.getElementById("conversor-contenido");
+    var monto = parseFloat(root.getElementById("conv-monto").value);
+    var modo = root.getElementById("conv-modo").value;
     if (isNaN(monto) || monto < 0) monto = 0;
 
     if (!tasasConv.dolares.length && !tasasConv.euro) return;
@@ -662,16 +774,16 @@
     });
   }
 
-  var convMonto = document.getElementById("conv-monto");
-  var convModo = document.getElementById("conv-modo");
+  var convMonto = root.getElementById("conv-monto");
+  var convModo = root.getElementById("conv-modo");
   if (convMonto) convMonto.addEventListener("input", pintarConversor);
   if (convModo) convModo.addEventListener("change", pintarConversor);
 
   // ===== Criptomonedas en Vivo (CoinGecko) =====
   function cargarCripto() {
     if (vista !== "todo" && vista !== "cripto") return;
-    var cont = document.getElementById("cripto-contenido");
-    var meta = document.getElementById("cripto-fecha");
+    var cont = root.getElementById("cripto-contenido");
+    var meta = root.getElementById("cripto-fecha");
 
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,ars&include_24hr_change=true")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -709,7 +821,7 @@
   // ===== Economía Argentina (Inflación y Riesgo País) =====
   function cargarEconomia() {
     if (vista !== "todo" && vista !== "economia") return;
-    var cont = document.getElementById("economia-contenido");
+    var cont = root.getElementById("economia-contenido");
 
     Promise.all([
       fetch("https://api.argentinadatos.com/v1/finanzas/indices/inflacion").then(function (r) { return r.json(); }).catch(function () { return []; }),
@@ -741,14 +853,14 @@
   }
 
   // ===== Reloj Mundial por Ciudad =====
-  var relojCiudadActual = params.get("ciudad") || "Londres";
+  var relojCiudadActual = getOpt("ciudad") || "Londres";
   var relojTzActual = "Europe/London";
   var relojTimer = null;
-  var inputRelojCiudad = document.getElementById("input-reloj-ciudad");
+  var inputRelojCiudad = root.getElementById("input-reloj-ciudad");
   if (inputRelojCiudad) inputRelojCiudad.value = relojCiudadActual;
 
   function pintarReloj() {
-    var cont = document.getElementById("reloj-resultado");
+    var cont = root.getElementById("reloj-resultado");
     var ahora = new Date();
     try {
       var hora = new Intl.DateTimeFormat("es-AR", {
@@ -773,7 +885,7 @@
     var q = String(nombre || "").trim();
     if (!q) return;
     if (relojTimer) clearInterval(relojTimer);
-    document.getElementById("reloj-resultado").innerHTML = '<div class="estado">Buscando hora de ' + esc(q) + '...</div>';
+    root.getElementById("reloj-resultado").innerHTML = '<div class="estado">Buscando hora de ' + esc(q) + '...</div>';
 
     fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
       .then(function (r) { return r.json(); })
@@ -786,11 +898,11 @@
         relojTimer = setInterval(pintarReloj, 1000);
       })
       .catch(function () {
-        document.getElementById("reloj-resultado").innerHTML = '<div class="estado">No encontramos esa ciudad.</div>';
+        root.getElementById("reloj-resultado").innerHTML = '<div class="estado">No encontramos esa ciudad.</div>';
       });
   }
 
-  var formReloj = document.getElementById("form-reloj");
+  var formReloj = root.getElementById("form-reloj");
   if (formReloj) {
     formReloj.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -801,8 +913,8 @@
   // ===== Efemérides Latinas =====
   function cargarEfemerides() {
     if (vista !== "todo" && vista !== "efemerides") return;
-    var cont = document.getElementById("efem-contenido");
-    var meta = document.getElementById("efem-fecha");
+    var cont = root.getElementById("efem-contenido");
+    var meta = root.getElementById("efem-fecha");
     var hoy = new Date();
     var mm = String(hoy.getMonth() + 1).padStart(2, "0");
     var dd = String(hoy.getDate()).padStart(2, "0");
@@ -833,7 +945,7 @@
   // ===== Próximos Feriados en Argentina (4 feriados) =====
   function cargarFeriados() {
     if (vista !== "todo" && vista !== "feriados") return;
-    var cont = document.getElementById("feriados-contenido");
+    var cont = root.getElementById("feriados-contenido");
     var hoy = new Date();
     var hoyIso = hoy.toISOString().slice(0, 10);
     var anio = hoy.getFullYear();
@@ -886,8 +998,8 @@
 
   function cargarFrase() {
     if (vista !== "todo" && vista !== "frase") return;
-    var cont = document.getElementById("frase-contenido");
-    var meta = document.getElementById("frase-fecha");
+    var cont = root.getElementById("frase-contenido");
+    var meta = root.getElementById("frase-fecha");
     meta.textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
     var f = FRASES_DIA[diaDelAnio() % FRASES_DIA.length];
     cont.innerHTML =
@@ -896,8 +1008,8 @@
   }
 
   // ===== Mini-Widget RadioNube (Sonando Ahora) =====
-  var radioSlugActual = params.get("slug") || "radiomax";
-  var inputSlug = document.getElementById("input-slug");
+  var radioSlugActual = getOpt("slug") || "radiomax";
+  var inputSlug = root.getElementById("input-slug");
   if (inputSlug) inputSlug.value = radioSlugActual;
   var radioAudio = null;
 
@@ -906,7 +1018,7 @@
     var s = String(slug || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
     if (!s) return;
     radioSlugActual = s;
-    var cont = document.getElementById("radio-resultado");
+    var cont = root.getElementById("radio-resultado");
     cont.innerHTML = '<div class="estado">Cargando ' + esc(s) + '...</div>';
 
     if (radioAudio) { radioAudio.pause(); radioAudio = null; }
@@ -933,7 +1045,7 @@
 
         if (stream) {
           radioAudio = new Audio(stream);
-          var btnPlay = document.getElementById("btn-radio-play");
+          var btnPlay = root.getElementById("btn-radio-play");
           btnPlay.addEventListener("click", function () {
             if (radioAudio.paused) {
               radioAudio.play();
@@ -949,7 +1061,7 @@
           fetch(remoto.radio_url_api)
             .then(function (r) { return r.json(); })
             .then(function (info) {
-              var np = document.getElementById("radio-now-playing");
+              var np = root.getElementById("radio-now-playing");
               if (np && info && info.title) np.textContent = "🎵 " + info.title;
             })
             .catch(function () {});
@@ -960,7 +1072,7 @@
       });
   }
 
-  var formRadio = document.getElementById("form-radio");
+  var formRadio = root.getElementById("form-radio");
   if (formRadio) {
     formRadio.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -1005,11 +1117,11 @@
 
   function cargarProverbio() {
     if (vista !== "todo" && vista !== "proverbio") return;
-    var cont = document.getElementById("proverbio-contenido");
+    var cont = root.getElementById("proverbio-contenido");
     var hoy = new Date();
     var cap = hoy.getDate();
     var info = PROVERBIOS_CLAVE[cap] || PROVERBIOS_CLAVE[1];
-    document.getElementById("proverbio-fecha").textContent = "Día " + cap + " del mes";
+    root.getElementById("proverbio-fecha").textContent = "Día " + cap + " del mes";
 
     function pintarProv(txt) {
       cont.innerHTML =
@@ -1050,13 +1162,13 @@
   function mostrarPromesa(idx) {
     if (vista !== "todo" && vista !== "promesas") return;
     var p = PROMESAS_BIBLICAS[idx % PROMESAS_BIBLICAS.length];
-    var cont = document.getElementById("promesas-contenido");
+    var cont = root.getElementById("promesas-contenido");
     cont.innerHTML =
       '<blockquote class="salmo-cita">“' + esc(p.t) + '”</blockquote>' +
       '<div class="salmo-ref">' + esc(p.ref) + ' · Reina-Valera 1960</div>';
   }
 
-  var btnOtraPromesa = document.getElementById("btn-otra-promesa");
+  var btnOtraPromesa = root.getElementById("btn-otra-promesa");
   if (btnOtraPromesa) {
     btnOtraPromesa.addEventListener("click", function () {
       promesaIdx = (promesaIdx + 1) % PROMESAS_BIBLICAS.length;
@@ -1077,8 +1189,8 @@
 
   function cargarOracion() {
     if (vista !== "todo" && vista !== "oracion") return;
-    var cont = document.getElementById("oracion-contenido");
-    document.getElementById("oracion-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+    var cont = root.getElementById("oracion-contenido");
+    root.getElementById("oracion-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
     var o = ORACIONES_DIA[diaDelAnio() % ORACIONES_DIA.length];
     cont.innerHTML =
       '<div class="horo-card">' +
@@ -1089,14 +1201,14 @@
   }
 
   // ===== Cuenta Regresiva para el Próximo Culto =====
-  var cultoTituloActual = params.get("titulo") || "Culto Dominical";
-  var cultoDiaActual = params.get("dia") != null ? parseInt(params.get("dia"), 10) : 0;
+  var cultoTituloActual = getOpt("titulo") || "Culto Dominical";
+  var cultoDiaActual = getOpt("dia") != null ? parseInt(getOpt("dia"), 10) : 0;
   if (isNaN(cultoDiaActual) || cultoDiaActual < 0 || cultoDiaActual > 6) cultoDiaActual = 0;
-  var cultoHoraActual = /^\d{2}:\d{2}$/.test(params.get("hora") || "") ? params.get("hora") : "10:00";
+  var cultoHoraActual = /^\d{2}:\d{2}$/.test(getOpt("hora") || "") ? getOpt("hora") : "10:00";
 
-  var inputCultoTitulo = document.getElementById("input-culto-titulo");
-  var selectCultoDia = document.getElementById("select-culto-dia");
-  var inputCultoHora = document.getElementById("input-culto-hora");
+  var inputCultoTitulo = root.getElementById("input-culto-titulo");
+  var selectCultoDia = root.getElementById("select-culto-dia");
+  var inputCultoHora = root.getElementById("input-culto-hora");
   if (inputCultoTitulo) inputCultoTitulo.value = cultoTituloActual;
   if (selectCultoDia) selectCultoDia.value = String(cultoDiaActual);
   if (inputCultoHora) inputCultoHora.value = cultoHoraActual;
@@ -1124,7 +1236,7 @@
     var s = Math.floor((ms % 60000) / 1000);
     var pad = function (n) { return String(n).padStart(2, "0"); };
 
-    document.getElementById("culto-resultado").innerHTML =
+    root.getElementById("culto-resultado").innerHTML =
       '<div class="reloj-box">' +
         '<div class="dolar-nombre" style="margin-bottom:4px;">⛪ ' + esc(cultoTituloActual) + '</div>' +
         '<div class="reloj-hora">' + (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s) + '</div>' +
@@ -1132,7 +1244,7 @@
       '</div>';
   }
 
-  var formCulto = document.getElementById("form-culto");
+  var formCulto = root.getElementById("form-culto");
   if (formCulto) {
     formCulto.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -1173,7 +1285,7 @@
 
   function cargarLectura() {
     if (vista !== "todo" && vista !== "lectura") return;
-    document.getElementById("lectura-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+    root.getElementById("lectura-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
     var dia = diaDelAnio();
     var at = expandirCapitulos(LIBROS_AT);
     var nt = expandirCapitulos(LIBROS_NT);
@@ -1181,7 +1293,7 @@
     var capAt = at[(dia * 2) % at.length];
     var capNt = nt[dia % nt.length];
 
-    document.getElementById("lectura-contenido").innerHTML =
+    root.getElementById("lectura-contenido").innerHTML =
       '<div class="grilla-dolar">' +
         '<div class="dolar-card"><div class="dolar-nombre">Antiguo Testamento</div><div class="dolar-col"><span>Hoy</span><strong>' + esc(capAt) + '</strong></div></div>' +
         '<div class="dolar-card"><div class="dolar-nombre">Salmos</div><div class="dolar-col"><span>Hoy</span><strong>Salmo ' + salmoCap + '</strong></div></div>' +
@@ -1189,31 +1301,32 @@
       '</div>';
   }
 
-  if (document.getElementById("widget-dolar") || document.getElementById("widget-dolar-simple")) cargarDolar();
-  if (document.getElementById("widget-conversor")) cargarConversor();
-  if (document.getElementById("widget-cripto")) cargarCripto();
-  if (document.getElementById("widget-economia")) cargarEconomia();
-  if (document.getElementById("widget-clima")) cargarClimaCiudad(ciudadActual);
-  if (document.getElementById("widget-reloj")) cargarRelojCiudad(relojCiudadActual);
-  if (document.getElementById("widget-efemerides")) cargarEfemerides();
-  if (document.getElementById("widget-feriados")) cargarFeriados();
-  if (document.getElementById("widget-salmo")) cargarSalmo();
-  if (document.getElementById("widget-proverbio")) cargarProverbio();
-  if (document.getElementById("widget-promesas")) mostrarPromesa(promesaIdx);
-  if (document.getElementById("widget-oracion")) cargarOracion();
-  if (document.getElementById("widget-culto")) {
+  if (root.getElementById("widget-dolar") || root.getElementById("widget-dolar-simple")) cargarDolar();
+  if (root.getElementById("widget-conversor")) cargarConversor();
+  if (root.getElementById("widget-cripto")) cargarCripto();
+  if (root.getElementById("widget-economia")) cargarEconomia();
+  if (root.getElementById("widget-clima")) cargarClimaCiudad(ciudadActual);
+  if (root.getElementById("widget-clima-5d")) cargarClima5Dias(clima5dCiudadActual);
+  if (root.getElementById("widget-reloj")) cargarRelojCiudad(relojCiudadActual);
+  if (root.getElementById("widget-efemerides")) cargarEfemerides();
+  if (root.getElementById("widget-feriados")) cargarFeriados();
+  if (root.getElementById("widget-salmo")) cargarSalmo();
+  if (root.getElementById("widget-proverbio")) cargarProverbio();
+  if (root.getElementById("widget-promesas")) mostrarPromesa(promesaIdx);
+  if (root.getElementById("widget-oracion")) cargarOracion();
+  if (root.getElementById("widget-culto")) {
     pintarCulto();
     if (vista === "todo" || vista === "culto") cultoTimer = setInterval(pintarCulto, 1000);
   }
-  if (document.getElementById("widget-lectura")) cargarLectura();
-  if (document.getElementById("widget-frase")) cargarFrase();
-  if (document.getElementById("widget-horoscopo")) cargarHoroscopo(signoActual);
-  if (document.getElementById("widget-radio")) cargarRadio(radioSlugActual);
+  if (root.getElementById("widget-lectura")) cargarLectura();
+  if (root.getElementById("widget-frase")) cargarFrase();
+  if (root.getElementById("widget-horoscopo")) cargarHoroscopo(signoActual);
+  if (root.getElementById("widget-radio")) cargarRadio(radioSlugActual);
   // ===== Fórmula 1 (ESPN) =====
   function cargarF1() {
     if (vista !== "todo" && vista !== "f1") return;
-    var cont = document.getElementById("f1-contenido");
-    var meta = document.getElementById("f1-meta");
+    var cont = root.getElementById("f1-contenido");
+    var meta = root.getElementById("f1-meta");
     if (!cont) return;
 
     fetch("https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard")
@@ -1226,7 +1339,7 @@
         }
         var circuito = ev.circuit && ev.circuit.fullName ? ev.circuit.fullName : "";
         var estado = textoEstado(ev.status, ev.date);
-        if (meta) meta.textContent = estado;
+        if (meta) meta.innerHTML = estado;
 
         var comps = ev.competitions || [];
         var carrera = comps[comps.length - 1] || {};
@@ -1258,8 +1371,8 @@
   // ===== Tenis ATP (ESPN) =====
   function cargarTenis() {
     if (vista !== "todo" && vista !== "tenis") return;
-    var cont = document.getElementById("tenis-contenido");
-    var meta = document.getElementById("tenis-meta");
+    var cont = root.getElementById("tenis-contenido");
+    var meta = root.getElementById("tenis-meta");
     if (!cont) return;
 
     fetch("https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard")
@@ -1304,7 +1417,7 @@
       });
   }
 
-  [].forEach.call(document.querySelectorAll(".widget-futbol-liga"), function (w) {
+  [].forEach.call(root.querySelectorAll(".widget-futbol-liga"), function (w) {
     inicializarTabsWidget(w);
     var wVista = w.getAttribute("data-vista");
     var wLiga = w.getAttribute("data-liga");
@@ -1314,14 +1427,20 @@
     }
   });
 
-  var widgetNba = document.getElementById("widget-nba");
+  var widgetNba = root.getElementById("widget-nba");
   if (widgetNba) {
     inicializarTabsWidget(widgetNba);
     if (vista === "todo" || vista === "nba") {
-      cargarPartidos("nba", document.getElementById("nba-partidos"), "basketball");
-      cargarTabla("nba", document.getElementById("nba-tabla"), "basketball");
+      cargarPartidos("nba", root.getElementById("nba-partidos"), "basketball");
+      cargarTabla("nba", root.getElementById("nba-tabla"), "basketball");
     }
   }
-  if (document.getElementById("widget-f1")) cargarF1();
-  if (document.getElementById("widget-tenis")) cargarTenis();
+  if (root.getElementById("widget-f1")) cargarF1();
+  if (root.getElementById("widget-tenis")) cargarTenis();
+  }
+
+  window.RadioNubeWidgets = { init: init };
+  if (!window.__RN_EMBED_LOADING__) {
+    init(document, null);
+  }
 })();

@@ -3,6 +3,10 @@
 ## Descripción General
 **Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, con una portada informativa (`index.html`) y páginas HTML por sección (`generales.html`, `argentina.html`, `deportes.html`, `cristiano.html`) que comparten estilos (`css/style.css`) y lógica (`js/widgets.js`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** (`https://radionube-widgets.pages.dev/`).
 
+## Flujo de Trabajo (Local primero, Producción con confirmación)
+- **Trabajar siempre en local en esta PC:** Después de cada cambio, levantar o mantener activo un servidor HTTP local (ej. `python3 -m http.server 8090`) y entregar al usuario el enlace local (`http://localhost:8090/`) para que pueda probarlo antes de publicar.
+- **No subir a producción automáticamente:** No ejecutar `git push` a `main` (Cloudflare Pages) sin antes preguntarle al usuario y recibir su confirmación explícita.
+
 ## Estética y Diseño
 - Basado en la estética de `https://miradio.link/modelos`:
   - Tipografía: `Plus Jakarta Sans`.
@@ -23,11 +27,12 @@
    - Usar únicamente APIs públicas con CORS abierto y sin API key.
    - Incluir `AbortController` / timeout y respaldo local cuando aplique (como en Salmo y Proverbio del Día con `bolls.life`).
 
-## Catálogo Actual (27 Widgets en 4 Secciones)
+## Catálogo Actual (28 Widgets en 4 Secciones)
 | Clave (`?vista=`) | Página | Widget | Fuente / API |
 |---|---|---|---|
 | `cripto` | `generales.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
 | `clima` | `generales.html` | Clima por Ciudad (estilo Facilweb) | Open-Meteo Geocoding + Forecast |
+| `clima-5d` | `generales.html` | Clima Próximos 5 Días | Open-Meteo Geocoding + Forecast Daily |
 | `reloj` | `generales.html` | Reloj Mundial por Ciudad | Open-Meteo Geocoding + `Intl.DateTimeFormat` |
 | `efemerides` | `generales.html` | Efemérides Latinas | Wikipedia REST `onthisday/events` |
 | `frase` | `generales.html` | Frase del Día | Rotación diaria local |

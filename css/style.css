@@ -1,4 +1,6 @@
-:root {
+:root,
+:host,
+.rn-scope {
   --fondo: #EEF2F6;
   --carta: #FFFFFF;
   --carta-2: #F8FAFC;
@@ -16,6 +18,7 @@
   --sombra: 0 8px 28px rgba(15, 23, 42, .06);
 }
 
+:host([data-theme="oscuro"]),
 [data-theme="oscuro"] {
   --fondo: #0A0A0F;
   --carta: #16161F;
@@ -408,7 +411,19 @@ td.col-equipo, th.col-equipo {
 
 body.modo-embed { padding: 6px; }
 body.modo-embed .btn-copiar,
-body.modo-embed .clima-form { display: none; }
+body.modo-embed .clima-form,
+.modo-embed .btn-copiar,
+.modo-embed .clima-form { display: none; }
+
+:host {
+  display: block;
+}
+
+.rn-scope {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  line-height: 1.5;
+}
 
 /* ===== Clima (estilo Facilweb) ===== */
 .clima-form {

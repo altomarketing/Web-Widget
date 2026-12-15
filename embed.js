@@ -1,0 +1,172 @@
+(function () {
+  "use strict";
+
+  var scriptActual = document.currentScript || (function () {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = scripts.length - 1; i >= 0; i--) {
+      if (scripts[i].src && scripts[i].src.indexOf("embed.js") !== -1) return scripts[i];
+    }
+    return null;
+  })();
+
+  var baseUrl = scriptActual && scriptActual.src
+    ? scriptActual.src.replace(/\/[^/?#]*(\?.*)?$/, "/")
+    : "https://radionube-widgets.pages.dev/";
+
+  var VISTA_PAGINA = {
+    dolar: "argentina.html",
+    "dolar-simple": "argentina.html",
+    conversor: "argentina.html",
+    economia: "argentina.html",
+    feriados: "argentina.html",
+    salmo: "cristiano.html",
+    proverbio: "cristiano.html",
+    promesas: "cristiano.html",
+    oracion: "cristiano.html",
+    culto: "cristiano.html",
+    lectura: "cristiano.html",
+    cripto: "generales.html",
+    clima: "generales.html",
+    "clima-5d": "generales.html",
+    reloj: "generales.html",
+    efemerides: "generales.html",
+    frase: "generales.html",
+    horoscopo: "generales.html",
+    radio: "generales.html",
+    "futbol-arg": "deportes.html",
+    "futbol-libertadores": "deportes.html",
+    "futbol-sudamericana": "deportes.html",
+    "futbol-laliga": "deportes.html",
+    "futbol-premier": "deportes.html",
+    "futbol-champions": "deportes.html",
+    nba: "deportes.html",
+    f1: "deportes.html",
+    tenis: "deportes.html"
+  };
+
+  var LIGA_VISTA = {
+    "arg.1": "futbol-arg",
+    "conmebol.libertadores": "futbol-libertadores",
+    "conmebol.sudamericana": "futbol-sudamericana",
+    "esp.1": "futbol-laliga",
+    "eng.1": "futbol-premier",
+    "uefa.champions": "futbol-champions"
+  };
+
+  var cachePaginas = window.__RN_PAGE_CACHE__ || (window.__RN_PAGE_CACHE__ = {});
+
+  function asegurarFuente() {
+    if (document.querySelector('link[data-rn-font="1"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+    link.setAttribute("data-rn-font", "1");
+    document.head.appendChild(link);
+  }
+
+  function cargarEngine() {
+    if (window.RadioNubeWidgets && window.RadioNubeWidgets.init) {
+      return Promise.resolve(window.RadioNubeWidgets);
+    }
+    if (window.__RN_ENGINE_PROMISE__) return window.__RN_ENGINE_PROMISE__;
+
+    window.__RN_EMBED_LOADING__ = true;
+    window.__RN_ENGINE_PROMISE__ = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = baseUrl + "js/widgets.js";
+      s.async = true;
+      s.onload = function () {
+        if (window.RadioNubeWidgets && window.RadioNubeWidgets.init) {
+          resolve(window.RadioNubeWidgets);
+        } else {
+          reject(new Error("Motor no disponible"));
+        }
+      };
+      s.onerror = function () { reject(new Error("Error cargando widgets.js")); };
+      document.head.appendChild(s);
+    });
+    return window.__RN_ENGINE_PROMISE__;
+  }
+
+  function obtenerHtmlPagina(pagina) {
+    if (!cachePaginas[pagina]) {
+      cachePaginas[pagina] = fetch(baseUrl + pagina)
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function (html) {
+          return new DOMParser().parseFromString(html, "text/html");
+        });
+    }
+    return cachePaginas[pagina];
+  }
+
+  function montarWidget(el) {
+    if (!el || el.getAttribute("data-rn-init") === "1") return;
+    var vista = el.getAttribute("data-vista") || "";
+    if (vista === "futbol") {
+      vista = LIGA_VISTA[el.getAttribute("data-liga") || "arg.1"] || "futbol-arg";
+    }
+    var pagina = VISTA_PAGINA[vista];
+    if (!pagina) return;
+
+    el.setAttribute("data-rn-init", "1");
+
+    var opts = {
+      vista: vista,
+      embed: true,
+      ciudad: el.getAttribute("data-ciudad"),
+      liga: el.getAttribute("data-liga"),
+      signo: el.getAttribute("data-signo"),
+      slug: el.getAttribute("data-slug"),
+      titulo: el.getAttribute("data-titulo"),
+      dia: el.getAttribute("data-dia"),
+      hora: el.getAttribute("data-hora"),
+      tema: el.getAttribute("data-tema"),
+      color: el.getAttribute("data-color")
+    };
+
+    var shadow = el.shadowRoot || el.attachShadow({ mode: "open" });
+    shadow.innerHTML =
+      '<link rel="stylesheet" href="' + baseUrl + 'css/style.css">' +
+      '<div class="rn-scope modo-embed">' +
+        '<div class="estado" style="padding:18px;text-align:center;">Cargando widget...</div>' +
+      '</div>';
+
+    Promise.all([obtenerHtmlPagina(pagina), cargarEngine()])
+      .then(function (res) {
+        var doc = res[0];
+        var engine = res[1];
+        var sec = doc.getElementById("widget-" + vista);
+        if (!sec) throw new Error("Widget no encontrado");
+
+        var scope = shadow.querySelector(".rn-scope");
+        scope.innerHTML = "";
+        scope.appendChild(document.importNode(sec, true));
+        engine.init(shadow, opts);
+      })
+      .catch(function () {
+        var scope = shadow.querySelector(".rn-scope");
+        if (scope) {
+          scope.innerHTML = '<div style="padding:16px;font-family:sans-serif;color:#64748B;">No se pudo cargar el widget.</div>';
+        }
+      });
+  }
+
+  function inicializarTodos() {
+    asegurarFuente();
+    var nodos = document.querySelectorAll(".rn-widget[data-vista]");
+    for (var i = 0; i < nodos.length; i++) {
+      montarWidget(nodos[i]);
+    }
+  }
+
+  window.RadioNubeEmbedInit = inicializarTodos;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", inicializarTodos);
+  } else {
+    inicializarTodos();
+  }
+})();

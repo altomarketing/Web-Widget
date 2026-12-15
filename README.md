@@ -19,7 +19,7 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 - **Sin backend / Sin PHP:** Todas las consultas se realizan directo desde el navegador hacia APIs abiertas con CORS habilitado.
 
 ## Parámetros por URL
-- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol-arg`, `futbol-libertadores`, `futbol-sudamericana`, `futbol-laliga`, `futbol-premier`, `futbol-champions`, `nba`, `f1`, `tenis`).
+- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `clima-5d`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol-arg`, `futbol-libertadores`, `futbol-sudamericana`, `futbol-laliga`, `futbol-premier`, `futbol-champions`, `nba`, `f1`, `tenis`).
 - `?embed=1`: Oculta la barra superior, el encabezado de sección y los formularios de configuración.
 - `?tema=oscuro`: Activa el modo oscuro.
 - `?color=%232563EB`: Personaliza el color de acento.
