@@ -1,7 +1,7 @@
 # Web-Widget — Reglas y Conocimiento del Proyecto
 
 ## Descripción General
-**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro** en un único archivo estático (`index.html`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** o cualquier hosting estático.
+**Web-Widget** es un catálogo de widgets embebibles en **100% HTML + CSS + JavaScript puro**, organizado en páginas HTML por sección (`index.html`, `argentina.html`, `cristiano.html`) con estilos (`css/style.css`) y lógica compartida (`js/widgets.js`), sin PHP, sin dependencias externas y listo para desplegar en **Cloudflare Pages** (`https://radionube-widgets.pages.dev/`).
 
 ## Estética y Diseño
 - Basado en la estética de `https://miradio.link/modelos`:
@@ -12,35 +12,36 @@
 - Soporta modo oscuro (`?tema=oscuro`) y color personalizado (`?color=%23HEX`).
 
 ## Reglas al Agregar un Nuevo Widget
-1. **Menú superior fijo (`.topbar-widgets`):** Agregar el enlace ancla `<a href="#widget-nombre">...</a>` dentro de `.nav-anclas`.
-2. **Estructura del widget:** Crear `<section class="widget" id="widget-nombre">` con su cabecera (`.widget-head`) y botón `<button type="button" class="btn-copiar" data-copiar="nombre">📋 Copiar código</button>`.
+1. **Ubicación por sección:** Agregar el `<section class="widget" id="widget-nombre">` en el HTML de la sección correspondiente (`index.html`, `argentina.html`, `cristiano.html` o una nueva página HTML) y su enlace ancla en `.nav-anclas`.
+2. **Estructura del widget:** Incluir cabecera (`.widget-head`) y botón `<button type="button" class="btn-copiar" data-copiar="nombre">📋 Copiar código</button>`.
 3. **Soporte para embebido (`?vista=...&embed=1`):**
-   - Registrar la clave en `vistasMap` y su altura sugerida en `altos` dentro del `<script>`.
+   - Registrar la clave en `vistasMap`, su página en `vistaPagina` y su altura sugerida en `altos` dentro de `js/widgets.js`.
+   - Proteger cualquier acceso al DOM con `if (document.getElementById(...))` para que `js/widgets.js` funcione sin errores en todas las páginas.
    - Si el widget tiene formularios de configuración (ciudad, slug, horario, etc.), ocultarlos en `body.modo-embed` para que al pegarse en otra web se vea limpio.
    - Si el widget es interactivo para el visitante final (como *Caja de Promesas* o *Conversor*), mantener sus controles visibles incluso en `modo-embed`.
 4. **APIs gratuitas y resiliencia:**
    - Usar únicamente APIs públicas con CORS abierto y sin API key.
    - Incluir `AbortController` / timeout y respaldo local cuando aplique (como en Salmo y Proverbio del Día con `bolls.life`).
 
-## Catálogo Actual (19 Widgets)
-| Clave (`?vista=`) | Widget | Fuente / API |
-|---|---|---|
-| `dolar` | Cotización del Dólar (AR) | `dolarapi.com/v1/dolares` |
-| `dolar-simple` | Dólar Oficial y Blue | `dolarapi.com/v1/dolares` |
-| `conversor` | Conversor USD / EUR ↔ ARS | `dolarapi.com/v1/dolares` y `/cotizaciones/eur` |
-| `cripto` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
-| `economia` | Inflación y Riesgo País (AR) | `api.argentinadatos.com/v1/finanzas/indices/` |
-| `clima` | Clima por Ciudad (estilo Facilweb) | Open-Meteo Geocoding + Forecast |
-| `reloj` | Reloj Mundial por Ciudad | Open-Meteo Geocoding + `Intl.DateTimeFormat` |
-| `efemerides` | Efemérides Latinas | Wikipedia REST `onthisday/events` |
-| `feriados` | Próximos Feriados (Argentina) | `api.argentinadatos.com/v1/feriados/` |
-| `salmo` | Salmo del Día (RVR1960) | `bolls.life` + respaldo local |
-| `proverbio` | Proverbio del Día (1 al 31) | `bolls.life` + respaldo local |
-| `promesas` | Caja de Promesas Bíblicas | Colección RVR1960 interactiva |
-| `oracion` | Motivo de Oración del Día | Rotación diaria local |
-| `culto` | Cuenta Regresiva al Próximo Culto | Reloj en vivo configurable |
-| `lectura` | Lectura Bíblica del Día | Plan anual AT / Salmos / NT |
-| `frase` | Frase del Día | Rotación diaria local |
-| `horoscopo` | Horóscopo del Día (12 signos) | Generación diaria por signo y fecha |
-| `radio` | Mini-Widget "Sonando Ahora" | `json.servidordeapp.net/{slug}.json` |
-| `futbol` | Fútbol en Vivo y Posiciones | ESPN `scoreboard` y `standings` |
+## Catálogo Actual (19 Widgets en 3 Secciones)
+| Clave (`?vista=`) | Página | Widget | Fuente / API |
+|---|---|---|---|
+| `cripto` | `index.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
+| `clima` | `index.html` | Clima por Ciudad (estilo Facilweb) | Open-Meteo Geocoding + Forecast |
+| `reloj` | `index.html` | Reloj Mundial por Ciudad | Open-Meteo Geocoding + `Intl.DateTimeFormat` |
+| `efemerides` | `index.html` | Efemérides Latinas | Wikipedia REST `onthisday/events` |
+| `frase` | `index.html` | Frase del Día | Rotación diaria local |
+| `horoscopo` | `index.html` | Horóscopo del Día (12 signos) | Generación diaria por signo y fecha |
+| `radio` | `index.html` | Mini-Widget "Sonando Ahora" | `json.servidordeapp.net/{slug}.json` |
+| `dolar` | `argentina.html` | Cotización del Dólar (AR) | `dolarapi.com/v1/dolares` |
+| `dolar-simple` | `argentina.html` | Dólar Oficial y Blue | `dolarapi.com/v1/dolares` |
+| `conversor` | `argentina.html` | Conversor USD / EUR ↔ ARS | `dolarapi.com/v1/dolares` y `/cotizaciones/eur` |
+| `economia` | `argentina.html` | Inflación y Riesgo País (AR) | `api.argentinadatos.com/v1/finanzas/indices/` |
+| `feriados` | `argentina.html` | Próximos Feriados (Argentina) | `api.argentinadatos.com/v1/feriados/` |
+| `futbol` | `argentina.html` | Fútbol en Vivo y Posiciones | ESPN `scoreboard` y `standings` |
+| `salmo` | `cristiano.html` | Salmo del Día (RVR1960) | `bolls.life` + respaldo local |
+| `proverbio` | `cristiano.html` | Proverbio del Día (1 al 31) | `bolls.life` + respaldo local |
+| `promesas` | `cristiano.html` | Caja de Promesas Bíblicas | Colección RVR1960 interactiva |
+| `oracion` | `cristiano.html` | Motivo de Oración del Día | Rotación diaria local |
+| `culto` | `cristiano.html` | Cuenta Regresiva al Próximo Culto | Reloj en vivo configurable |
+| `lectura` | `cristiano.html` | Lectura Bíblica del Día | Plan anual AT / Salmos / NT |

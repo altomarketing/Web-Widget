@@ -2,14 +2,23 @@
 
 Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) listos para embeber mediante `<iframe>` en cualquier sitio web y desplegar directamente en **Cloudflare Pages**.
 
+🌐 **Demo / Producción:** https://radionube-widgets.pages.dev/
+
+## Estructura por Secciones
+- `index.html` (**Generales**): Criptomonedas, Clima por Ciudad, Reloj Mundial, Efemérides, Frase del Día, Horóscopo y Radio en Vivo.
+- `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País), Próximos Feriados y Fútbol Argentino.
+- `cristiano.html` (**Cristiano**): Salmo del Día, Proverbio del Día, Caja de Promesas Bíblicas, Motivo de Oración, Cuenta Regresiva al Próximo Culto y Lectura Bíblica Anual.
+- `css/style.css` y `js/widgets.js`: Estilos y lógica compartida.
+
 ## Características
-- **Landing con menú de anclas:** Navegación rápida superior (se oculta automáticamente cuando el widget está embebido).
-- **Botón "📋 Copiar código":** Genera y copia al portapapeles el `<iframe>` exacto de cada widget con su configuración actual.
+- **Navegación por secciones y anclas:** Barra superior fija con pestañas por sección y accesos rápidos a cada widget (se oculta automáticamente cuando está embebido).
+- **Botón "📋 Copiar código":** Genera y copia al portapapeles el `<iframe>` exacto de cada widget con su configuración actual y URL de sección.
+- **Compatibilidad de embeds:** Si un `<iframe>` apunta a `index.html?vista=<widget>` de otra sección, redirige automáticamente al HTML correspondiente.
 - **Sin backend / Sin PHP:** Todas las consultas se realizan directo desde el navegador hacia APIs abiertas con CORS habilitado.
 
 ## Parámetros por URL
-- `?vista=<nombre>`: Muestra un widget específico (ej. `dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol`).
-- `?embed=1`: Oculta la barra superior y formularios de configuración.
+- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol`).
+- `?embed=1`: Oculta la barra superior, el encabezado de sección y los formularios de configuración.
 - `?tema=oscuro`: Activa el modo oscuro.
 - `?color=%232563EB`: Personaliza el color de acento.
 - Parámetros específicos:
@@ -20,4 +29,4 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
   - `culto`: `&titulo=Culto%20Dominical&dia=0&hora=10:00`
 
 ## Despliegue en Cloudflare Pages
-Subí directamente la carpeta `Web-Widget` (que contiene `index.html`) a Cloudflare Pages o conectala desde un repositorio Git sin comando de build (`Build command` vacío, `Output directory`: `/`).
+Subí directamente la carpeta `Web-Widget` a Cloudflare Pages o conectala desde GitHub sin comando de build (`Build command` vacío, `Output directory`: `/`).

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widgets en Vivo · Argentina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar-widgets">
+    <div class="topbar-inner">
+      <div class="topbar-fila">
+        <div class="topbar-marca">⚡ Widgets en Vivo</div>
+        <nav class="nav-secciones" aria-label="Secciones de widgets">
+          <a href="index.html">🌐 Generales</a>
+          <a href="argentina.html" class="activo">🇦🇷 Argentina</a>
+          <a href="cristiano.html">✝️ Cristiano</a>
+        </nav>
+      </div>
+      <nav class="nav-anclas" aria-label="Ir a widget">
+        <a href="#widget-dolar">💵 Dólar</a>
+        <a href="#widget-dolar-simple">💲 Oficial y Blue</a>
+        <a href="#widget-conversor">💱 Conversor</a>
+        <a href="#widget-economia">📈 Economía</a>
+        <a href="#widget-feriados">🇦🇷 Feriados</a>
+        <a href="#widget-futbol">⚽ Fútbol</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="seccion-header">
+    <h1>🇦🇷 Widgets de Argentina</h1>
+    <p>Cotización del dólar, conversor ARS, inflación y riesgo país, feriados y fútbol argentino.</p>
+  </div>
+
+  <div class="contenedor">
+    <section class="widget" id="widget-dolar">
+      <header class="widget-head">
+        <div class="widget-titulo">💵 Cotización del Dólar (AR)</div>
+        <div class="controles">
+          <span class="widget-meta" id="dolar-fecha">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="dolar">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="grilla-dolar" id="dolar-contenido">
+          <div class="estado">Cargando cotizaciones...</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-dolar-simple">
+      <header class="widget-head">
+        <div class="widget-titulo">💵 Dólar Oficial y Blue</div>
+        <div class="controles">
+          <span class="widget-meta" id="dolar-simple-fecha">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="dolar-simple">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="grilla-dolar" id="dolar-simple-contenido">
+          <div class="estado">Cargando cotizaciones...</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-conversor">
+      <header class="widget-head">
+        <div class="widget-titulo">💱 Conversor USD / EUR ↔ ARS</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="conversor">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-form">
+          <input type="number" id="conv-monto" value="100" min="0" step="any" aria-label="Monto a convertir">
+          <select id="conv-modo" aria-label="Dirección de conversión">
+            <option value="usd-ars">USD → Pesos (ARS)</option>
+            <option value="ars-usd">Pesos (ARS) → USD</option>
+            <option value="eur-ars">EUR → Pesos (ARS)</option>
+            <option value="ars-eur">Pesos (ARS) → EUR</option>
+          </select>
+        </div>
+        <div class="grilla-dolar" id="conversor-contenido">
+          <div class="estado">Cargando cotizaciones...</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-economia">
+      <header class="widget-head">
+        <div class="widget-titulo">📈 Economía Argentina (Inflación y Riesgo País)</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="economia">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="grilla-dolar" id="economia-contenido">
+          <div class="estado">Cargando indicadores...</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-feriados">
+      <header class="widget-head">
+        <div class="widget-titulo">🇦🇷 Próximos Feriados en Argentina</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="feriados">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="feriados-contenido">
+        <div class="estado">Cargando próximos feriados...</div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-futbol">
+      <header class="widget-head">
+        <div class="widget-titulo">⚽ Fútbol en Vivo</div>
+        <div class="controles">
+          <select id="select-liga" aria-label="Seleccionar liga">
+            <option value="arg.1">Liga Profesional (AR)</option>
+            <option value="conmebol.libertadores">Copa Libertadores</option>
+            <option value="conmebol.sudamericana">Copa Sudamericana</option>
+            <option value="esp.1">La Liga (ES)</option>
+            <option value="eng.1">Premier League (EN)</option>
+            <option value="uefa.champions">Champions League</option>
+          </select>
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div id="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div id="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/widgets.js"></script>
+</body>
+</html>

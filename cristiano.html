@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widgets en Vivo · Cristiano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar-widgets">
+    <div class="topbar-inner">
+      <div class="topbar-fila">
+        <div class="topbar-marca">⚡ Widgets en Vivo</div>
+        <nav class="nav-secciones" aria-label="Secciones de widgets">
+          <a href="index.html">🌐 Generales</a>
+          <a href="argentina.html">🇦🇷 Argentina</a>
+          <a href="cristiano.html" class="activo">✝️ Cristiano</a>
+        </nav>
+      </div>
+      <nav class="nav-anclas" aria-label="Ir a widget">
+        <a href="#widget-salmo">🙏 Salmo</a>
+        <a href="#widget-proverbio">📖 Proverbio</a>
+        <a href="#widget-promesas">🕊️ Promesas</a>
+        <a href="#widget-oracion">🤲 Oración</a>
+        <a href="#widget-culto">⛪ Culto</a>
+        <a href="#widget-lectura">📜 Lectura</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="seccion-header">
+    <h1>✝️ Widgets Cristianos</h1>
+    <p>Salmo y proverbio del día, caja de promesas bíblicas, oración, próximo culto y lectura anual.</p>
+  </div>
+
+  <div class="contenedor">
+    <section class="widget" id="widget-salmo">
+      <header class="widget-head">
+        <div class="widget-titulo">🙏 Salmo del Día</div>
+        <div class="controles">
+          <span class="widget-meta" id="salmo-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="salmo">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="salmo-contenido">
+        <div class="estado">Cargando Salmo del Día...</div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-proverbio">
+      <header class="widget-head">
+        <div class="widget-titulo">📖 Proverbio del Día</div>
+        <div class="controles">
+          <span class="widget-meta" id="proverbio-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="proverbio">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="proverbio-contenido">
+        <div class="estado">Cargando Proverbio del Día...</div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-promesas">
+      <header class="widget-head">
+        <div class="widget-titulo">🕊️ Caja de Promesas Bíblicas</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" id="btn-otra-promesa">✨ Sacar otra promesa</button>
+          <button type="button" class="btn-copiar" data-copiar="promesas">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="promesas-contenido">
+        <div class="estado">Sacando una promesa...</div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-oracion">
+      <header class="widget-head">
+        <div class="widget-titulo">🤲 Motivo de Oración del Día</div>
+        <div class="controles">
+          <span class="widget-meta" id="oracion-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="oracion">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="oracion-contenido">
+        <div class="estado">Cargando motivo de oración...</div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-culto">
+      <header class="widget-head">
+        <div class="widget-titulo">⛪ Próximo Culto / Reunión</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="culto">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-culto">
+          <input type="text" id="input-culto-titulo" placeholder="Nombre (ej: Culto Dominical)" required>
+          <select id="select-culto-dia" aria-label="Día del culto">
+            <option value="0">Domingo</option>
+            <option value="1">Lunes</option>
+            <option value="2">Martes</option>
+            <option value="3">Miércoles</option>
+            <option value="4">Jueves</option>
+            <option value="5">Viernes</option>
+            <option value="6">Sábado</option>
+          </select>
+          <input type="time" id="input-culto-hora" value="10:00" required style="min-width:120px;flex:0;">
+          <button type="submit">Actualizar</button>
+        </form>
+        <div id="culto-resultado"></div>
+      </div>
+    </section>
+
+
+    <section class="widget" id="widget-lectura">
+      <header class="widget-head">
+        <div class="widget-titulo">📜 Lectura Bíblica del Día</div>
+        <div class="controles">
+          <span class="widget-meta" id="lectura-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="lectura">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="lectura-contenido">
+        <div class="estado">Cargando plan de lectura...</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/widgets.js"></script>
+</body>
+</html>

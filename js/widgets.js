@@ -1,0 +1,1182 @@
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  var tema = params.get("tema");
+  if (tema === "oscuro") {
+    document.documentElement.setAttribute("data-theme", "oscuro");
+  }
+
+  var color = params.get("color");
+  if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) {
+    document.documentElement.style.setProperty("--acento", color);
+    document.documentElement.style.setProperty("--acento-grad", color);
+  }
+
+  var vista = params.get("vista") || "todo";
+  var vistasMap = {
+    dolar: "widget-dolar",
+    "dolar-simple": "widget-dolar-simple",
+    conversor: "widget-conversor",
+    cripto: "widget-cripto",
+    economia: "widget-economia",
+    clima: "widget-clima",
+    reloj: "widget-reloj",
+    efemerides: "widget-efemerides",
+    feriados: "widget-feriados",
+    salmo: "widget-salmo",
+    proverbio: "widget-proverbio",
+    promesas: "widget-promesas",
+    oracion: "widget-oracion",
+    culto: "widget-culto",
+    lectura: "widget-lectura",
+    frase: "widget-frase",
+    horoscopo: "widget-horoscopo",
+    radio: "widget-radio",
+    futbol: "widget-futbol"
+  };
+  var vistaPagina = {
+    dolar: "argentina.html",
+    "dolar-simple": "argentina.html",
+    conversor: "argentina.html",
+    economia: "argentina.html",
+    feriados: "argentina.html",
+    futbol: "argentina.html",
+    salmo: "cristiano.html",
+    proverbio: "cristiano.html",
+    promesas: "cristiano.html",
+    oracion: "cristiano.html",
+    culto: "cristiano.html",
+    lectura: "cristiano.html",
+    cripto: "index.html",
+    clima: "index.html",
+    reloj: "index.html",
+    efemerides: "index.html",
+    frase: "index.html",
+    horoscopo: "index.html",
+    radio: "index.html"
+  };
+
+  if (vista !== "todo") {
+    var targetId = vistasMap[vista];
+    if (targetId && !document.getElementById(targetId) && vistaPagina[vista]) {
+      window.location.replace(vistaPagina[vista] + window.location.search);
+      return;
+    }
+    Object.keys(vistasMap).forEach(function (k) {
+      var el = document.getElementById(vistasMap[k]);
+      if (el) el.hidden = vista !== k;
+    });
+  }
+
+  var ligaActual = params.get("liga") || "arg.1";
+  var selectLiga = document.getElementById("select-liga");
+  if (selectLiga && [].some.call(selectLiga.options, function (o) { return o.value === ligaActual; })) {
+    selectLiga.value = ligaActual;
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ===== Dólar Argentina =====
+  function renderTarjetasDolar(lista) {
+    return lista.map(function (d) {
+      var compra = d.compra != null ? "$" + Number(d.compra).toLocaleString("es-AR") : "-";
+      var venta = d.venta != null ? "$" + Number(d.venta).toLocaleString("es-AR") : "-";
+      return '<div class="dolar-card">' +
+        '<div class="dolar-nombre">' + esc(d.nombre || d.casa) + '</div>' +
+        '<div class="dolar-valores">' +
+          '<div class="dolar-col"><span>Compra</span><strong>' + esc(compra) + '</strong></div>' +
+          '<div class="dolar-col"><span>Venta</span><strong>' + esc(venta) + '</strong></div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function cargarDolar() {
+    if (vista !== "todo" && vista !== "dolar" && vista !== "dolar-simple") return;
+    var cont = document.getElementById("dolar-contenido");
+    var meta = document.getElementById("dolar-fecha");
+    var contSimple = document.getElementById("dolar-simple-contenido");
+    var metaSimple = document.getElementById("dolar-simple-fecha");
+
+    fetch("https://dolarapi.com/v1/dolares")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (lista) {
+        if (!Array.isArray(lista) || !lista.length) throw new Error("Sin datos");
+        var casas = ["oficial", "blue", "bolsa", "contadoconliqui", "tarjeta", "cripto"];
+        var filtrados = lista.filter(function (d) { return casas.indexOf(d.casa) !== -1; });
+        if (!filtrados.length) filtrados = lista.slice(0, 6);
+
+        var simples = lista.filter(function (d) { return d.casa === "oficial" || d.casa === "blue"; });
+
+        if (cont) cont.innerHTML = renderTarjetasDolar(filtrados);
+        if (contSimple) contSimple.innerHTML = renderTarjetasDolar(simples);
+
+        if (filtrados[0] && filtrados[0].fechaActualizacion) {
+          var f = new Date(filtrados[0].fechaActualizacion);
+          if (!isNaN(f.getTime())) {
+            var hora = "Actualizado " + f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+            if (meta) meta.textContent = hora;
+            if (metaSimple) metaSimple.textContent = hora;
+          }
+        }
+      })
+      .catch(function () {
+        if (meta) meta.textContent = "";
+        if (metaSimple) metaSimple.textContent = "";
+        if (cont) cont.innerHTML = '<div class="estado">No se pudieron cargar las cotizaciones.</div>';
+        if (contSimple) contSimple.innerHTML = '<div class="estado">No se pudieron cargar las cotizaciones.</div>';
+      });
+  }
+
+  // ===== Clima por Ciudad (Estilo Facilweb) =====
+  var ciudadActual = params.get("ciudad") || "Buenos Aires";
+  var inputCiudad = document.getElementById("input-ciudad");
+  if (inputCiudad) inputCiudad.value = ciudadActual;
+
+  function iconoClima(code, isDay) {
+    if (code === 0) return isDay ? "☀️" : "🌙";
+    if (code === 1 || code === 2) return isDay ? "⛅" : "☁️";
+    if (code === 3) return "☁️";
+    if (code === 45 || code === 48) return "🌫️";
+    if (code >= 51 && code <= 57) return "🌦️";
+    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "❄️";
+    if (code >= 95 && code <= 99) return "⛈️";
+    return "🌡️";
+  }
+
+  function cargarClimaCiudad(nombre) {
+    if (vista !== "todo" && vista !== "clima") return;
+    var q = String(nombre || "").trim();
+    if (!q) return;
+
+    var cont = document.getElementById("clima-resultado");
+    var meta = document.getElementById("clima-meta");
+    cont.innerHTML = '<div class="estado">Buscando clima de ' + esc(q) + '...</div>';
+
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (geo) {
+        var lugar = geo && geo.results && geo.results[0];
+        if (!lugar) throw new Error("NO_FOUND");
+        ciudadActual = lugar.name || q;
+        meta.textContent = [lugar.name, lugar.country].filter(Boolean).join(", ");
+
+        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lugar.latitude) +
+          "&longitude=" + encodeURIComponent(lugar.longitude) +
+          "&current=temperature_2m,weather_code,is_day&timezone=auto")
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (clima) {
+            var cur = clima && clima.current;
+            if (!cur || typeof cur.temperature_2m !== "number") throw new Error("Sin clima");
+            var icono = iconoClima(cur.weather_code, cur.is_day !== 0);
+            var temp = Math.round(cur.temperature_2m) + "°C";
+
+            cont.innerHTML = '<div class="badge-clima">' +
+              '<div class="clima-fila-top"><span>' + esc(icono) + '</span><span>' + esc(temp) + '</span></div>' +
+              '<div class="clima-fila-ciudad"><span class="clima-track">' +
+                '<span class="clima-item">' + esc(ciudadActual) + '</span>' +
+                '<span class="clima-item" aria-hidden="true">' + esc(ciudadActual) + '</span>' +
+              '</span></div>' +
+            '</div>';
+          });
+      })
+      .catch(function (err) {
+        meta.textContent = "";
+        cont.innerHTML = err && err.message === "NO_FOUND"
+          ? '<div class="estado">No encontramos esa ciudad. Probá con otro nombre (ej: Buenos Aires, Londres).</div>'
+          : '<div class="estado">No se pudo cargar el clima.</div>';
+      });
+  }
+
+  var formClima = document.getElementById("form-clima");
+  if (formClima) {
+    formClima.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cargarClimaCiudad(inputCiudad.value);
+    });
+  }
+
+  // ===== Fútbol: Partidos y Posiciones =====
+  function textoEstado(status, dateStr) {
+    var tipo = status && status.type ? status.type : {};
+    if (tipo.state === "in") {
+      return '<span class="badge-vivo">EN VIVO ' + esc(status.displayClock || "") + '</span>';
+    }
+    if (tipo.state === "post") {
+      return '<span>' + (tipo.name === "STATUS_FINAL_PEN" ? "Final (Pen.)" : "Finalizado") + '</span>';
+    }
+    var f = new Date(dateStr);
+    if (!isNaN(f.getTime())) {
+      return '<span>' + f.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " · " +
+        f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }) + '</span>';
+    }
+    return '<span>Programado</span>';
+  }
+
+  function cargarPartidos(liga) {
+    var cont = document.getElementById("futbol-partidos");
+    cont.innerHTML = '<div class="estado">Cargando partidos...</div>';
+
+    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + encodeURIComponent(liga) + "/scoreboard")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var eventos = (data && data.events) || [];
+        if (!eventos.length) {
+          cont.innerHTML = '<div class="estado">No hay partidos programados para hoy en esta liga.</div>';
+          return;
+        }
+
+        var html = '<div class="grilla-partidos">' + eventos.map(function (ev) {
+          var comp = (ev.competitions && ev.competitions[0]) || {};
+          var equipos = comp.competitors || [];
+          var local = equipos.find(function (c) { return c.homeAway === "home"; }) || equipos[0] || {};
+          var visita = equipos.find(function (c) { return c.homeAway === "away"; }) || equipos[1] || {};
+          var iniciado = ev.status && ev.status.type && ev.status.type.state !== "pre";
+
+          function fila(eq) {
+            var t = eq.team || {};
+            var logo = t.logo ? '<img src="' + esc(t.logo) + '" alt="" loading="lazy">' : "";
+            var cls = eq.winner ? "equipo-nombre ganador" : "equipo-nombre";
+            var gol = iniciado ? esc(eq.score != null ? eq.score : "0") : "-";
+            return '<div class="equipo-fila">' +
+              '<div class="equipo-info">' + logo + '<span class="' + cls + '">' + esc(t.shortDisplayName || t.displayName || "Equipo") + '</span></div>' +
+              '<span class="equipo-gol">' + gol + '</span>' +
+            '</div>';
+          }
+
+          return '<article class="partido">' +
+            '<div class="partido-estado">' + textoEstado(ev.status, ev.date) + '</div>' +
+            fila(local) +
+            fila(visita) +
+          '</article>';
+        }).join("") + '</div>';
+
+        cont.innerHTML = html;
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudieron cargar los partidos.</div>';
+      });
+  }
+
+  function statVal(stats, name) {
+    var s = (stats || []).find(function (x) { return x.name === name; });
+    return s && s.displayValue != null ? s.displayValue : "0";
+  }
+
+  function cargarTabla(liga) {
+    var cont = document.getElementById("futbol-tabla");
+    cont.innerHTML = '<div class="estado">Cargando tabla de posiciones...</div>';
+
+    fetch("https://site.api.espn.com/apis/v2/sports/soccer/" + encodeURIComponent(liga) + "/standings")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var grupos = (data && data.children) || [];
+        if (!grupos.length && data && data.standings) grupos = [data];
+        if (!grupos.length) {
+          cont.innerHTML = '<div class="estado">Tabla de posiciones no disponible para esta liga.</div>';
+          return;
+        }
+
+        var html = '<div class="grupos-tabla">' + grupos.map(function (g) {
+          var entries = ((g.standings && g.standings.entries) || []).slice().sort(function (a, b) {
+            return Number(statVal(a.stats, "rank")) - Number(statVal(b.stats, "rank"));
+          });
+
+          var filas = entries.map(function (e, idx) {
+            var t = e.team || {};
+            var logo = t.logos && t.logos[0] && t.logos[0].href
+              ? '<img src="' + esc(t.logos[0].href) + '" alt="" loading="lazy">' : "";
+            var pos = statVal(e.stats, "rank") || (idx + 1);
+            return '<tr>' +
+              '<td>' + esc(pos) + '</td>' +
+              '<td class="col-equipo"><div class="tabla-equipo">' + logo + '<span>' + esc(t.shortDisplayName || t.displayName) + '</span></div></td>' +
+              '<td class="pts">' + esc(statVal(e.stats, "points")) + '</td>' +
+              '<td>' + esc(statVal(e.stats, "gamesPlayed")) + '</td>' +
+              '<td>' + esc(statVal(e.stats, "wins")) + '</td>' +
+              '<td>' + esc(statVal(e.stats, "ties")) + '</td>' +
+              '<td>' + esc(statVal(e.stats, "losses")) + '</td>' +
+              '<td>' + esc(statVal(e.stats, "pointDifferential")) + '</td>' +
+            '</tr>';
+          }).join("");
+
+          return '<div>' +
+            (g.name ? '<div class="grupo-titulo">' + esc(g.name) + '</div>' : '') +
+            '<div class="tabla-wrap"><table>' +
+              '<thead><tr><th>#</th><th class="col-equipo">Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th></tr></thead>' +
+              '<tbody>' + filas + '</tbody>' +
+            '</table></div>' +
+          '</div>';
+        }).join("") + '</div>';
+
+        cont.innerHTML = html;
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudo cargar la tabla de posiciones.</div>';
+      });
+  }
+
+  // Tabs de Fútbol
+  var btns = document.querySelectorAll(".tab-btn");
+  var panelPartidos = document.getElementById("futbol-partidos");
+  var panelTabla = document.getElementById("futbol-tabla");
+
+  [].forEach.call(btns, function (btn) {
+    btn.addEventListener("click", function () {
+      [].forEach.call(btns, function (b) { b.classList.remove("activo"); });
+      btn.classList.add("activo");
+      var tab = btn.getAttribute("data-tab");
+      if (tab === "tabla") {
+        panelPartidos.hidden = true;
+        panelTabla.hidden = false;
+      } else {
+        panelPartidos.hidden = false;
+        panelTabla.hidden = true;
+      }
+    });
+  });
+
+  if (selectLiga) {
+    selectLiga.addEventListener("change", function () {
+      ligaActual = selectLiga.value;
+      cargarPartidos(ligaActual);
+      cargarTabla(ligaActual);
+    });
+  }
+
+  // Ocultar botones de copiar si ya está embebido en un iframe
+  if (params.get("embed") === "1" || window.self !== window.top) {
+    document.body.classList.add("modo-embed");
+  }
+
+  function copiarAlPortapapeles(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto).catch(function () { return copiarFallback(texto); });
+    }
+    return copiarFallback(texto);
+  }
+
+  function copiarFallback(texto) {
+    var ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  [].forEach.call(document.querySelectorAll(".btn-copiar"), function (btn) {
+    btn.addEventListener("click", function () {
+      var tipo = btn.getAttribute("data-copiar");
+      var q = new URLSearchParams();
+      q.set("vista", tipo);
+      if (tipo === "futbol") q.set("liga", ligaActual);
+      if (tipo === "clima") q.set("ciudad", ciudadActual);
+      if (tipo === "reloj") q.set("ciudad", relojCiudadActual);
+      if (tipo === "horoscopo") q.set("signo", signoActual);
+      if (tipo === "radio") q.set("slug", radioSlugActual);
+      if (tipo === "culto") {
+        q.set("titulo", cultoTituloActual);
+        q.set("dia", String(cultoDiaActual));
+        q.set("hora", cultoHoraActual);
+      }
+      if (tema === "oscuro") q.set("tema", "oscuro");
+      if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) q.set("color", color);
+      q.set("embed", "1");
+
+      var base = window.location.origin + window.location.pathname;
+      var url = base + "?" + q.toString();
+      var altos = {
+        dolar: "260px", "dolar-simple": "185px", conversor: "260px",
+        cripto: "200px", economia: "190px", clima: "155px", reloj: "210px",
+        efemerides: "360px", feriados: "340px", salmo: "230px",
+        proverbio: "230px", promesas: "240px", oracion: "230px",
+        culto: "210px", lectura: "220px", frase: "210px",
+        horoscopo: "310px", radio: "180px", futbol: "560px"
+      };
+      var alto = altos[tipo] || "400px";
+      var codigo = '<iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;" loading="lazy"></iframe>';
+
+      copiarAlPortapapeles(codigo).then(function () {
+        btn.classList.add("copiado");
+        btn.textContent = "✅ ¡Copiado!";
+        setTimeout(function () {
+          btn.classList.remove("copiado");
+          btn.textContent = "📋 Copiar código";
+        }, 2500);
+      });
+    });
+  });
+
+  // ===== Salmo del Día (Cristiano · Reina-Valera 1960 via bolls.life + respaldo local) =====
+  var SALMOS_DIA = [
+    { cap: 23, v: [1, 2, 3], texto: "Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará. Confortará mi alma; me guiará por sendas de justicia por amor de su nombre." },
+    { cap: 91, v: [1, 2], texto: "El que habita al abrigo del Altísimo morará bajo la sombra del Omnipotente. Diré yo a Jehová: Esperanza mía, y castillo mío; mi Dios, en quien confiaré." },
+    { cap: 121, v: [1, 2], texto: "Alzaré mis ojos a los montes; ¿de dónde vendrá mi socorro? Mi socorro viene de Jehová, que hizo los cielos y la tierra." },
+    { cap: 27, v: [1], texto: "Jehová es mi luz y mi salvación; ¿de quién temeré? Jehová es la fortaleza de mi vida; ¿de quién he de atemorizarme?" },
+    { cap: 46, v: [1, 2], texto: "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones. Por tanto, no temeremos, aunque la tierra sea removida, y se traspasen los montes al corazón del mar." },
+    { cap: 100, v: [1, 2, 3], texto: "Cantad alegres a Dios, habitantes de toda la tierra. Servid a Jehová con alegría; venid ante su presencia con regocijo. Reconoced que Jehová es Dios; él nos hizo, y no nosotros a nosotros mismos; pueblo suyo somos, y ovejas de su prado." },
+    { cap: 118, v: [24], texto: "Este es el día que hizo Jehová; nos gozaremos y alegraremos en él." },
+    { cap: 139, v: [14], texto: "Te alabaré; porque formidables, maravillosas son tus obras; estoy maravillado, y mi alma lo sabe muy bien." },
+    { cap: 37, v: [4, 5], texto: "Deléitate asimismo en Jehová, y él te concederá las peticiones de tu corazón. Encomienda a Jehová tu camino, y confía en él; y él hará." },
+    { cap: 1, v: [1, 2], texto: "Bienaventurado el varón que no anduvo en consejo de malos, ni estuvo en camino de pecadores, ni en silla de escarnecedores se ha sentado; sino que en la ley de Jehová está su delicia, y en su ley medita de día y de noche." },
+    { cap: 19, v: [1], texto: "Los cielos cuentan la gloria de Dios, y el firmamento anuncia la obra de sus manos." },
+    { cap: 34, v: [8], texto: "Gustad, y ved que es bueno Jehová; dichoso el hombre que confía en él." },
+    { cap: 103, v: [1, 2], texto: "Bendice, alma mía, a Jehová, y bendiga todo mi ser su santo nombre. Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios." },
+    { cap: 145, v: [18], texto: "Cercano está Jehová a todos los que le invocan, a todos los que le invocan de veras." },
+    { cap: 40, v: [1, 2], texto: "Pacientemente esperé a Jehová, y se inclinó a mí, y oyó mi clamor. Y me hizo sacar del pozo de la desesperación, del lodo cenagoso; puso mis pies sobre peña, y enderezó mis pasos." },
+    { cap: 62, v: [1, 2], texto: "En Dios solamente está acallada mi alma; de él viene mi salvación. El solamente es mi roca y mi salvación; es mi refugio, no resbalaré mucho." },
+    { cap: 84, v: [11], texto: "Porque sol y escudo es Jehová Dios; gracia y gloria dará Jehová. No quitará el bien a los que andan en integridad." },
+    { cap: 119, v: [105], texto: "Lámpara es a mis pies tu palabra, y lumbrera a mi camino." },
+    { cap: 126, v: [5, 6], texto: "Los que sembraron con lágrimas, con regocijo segarán. Irá andando y llorando el que lleva la preciosa semilla; mas volverá a venir con regocijo, trayendo sus gavillas." },
+    { cap: 138, v: [8], texto: "Jehová cumplirá su propósito en mí; tu misericordia, oh Jehová, es para siempre; no desampares la obra de tus manos." },
+    { cap: 147, v: [3], texto: "El sana a los quebrantados de corazón, y venda sus heridas." },
+    { cap: 16, v: [11], texto: "Me mostrarás la senda de la vida; en tu presencia hay plenitud de gozo; delicias a tu diestra para siempre." },
+    { cap: 30, v: [5], texto: "Porque un momento será su ira, pero su favor dura toda la vida. Por la noche durará el lloro, y a la mañana vendrá la alegría." },
+    { cap: 150, v: [6], texto: "Todo lo que respira alabe a JAH. Aleluya." }
+  ];
+
+  function diaDelAnio() {
+    var hoy = new Date();
+    var inicio = new Date(hoy.getFullYear(), 0, 0);
+    return Math.floor((hoy - inicio) / 86400000);
+  }
+
+  function limpiarHtml(txt) {
+    return String(txt || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function cargarSalmo() {
+    if (vista !== "todo" && vista !== "salmo") return;
+    var cont = document.getElementById("salmo-contenido");
+    var meta = document.getElementById("salmo-fecha");
+    var hoy = new Date();
+    meta.textContent = hoy.toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    var sel = SALMOS_DIA[diaDelAnio() % SALMOS_DIA.length];
+    var rango = sel.v.length > 1 ? sel.v[0] + "-" + sel.v[sel.v.length - 1] : String(sel.v[0]);
+
+    function pintarSalmo(texto) {
+      cont.innerHTML =
+        '<blockquote class="salmo-cita">“' + esc(texto) + '”</blockquote>' +
+        '<div class="salmo-ref">Salmo ' + esc(sel.cap + ":" + rango) + ' · Reina-Valera 1960</div>';
+    }
+
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
+
+    fetch("https://bolls.life/get-text/RV1960/19/" + sel.cap + "/", ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (versos) {
+        if (timer) clearTimeout(timer);
+        if (!Array.isArray(versos) || !versos.length) throw new Error("Sin datos");
+        var elegidos = versos.filter(function (x) { return sel.v.indexOf(x.verse) !== -1; });
+        if (!elegidos.length) elegidos = versos.slice(0, 2);
+        pintarSalmo(elegidos.map(function (x) { return limpiarHtml(x.text); }).join(" "));
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        pintarSalmo(sel.texto);
+      });
+  }
+
+  // ===== Horóscopo del Día =====
+  var signoActual = params.get("signo") || "aries";
+  var selectSigno = document.getElementById("select-signo");
+  if (selectSigno) {
+    if ([].some.call(selectSigno.options, function (o) { return o.value === signoActual; })) {
+      selectSigno.value = signoActual;
+    } else {
+      signoActual = "aries";
+    }
+  }
+
+  var HOROSCOPO_DATA = {
+    general: [
+      "Jornada ideal para ordenar prioridades y avanzar con paso firme en tus proyectos pendientes.",
+      "La energía del día favorece las conversaciones sinceras y los acuerdos claros.",
+      "Conviene tomarse un respiro antes de decidir; tu intuición te marcará el mejor camino.",
+      "Buen momento para animarte a probar una idea nueva sin miedo al qué dirán.",
+      "Un detalle inesperado puede alegrarte la tarde y abrirte una nueva oportunidad.",
+      "Tu constancia empieza a dar frutos; mantené el foco en lo que realmente importa.",
+      "Día propicio para cerrar etapas y hacer espacio a nuevas metas personales."
+    ],
+    amor: [
+      "Escuchar con atención fortalecerá tus vínculos.",
+      "Un gesto simple vale más que mil palabras hoy.",
+      "Aclarar lo que sentís traerá calma y cercanía.",
+      "Momento favorable para compartir tiempo de calidad.",
+      "Dejá atrás los malentendidos y apostá al diálogo."
+    ],
+    trabajo: [
+      "Organizá tu agenda para evitar distracciones.",
+      "Buen criterio para resolver un asunto pendiente.",
+      "Una charla con colegas puede destrabar un proyecto.",
+      "Cuidá los detalles antes de enviar o firmar algo.",
+      "Tu iniciativa será bien recibida por el equipo."
+    ],
+    salud: [
+      "Sumá una caminata corta y buena hidratación.",
+      "Descansar bien esta noche será clave para recargar energía.",
+      "Evitá sobrecargarte; hacé pausas activas.",
+      "Cuidá tu postura y regalate unos minutos de calma.",
+      "Elegí comidas livianas para mantener el ritmo del día."
+    ],
+    colores: ["Naranja", "Azul", "Verde", "Dorado", "Blanco", "Violeta", "Turquesa"]
+  };
+
+  function hashTexto(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) {
+      h = ((h << 5) - h) + str.charCodeAt(i);
+      h |= 0;
+    }
+    return Math.abs(h);
+  }
+
+  function cargarHoroscopo(signo) {
+    if (vista !== "todo" && vista !== "horoscopo") return;
+    var cont = document.getElementById("horoscopo-contenido");
+    var hoyStr = new Date().toISOString().slice(0, 10);
+    var seed = hashTexto(signo + "_" + hoyStr);
+
+    var g = HOROSCOPO_DATA.general[seed % HOROSCOPO_DATA.general.length];
+    var a = HOROSCOPO_DATA.amor[(seed >> 2) % HOROSCOPO_DATA.amor.length];
+    var t = HOROSCOPO_DATA.trabajo[(seed >> 3) % HOROSCOPO_DATA.trabajo.length];
+    var s = HOROSCOPO_DATA.salud[(seed >> 4) % HOROSCOPO_DATA.salud.length];
+    var colorDia = HOROSCOPO_DATA.colores[(seed >> 5) % HOROSCOPO_DATA.colores.length];
+    var num = (seed % 90) + 10;
+
+    cont.innerHTML =
+      '<div class="horo-card">' +
+        '<p class="horo-texto">' + esc(g) + '</p>' +
+        '<div class="horo-grid">' +
+          '<div class="horo-dato"><span>❤️ Amor</span><p>' + esc(a) + '</p></div>' +
+          '<div class="horo-dato"><span>💼 Trabajo</span><p>' + esc(t) + '</p></div>' +
+          '<div class="horo-dato"><span>🌿 Bienestar</span><p>' + esc(s) + '</p></div>' +
+        '</div>' +
+        '<div class="horo-extra">' +
+          '<span>🎲 Número del día: <strong>' + num + '</strong></span>' +
+          '<span>🎨 Color: <strong>' + esc(colorDia) + '</strong></span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  if (selectSigno) {
+    selectSigno.addEventListener("change", function () {
+      signoActual = selectSigno.value;
+      cargarHoroscopo(signoActual);
+    });
+  }
+
+  // ===== Conversor USD / EUR <-> ARS =====
+  var tasasConv = { dolares: [], euro: null };
+
+  function pintarConversor() {
+    if (vista !== "todo" && vista !== "conversor") return;
+    var cont = document.getElementById("conversor-contenido");
+    var monto = parseFloat(document.getElementById("conv-monto").value);
+    var modo = document.getElementById("conv-modo").value;
+    if (isNaN(monto) || monto < 0) monto = 0;
+
+    if (!tasasConv.dolares.length && !tasasConv.euro) return;
+
+    var cards = [];
+    if (modo === "usd-ars" || modo === "ars-usd") {
+      var casas = ["oficial", "blue", "bolsa", "tarjeta"];
+      tasasConv.dolares.filter(function (d) { return casas.indexOf(d.casa) !== -1; }).forEach(function (d) {
+        var rate = Number(d.venta || d.compra || 0);
+        if (!rate) return;
+        var res = modo === "usd-ars"
+          ? "$" + Math.round(monto * rate).toLocaleString("es-AR")
+          : "US$ " + (monto / rate).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        cards.push('<div class="dolar-card"><div class="dolar-nombre">Dólar ' + esc(d.nombre || d.casa) +
+          '</div><div class="dolar-col"><span>Resultado</span><strong>' + esc(res) + '</strong></div></div>');
+      });
+    } else if (tasasConv.euro) {
+      var eurRate = Number(tasasConv.euro.venta || tasasConv.euro.compra || 0);
+      if (eurRate) {
+        var resEur = modo === "eur-ars"
+          ? "$" + Math.round(monto * eurRate).toLocaleString("es-AR")
+          : "€ " + (monto / eurRate).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        cards.push('<div class="dolar-card"><div class="dolar-nombre">Euro Oficial</div>' +
+          '<div class="dolar-col"><span>Resultado</span><strong>' + esc(resEur) + '</strong></div></div>');
+      }
+    }
+    cont.innerHTML = cards.length ? cards.join("") : '<div class="estado">Sin cotización disponible.</div>';
+  }
+
+  function cargarConversor() {
+    if (vista !== "todo" && vista !== "conversor") return;
+    Promise.all([
+      fetch("https://dolarapi.com/v1/dolares").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("https://dolarapi.com/v1/cotizaciones/eur").then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      tasasConv.dolares = Array.isArray(res[0]) ? res[0] : [];
+      tasasConv.euro = res[1];
+      pintarConversor();
+    });
+  }
+
+  var convMonto = document.getElementById("conv-monto");
+  var convModo = document.getElementById("conv-modo");
+  if (convMonto) convMonto.addEventListener("input", pintarConversor);
+  if (convModo) convModo.addEventListener("change", pintarConversor);
+
+  // ===== Criptomonedas en Vivo (CoinGecko) =====
+  function cargarCripto() {
+    if (vista !== "todo" && vista !== "cripto") return;
+    var cont = document.getElementById("cripto-contenido");
+    var meta = document.getElementById("cripto-fecha");
+
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,ars&include_24hr_change=true")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var items = [
+          { id: "bitcoin", nombre: "Bitcoin (BTC)" },
+          { id: "ethereum", nombre: "Ethereum (ETH)" },
+          { id: "tether", nombre: "Tether (USDT)" }
+        ];
+        cont.innerHTML = items.map(function (it) {
+          var d = data[it.id];
+          if (!d) return "";
+          var chg = Number(d.usd_24h_change || 0);
+          var chgCls = chg >= 0 ? "var-pos" : "var-neg";
+          var chgTxt = (chg >= 0 ? "+" : "") + chg.toFixed(2) + "% (24h)";
+          var usd = "US$ " + Number(d.usd).toLocaleString("es-AR", { maximumFractionDigits: 2 });
+          var ars = "$" + Math.round(Number(d.ars)).toLocaleString("es-AR");
+          return '<div class="dolar-card">' +
+            '<div class="dolar-nombre">' + esc(it.nombre) + '</div>' +
+            '<div class="dolar-valores">' +
+              '<div class="dolar-col"><span>USD</span><strong>' + esc(usd) + '</strong></div>' +
+              '<div class="dolar-col"><span>ARS</span><strong>' + esc(ars) + '</strong></div>' +
+            '</div>' +
+            '<div class="' + chgCls + '" style="margin-top:6px;">' + esc(chgTxt) + '</div>' +
+          '</div>';
+        }).join("");
+        meta.textContent = "Actualizado " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      })
+      .catch(function () {
+        meta.textContent = "";
+        cont.innerHTML = '<div class="estado">No se pudieron cargar las criptomonedas.</div>';
+      });
+  }
+
+  // ===== Economía Argentina (Inflación y Riesgo País) =====
+  function cargarEconomia() {
+    if (vista !== "todo" && vista !== "economia") return;
+    var cont = document.getElementById("economia-contenido");
+
+    Promise.all([
+      fetch("https://api.argentinadatos.com/v1/finanzas/indices/inflacion").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais/ultimo").then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      var inf = Array.isArray(res[0]) ? res[0] : [];
+      var ultimoInf = inf.length ? inf[inf.length - 1] : null;
+      var ultimos12 = inf.slice(-12);
+      var interanual = ultimos12.length === 12
+        ? ((ultimos12.reduce(function (acc, x) { return acc * (1 + Number(x.valor) / 100); }, 1) - 1) * 100)
+        : null;
+      var rp = res[1];
+
+      var html = "";
+      if (ultimoInf) {
+        html += '<div class="dolar-card"><div class="dolar-nombre">Inflación Mensual</div>' +
+          '<div class="dolar-col"><span>' + esc(ultimoInf.fecha) + '</span><strong>' + esc(ultimoInf.valor) + '%</strong></div></div>';
+      }
+      if (interanual != null) {
+        html += '<div class="dolar-card"><div class="dolar-nombre">Inflación Interanual</div>' +
+          '<div class="dolar-col"><span>Últimos 12 meses</span><strong>' + esc(interanual.toFixed(1)) + '%</strong></div></div>';
+      }
+      if (rp && rp.valor != null) {
+        html += '<div class="dolar-card"><div class="dolar-nombre">Riesgo País</div>' +
+          '<div class="dolar-col"><span>' + esc(rp.fecha || "Último") + '</span><strong>' + esc(rp.valor) + ' pts</strong></div></div>';
+      }
+      cont.innerHTML = html || '<div class="estado">No se pudieron cargar los indicadores.</div>';
+    });
+  }
+
+  // ===== Reloj Mundial por Ciudad =====
+  var relojCiudadActual = params.get("ciudad") || "Londres";
+  var relojTzActual = "Europe/London";
+  var relojTimer = null;
+  var inputRelojCiudad = document.getElementById("input-reloj-ciudad");
+  if (inputRelojCiudad) inputRelojCiudad.value = relojCiudadActual;
+
+  function pintarReloj() {
+    var cont = document.getElementById("reloj-resultado");
+    var ahora = new Date();
+    try {
+      var hora = new Intl.DateTimeFormat("es-AR", {
+        timeZone: relojTzActual, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(ahora);
+      var fecha = new Intl.DateTimeFormat("es-AR", {
+        timeZone: relojTzActual, weekday: "long", day: "numeric", month: "long", year: "numeric"
+      }).format(ahora);
+      cont.innerHTML =
+        '<div class="reloj-box">' +
+          '<div class="reloj-hora">' + esc(hora) + '</div>' +
+          '<div class="reloj-fecha">' + esc(fecha) + '</div>' +
+          '<div class="reloj-tz">📍 ' + esc(relojCiudadActual) + ' (' + esc(relojTzActual) + ')</div>' +
+        '</div>';
+    } catch (e) {
+      cont.innerHTML = '<div class="estado">Zona horaria no compatible.</div>';
+    }
+  }
+
+  function cargarRelojCiudad(nombre) {
+    if (vista !== "todo" && vista !== "reloj") return;
+    var q = String(nombre || "").trim();
+    if (!q) return;
+    if (relojTimer) clearInterval(relojTimer);
+    document.getElementById("reloj-resultado").innerHTML = '<div class="estado">Buscando hora de ' + esc(q) + '...</div>';
+
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
+      .then(function (r) { return r.json(); })
+      .then(function (geo) {
+        var lugar = geo && geo.results && geo.results[0];
+        if (!lugar || !lugar.timezone) throw new Error("NO_FOUND");
+        relojCiudadActual = [lugar.name, lugar.country].filter(Boolean).join(", ");
+        relojTzActual = lugar.timezone;
+        pintarReloj();
+        relojTimer = setInterval(pintarReloj, 1000);
+      })
+      .catch(function () {
+        document.getElementById("reloj-resultado").innerHTML = '<div class="estado">No encontramos esa ciudad.</div>';
+      });
+  }
+
+  var formReloj = document.getElementById("form-reloj");
+  if (formReloj) {
+    formReloj.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cargarRelojCiudad(inputRelojCiudad.value);
+    });
+  }
+
+  // ===== Efemérides Latinas =====
+  function cargarEfemerides() {
+    if (vista !== "todo" && vista !== "efemerides") return;
+    var cont = document.getElementById("efem-contenido");
+    var meta = document.getElementById("efem-fecha");
+    var hoy = new Date();
+    var mm = String(hoy.getMonth() + 1).padStart(2, "0");
+    var dd = String(hoy.getDate()).padStart(2, "0");
+    meta.textContent = hoy.toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    fetch("https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/" + mm + "/" + dd)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var todos = (data && Array.isArray(data.events)) ? data.events : [];
+        var regexLatam = /\b(Argentina|Buenos Aires|México|Colombia|Chile|Perú|Uruguay|Brasil|Venezuela|Ecuador|Bolivia|Paraguay|Cuba|Puerto Rico|República Dominicana|Guatemala|Costa Rica|Panamá|Honduras|El Salvador|Nicaragua|Latinoamérica|América Latina|Hispanoamérica|España|Madrid)\b/i;
+        var latinos = todos.filter(function (ev) { return regexLatam.test(ev.text || ""); });
+        var otros = todos.filter(function (ev) { return !regexLatam.test(ev.text || ""); });
+        var elegidos = latinos.concat(otros).slice(0, 5);
+
+        if (!elegidos.length) {
+          cont.innerHTML = '<div class="estado">No hay efemérides disponibles hoy.</div>';
+          return;
+        }
+        cont.innerHTML = '<ul class="efem-lista">' + elegidos.map(function (ev) {
+          return '<li><strong>' + esc(ev.year) + '</strong>' + esc(ev.text) + '</li>';
+        }).join("") + '</ul>';
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudieron cargar las efemérides.</div>';
+      });
+  }
+
+  // ===== Próximos Feriados en Argentina (4 feriados) =====
+  function cargarFeriados() {
+    if (vista !== "todo" && vista !== "feriados") return;
+    var cont = document.getElementById("feriados-contenido");
+    var hoy = new Date();
+    var hoyIso = hoy.toISOString().slice(0, 10);
+    var anio = hoy.getFullYear();
+
+    Promise.all([
+      fetch("https://api.argentinadatos.com/v1/feriados/" + anio).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("https://api.argentinadatos.com/v1/feriados/" + (anio + 1)).then(function (r) { return r.json(); }).catch(function () { return []; })
+    ]).then(function (res) {
+      var todos = (Array.isArray(res[0]) ? res[0] : []).concat(Array.isArray(res[1]) ? res[1] : []);
+      var proximos = todos.filter(function (f) { return f.fecha >= hoyIso; }).slice(0, 4);
+
+      if (!proximos.length) {
+        cont.innerHTML = '<div class="estado">No hay próximos feriados disponibles.</div>';
+        return;
+      }
+
+      cont.innerHTML = proximos.map(function (f) {
+        var fechaObj = new Date(f.fecha + "T00:00:00");
+        var diffDias = Math.ceil((fechaObj - new Date(hoyIso + "T00:00:00")) / 86400000);
+        var txtDias = diffDias === 0 ? "¡Es hoy!" : (diffDias === 1 ? "Mañana" : "Faltan " + diffDias + " días");
+        var fechaLinda = !isNaN(fechaObj.getTime())
+          ? fechaObj.toLocaleDateString("es-AR", { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+          : f.fecha;
+
+        return '<div class="feriado-banner" style="margin-bottom:8px;">' +
+          '<div><strong>' + esc(f.nombre) + '</strong><div class="widget-meta">' + esc(fechaLinda) + ' · ' + esc(f.tipo) + '</div></div>' +
+          '<span class="feriado-dias">' + esc(txtDias) + '</span>' +
+        '</div>';
+      }).join("");
+    }).catch(function () {
+      cont.innerHTML = '<div class="estado">No se pudieron cargar los feriados.</div>';
+    });
+  }
+
+  // ===== Frase del Día =====
+  var FRASES_DIA = [
+    { t: "La música expresa lo que no puede ser dicho y aquello sobre lo que es imposible permanecer en silencio.", a: "Victor Hugo" },
+    { t: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", a: "Robert Collier" },
+    { t: "Haz de cada día tu obra maestra.", a: "John Wooden" },
+    { t: "La mejor manera de predecir el futuro es creándolo.", a: "Peter Drucker" },
+    { t: "No cuentes los días, haz que los días cuenten.", a: "Muhammad Ali" },
+    { t: "La actitud es una pequeña cosa que hace una gran diferencia.", a: "Winston Churchill" },
+    { t: "Donde hay voluntad, siempre hay un camino.", a: "Proverbio" },
+    { t: "Cree que puedes y ya estarás a mitad de camino.", a: "Theodore Roosevelt" },
+    { t: "Cada mañana nacemos de nuevo. Lo que hacemos hoy es lo que más importa.", a: "Buda" },
+    { t: "La alegría más grande no está en no caer nunca, sino en levantarse cada vez.", a: "Confucio" },
+    { t: "Lo que haces hoy puede mejorar todos tus mañanas.", a: "Ralph Marston" },
+    { t: "Sé el cambio que quieres ver en el mundo.", a: "Mahatma Gandhi" }
+  ];
+
+  function cargarFrase() {
+    if (vista !== "todo" && vista !== "frase") return;
+    var cont = document.getElementById("frase-contenido");
+    var meta = document.getElementById("frase-fecha");
+    meta.textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+    var f = FRASES_DIA[diaDelAnio() % FRASES_DIA.length];
+    cont.innerHTML =
+      '<blockquote class="salmo-cita">“' + esc(f.t) + '”</blockquote>' +
+      '<div class="salmo-ref">— ' + esc(f.a) + '</div>';
+  }
+
+  // ===== Mini-Widget RadioNube (Sonando Ahora) =====
+  var radioSlugActual = params.get("slug") || "radiomax";
+  var inputSlug = document.getElementById("input-slug");
+  if (inputSlug) inputSlug.value = radioSlugActual;
+  var radioAudio = null;
+
+  function cargarRadio(slug) {
+    if (vista !== "todo" && vista !== "radio") return;
+    var s = String(slug || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    if (!s) return;
+    radioSlugActual = s;
+    var cont = document.getElementById("radio-resultado");
+    cont.innerHTML = '<div class="estado">Cargando ' + esc(s) + '...</div>';
+
+    if (radioAudio) { radioAudio.pause(); radioAudio = null; }
+
+    fetch("https://json.servidordeapp.net/" + encodeURIComponent(s) + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (remoto) {
+        var logo = remoto.logo_general_url || remoto.cover_url || "";
+        var stream = remoto.audio_streaming_url ||
+          (remoto.audio_server_number && remoto.audio_server_port
+            ? "https://radio" + remoto.audio_server_number + ".servidorderadio.net:" + remoto.audio_server_port + "/stream"
+            : "");
+        var dialTxt = remoto.dial ? " · " + remoto.dial : "";
+
+        cont.innerHTML =
+          '<div class="radio-card">' +
+            (logo ? '<img class="radio-logo" src="' + esc(logo) + '" alt="' + esc(remoto.name || s) + '">' : '') +
+            '<div class="radio-info">' +
+              '<div class="radio-nombre">' + esc(remoto.name || s) + esc(dialTxt) + '</div>' +
+              '<div class="radio-tema" id="radio-now-playing">' + esc(remoto.slogan || "En vivo las 24 hs") + '</div>' +
+            '</div>' +
+            (stream ? '<button type="button" class="radio-btn-play" id="btn-radio-play">▶ Escuchar</button>' : '') +
+          '</div>';
+
+        if (stream) {
+          radioAudio = new Audio(stream);
+          var btnPlay = document.getElementById("btn-radio-play");
+          btnPlay.addEventListener("click", function () {
+            if (radioAudio.paused) {
+              radioAudio.play();
+              btnPlay.textContent = "⏸ Pausar";
+            } else {
+              radioAudio.pause();
+              btnPlay.textContent = "▶ Escuchar";
+            }
+          });
+        }
+
+        if (remoto.radio_url_api) {
+          fetch(remoto.radio_url_api)
+            .then(function (r) { return r.json(); })
+            .then(function (info) {
+              var np = document.getElementById("radio-now-playing");
+              if (np && info && info.title) np.textContent = "🎵 " + info.title;
+            })
+            .catch(function () {});
+        }
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No encontramos la radio "' + esc(s) + '".</div>';
+      });
+  }
+
+  var formRadio = document.getElementById("form-radio");
+  if (formRadio) {
+    formRadio.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cargarRadio(inputSlug.value);
+    });
+  }
+
+  // ===== Proverbio del Día (1 al 31 · Libro 20 en bolls.life) =====
+  var PROVERBIOS_CLAVE = {
+    1: { v: 7, t: "El principio de la sabiduría es el temor de Jehová; los insensatos desprecian la sabiduría y la enseñanza." },
+    2: { v: 6, t: "Porque Jehová da la sabiduría, y de su boca viene el conocimiento y la inteligencia." },
+    3: { v: 5, t: "Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia." },
+    4: { v: 23, t: "Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida." },
+    5: { v: 21, t: "Porque los caminos del hombre están ante los ojos de Jehová, y él considera todas sus veredas." },
+    6: { v: 6, t: "Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio." },
+    7: { v: 2, t: "Guarda mis mandamientos y vivirás, y mi ley como las niñas de tus ojos." },
+    8: { v: 17, t: "Yo amo a los que me aman, y me hallan los que temprano me buscan." },
+    9: { v: 10, t: "El temor de Jehová es el principio de la sabiduría, y el conocimiento del Santísimo es la inteligencia." },
+    10: { v: 12, t: "El odio despierta rencillas; pero el amor cubrirá todas las faltas." },
+    11: { v: 25, t: "El alma generosa será prosperada; y el que saciare, él también será saciado." },
+    12: { v: 25, t: "La congoja en el corazón del hombre lo abate; mas la buena palabra lo alegra." },
+    13: { v: 20, t: "El que anda con sabios, sabio será; mas el que se junta con necios será quebrantado." },
+    14: { v: 26, t: "En el temor de Jehová está la fuerte confianza; y esperanza tendrán sus hijos." },
+    15: { v: 1, t: "La blanda respuesta quita la ira; mas la palabra áspera hace subir el furor." },
+    16: { v: 3, t: "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados." },
+    17: { v: 17, t: "En todo tiempo ama el amigo, y es como un hermano en tiempo de angustia." },
+    18: { v: 10, t: "Torre fuerte es el nombre de Jehová; a él correrá el justo, y será levantado." },
+    19: { v: 21, t: "Muchos pensamientos hay en el corazón del hombre; mas el consejo de Jehová permanecerá." },
+    20: { v: 7, t: "Camina en su integridad el justo; sus hijos son dichosos después de él." },
+    21: { v: 21, t: "El que sigue la justicia y la misericordia hallará la vida, la justicia y la honra." },
+    22: { v: 6, t: "Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él." },
+    23: { v: 17, t: "No tenga tu corazón envidia de los pecadores, antes persevera en el temor de Jehová todo el tiempo." },
+    24: { v: 16, t: "Porque siete veces cae el justo, y vuelve a levantarse." },
+    25: { v: 11, t: "Manzana de oro con figuras de plata es la palabra dicha como conviene." },
+    26: { v: 20, t: "Sin leña se apaga el fuego, y donde no hay chismoso, cesa la contienda." },
+    27: { v: 17, t: "Hierro con hierro se aguza; y así el hombre aguza el rostro de su amigo." },
+    28: { v: 13, t: "El que encubre sus pecados no prosperará; mas el que los confiesa y se aparta alcanzará misericordia." },
+    29: { v: 25, t: "El temor del hombre pondrá lazo; mas el que confía en Jehová será exaltado." },
+    30: { v: 5, t: "Toda palabra de Dios es limpia; él es escudo a los que en él esperan." },
+    31: { v: 30, t: "Engañosa es la gracia, y vana la hermosura; la mujer que teme a Jehová, ésa será alabada." }
+  };
+
+  function cargarProverbio() {
+    if (vista !== "todo" && vista !== "proverbio") return;
+    var cont = document.getElementById("proverbio-contenido");
+    var hoy = new Date();
+    var cap = hoy.getDate();
+    var info = PROVERBIOS_CLAVE[cap] || PROVERBIOS_CLAVE[1];
+    document.getElementById("proverbio-fecha").textContent = "Día " + cap + " del mes";
+
+    function pintarProv(txt) {
+      cont.innerHTML =
+        '<blockquote class="salmo-cita">“' + esc(txt) + '”</blockquote>' +
+        '<div class="salmo-ref">Proverbios ' + esc(cap + ":" + info.v) + ' · Reina-Valera 1960</div>';
+    }
+
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
+    fetch("https://bolls.life/get-text/RV1960/20/" + cap + "/", ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP"); return r.json(); })
+      .then(function (versos) {
+        if (timer) clearTimeout(timer);
+        var hallado = (versos || []).find(function (x) { return x.verse === info.v; });
+        pintarProv(hallado ? limpiarHtml(hallado.text) : info.t);
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        pintarProv(info.t);
+      });
+  }
+
+  // ===== Caja de Promesas Bíblicas =====
+  var PROMESAS_BIBLICAS = [
+    { ref: "Isaías 41:10", libro: 23, cap: 41, v: 10, t: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia." },
+    { ref: "Jeremías 29:11", libro: 24, cap: 29, v: 11, t: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis." },
+    { ref: "Filipenses 4:13", libro: 50, cap: 4, v: 13, t: "Todo lo puedo en Cristo que me fortalece." },
+    { ref: "Romanos 8:28", libro: 45, cap: 8, v: 28, t: "Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien." },
+    { ref: "Mateo 11:28", libro: 40, cap: 11, v: 28, t: "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar." },
+    { ref: "Juan 14:27", libro: 43, cap: 14, v: 27, t: "La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo." },
+    { ref: "Josué 1:9", libro: 6, cap: 1, v: 9, t: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas." },
+    { ref: "Salmos 37:5", libro: 19, cap: 37, v: 5, t: "Encomienda a Jehová tu camino, y confía en él; y él hará." },
+    { ref: "1 Pedro 5:7", libro: 60, cap: 5, v: 7, t: "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros." },
+    { ref: "2 Corintios 12:9", libro: 47, cap: 12, v: 9, t: "Bástate mi gracia; porque mi poder se perfecciona en la debilidad." }
+  ];
+  var promesaIdx = diaDelAnio() % PROMESAS_BIBLICAS.length;
+
+  function mostrarPromesa(idx) {
+    if (vista !== "todo" && vista !== "promesas") return;
+    var p = PROMESAS_BIBLICAS[idx % PROMESAS_BIBLICAS.length];
+    var cont = document.getElementById("promesas-contenido");
+    cont.innerHTML =
+      '<blockquote class="salmo-cita">“' + esc(p.t) + '”</blockquote>' +
+      '<div class="salmo-ref">' + esc(p.ref) + ' · Reina-Valera 1960</div>';
+  }
+
+  var btnOtraPromesa = document.getElementById("btn-otra-promesa");
+  if (btnOtraPromesa) {
+    btnOtraPromesa.addEventListener("click", function () {
+      promesaIdx = (promesaIdx + 1) % PROMESAS_BIBLICAS.length;
+      mostrarPromesa(promesaIdx);
+    });
+  }
+
+  // ===== Motivo de Oración del Día =====
+  var ORACIONES_DIA = [
+    { tema: "Por la familia y el hogar", texto: "Oremos hoy por la unidad, el perdón y la paz en cada hogar que nos escucha.", ref: "Josué 24:15" },
+    { tema: "Por sanidad y fortaleza", texto: "Levantamos una oración por quienes atraviesan momentos de enfermedad o dolor, confiando en el consuelo de Dios.", ref: "Salmos 147:3" },
+    { tema: "Por el trabajo y la provisión", texto: "Pedimos dirección y puertas abiertas para quienes buscan empleo o emprenden nuevos proyectos.", ref: "Filipenses 4:19" },
+    { tema: "Por la paz en nuestras ciudades", texto: "Oremos por las autoridades, los barrios y la tranquilidad de toda nuestra comunidad.", ref: "1 Timoteo 2:1-2" },
+    { tema: "Por los jóvenes y estudiantes", texto: "Oramos por sabiduría, propósito y protección para los jóvenes en sus estudios y decisiones.", ref: "1 Timoteo 4:12" },
+    { tema: "Por gratitud y gozo", texto: "Damos gracias a Dios por un nuevo día, por la vida y por Su fidelidad en todo tiempo.", ref: "1 Tesalonicenses 5:18" },
+    { tema: "Por la iglesia y las radios cristianas", texto: "Oremos para que el mensaje de fe y esperanza siga llegando a cada rincón a través de los medios.", ref: "Romanos 10:17" }
+  ];
+
+  function cargarOracion() {
+    if (vista !== "todo" && vista !== "oracion") return;
+    var cont = document.getElementById("oracion-contenido");
+    document.getElementById("oracion-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+    var o = ORACIONES_DIA[diaDelAnio() % ORACIONES_DIA.length];
+    cont.innerHTML =
+      '<div class="horo-card">' +
+        '<div class="dolar-nombre" style="margin-bottom:0;">🙏 ' + esc(o.tema) + '</div>' +
+        '<p class="horo-texto">' + esc(o.texto) + '</p>' +
+        '<div class="salmo-ref">' + esc(o.ref) + '</div>' +
+      '</div>';
+  }
+
+  // ===== Cuenta Regresiva para el Próximo Culto =====
+  var cultoTituloActual = params.get("titulo") || "Culto Dominical";
+  var cultoDiaActual = params.get("dia") != null ? parseInt(params.get("dia"), 10) : 0;
+  if (isNaN(cultoDiaActual) || cultoDiaActual < 0 || cultoDiaActual > 6) cultoDiaActual = 0;
+  var cultoHoraActual = /^\d{2}:\d{2}$/.test(params.get("hora") || "") ? params.get("hora") : "10:00";
+
+  var inputCultoTitulo = document.getElementById("input-culto-titulo");
+  var selectCultoDia = document.getElementById("select-culto-dia");
+  var inputCultoHora = document.getElementById("input-culto-hora");
+  if (inputCultoTitulo) inputCultoTitulo.value = cultoTituloActual;
+  if (selectCultoDia) selectCultoDia.value = String(cultoDiaActual);
+  if (inputCultoHora) inputCultoHora.value = cultoHoraActual;
+
+  var DIAS_CULTO = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  var cultoTimer = null;
+
+  function pintarCulto() {
+    if (vista !== "todo" && vista !== "culto") return;
+    var ahora = new Date();
+    var partes = cultoHoraActual.split(":");
+    var hh = parseInt(partes[0], 10);
+    var mm = parseInt(partes[1], 10);
+
+    var objetivo = new Date(ahora);
+    objetivo.setHours(hh, mm, 0, 0);
+    var diffDias = (cultoDiaActual - ahora.getDay() + 7) % 7;
+    if (diffDias === 0 && objetivo <= ahora) diffDias = 7;
+    objetivo.setDate(ahora.getDate() + diffDias);
+
+    var ms = Math.max(0, objetivo - ahora);
+    var d = Math.floor(ms / 86400000);
+    var h = Math.floor((ms % 86400000) / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+
+    document.getElementById("culto-resultado").innerHTML =
+      '<div class="reloj-box">' +
+        '<div class="dolar-nombre" style="margin-bottom:4px;">⛪ ' + esc(cultoTituloActual) + '</div>' +
+        '<div class="reloj-hora">' + (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s) + '</div>' +
+        '<div class="reloj-tz">Todos los ' + esc(DIAS_CULTO[cultoDiaActual]) + ' · ' + esc(cultoHoraActual) + ' hs</div>' +
+      '</div>';
+  }
+
+  var formCulto = document.getElementById("form-culto");
+  if (formCulto) {
+    formCulto.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cultoTituloActual = inputCultoTitulo.value.trim() || "Culto Dominical";
+      cultoDiaActual = parseInt(selectCultoDia.value, 10) || 0;
+      cultoHoraActual = inputCultoHora.value || "10:00";
+      pintarCulto();
+    });
+  }
+
+  // ===== Lectura Bíblica del Día (Plan anual) =====
+  var LIBROS_AT = [
+    ["Génesis", 50], ["Éxodo", 40], ["Levítico", 27], ["Números", 36], ["Deuteronomio", 34],
+    ["Josué", 24], ["Jueces", 21], ["Rut", 4], ["1 Samuel", 31], ["2 Samuel", 24],
+    ["1 Reyes", 22], ["2 Reyes", 25], ["1 Crónicas", 29], ["2 Crónicas", 36], ["Esdras", 10],
+    ["Nehemías", 13], ["Ester", 10], ["Job", 42], ["Proverbios", 31], ["Eclesiastés", 12],
+    ["Cantares", 8], ["Isaías", 66], ["Jeremías", 52], ["Lamentaciones", 5], ["Ezequiel", 48],
+    ["Daniel", 12], ["Oseas", 14], ["Joel", 3], ["Amós", 9], ["Abdías", 1],
+    ["Jonás", 4], ["Miqueas", 7], ["Nahúm", 3], ["Habacuc", 3], ["Sofonías", 3],
+    ["Hageo", 2], ["Zacarías", 14], ["Malaquías", 4]
+  ];
+  var LIBROS_NT = [
+    ["Mateo", 28], ["Marcos", 16], ["Lucas", 24], ["Juan", 21], ["Hechos", 28],
+    ["Romanos", 16], ["1 Corintios", 16], ["2 Corintios", 13], ["Gálatas", 6], ["Efesios", 6],
+    ["Filipenses", 4], ["Colosenses", 4], ["1 Tesalonicenses", 5], ["2 Tesalonicenses", 3],
+    ["1 Timoteo", 6], ["2 Timoteo", 4], ["Tito", 3], ["Filemón", 1], ["Hebreos", 13],
+    ["Santiago", 5], ["1 Pedro", 5], ["2 Pedro", 3], ["1 Juan", 5], ["2 Juan", 1],
+    ["3 Juan", 1], ["Judas", 1], ["Apocalipsis", 22]
+  ];
+
+  function expandirCapitulos(lista) {
+    var out = [];
+    lista.forEach(function (item) {
+      for (var c = 1; c <= item[1]; c++) out.push(item[0] + " " + c);
+    });
+    return out;
+  }
+
+  function cargarLectura() {
+    if (vista !== "todo" && vista !== "lectura") return;
+    document.getElementById("lectura-fecha").textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+    var dia = diaDelAnio();
+    var at = expandirCapitulos(LIBROS_AT);
+    var nt = expandirCapitulos(LIBROS_NT);
+    var salmoCap = ((dia - 1) % 150) + 1;
+    var capAt = at[(dia * 2) % at.length];
+    var capNt = nt[dia % nt.length];
+
+    document.getElementById("lectura-contenido").innerHTML =
+      '<div class="grilla-dolar">' +
+        '<div class="dolar-card"><div class="dolar-nombre">Antiguo Testamento</div><div class="dolar-col"><span>Hoy</span><strong>' + esc(capAt) + '</strong></div></div>' +
+        '<div class="dolar-card"><div class="dolar-nombre">Salmos</div><div class="dolar-col"><span>Hoy</span><strong>Salmo ' + salmoCap + '</strong></div></div>' +
+        '<div class="dolar-card"><div class="dolar-nombre">Nuevo Testamento</div><div class="dolar-col"><span>Hoy</span><strong>' + esc(capNt) + '</strong></div></div>' +
+      '</div>';
+  }
+
+  if (document.getElementById("widget-dolar") || document.getElementById("widget-dolar-simple")) cargarDolar();
+  if (document.getElementById("widget-conversor")) cargarConversor();
+  if (document.getElementById("widget-cripto")) cargarCripto();
+  if (document.getElementById("widget-economia")) cargarEconomia();
+  if (document.getElementById("widget-clima")) cargarClimaCiudad(ciudadActual);
+  if (document.getElementById("widget-reloj")) cargarRelojCiudad(relojCiudadActual);
+  if (document.getElementById("widget-efemerides")) cargarEfemerides();
+  if (document.getElementById("widget-feriados")) cargarFeriados();
+  if (document.getElementById("widget-salmo")) cargarSalmo();
+  if (document.getElementById("widget-proverbio")) cargarProverbio();
+  if (document.getElementById("widget-promesas")) mostrarPromesa(promesaIdx);
+  if (document.getElementById("widget-oracion")) cargarOracion();
+  if (document.getElementById("widget-culto")) {
+    pintarCulto();
+    if (vista === "todo" || vista === "culto") cultoTimer = setInterval(pintarCulto, 1000);
+  }
+  if (document.getElementById("widget-lectura")) cargarLectura();
+  if (document.getElementById("widget-frase")) cargarFrase();
+  if (document.getElementById("widget-horoscopo")) cargarHoroscopo(signoActual);
+  if (document.getElementById("widget-radio")) cargarRadio(radioSlugActual);
+  if (document.getElementById("widget-futbol") && (vista === "todo" || vista === "futbol")) {
+    cargarPartidos(ligaActual);
+    cargarTabla(ligaActual);
+  }
+})();
