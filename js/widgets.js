@@ -64,6 +64,18 @@
     "futbol-laliga": "widget-futbol-laliga",
     "futbol-premier": "widget-futbol-premier",
     "futbol-champions": "widget-futbol-champions",
+    "futbol-col": "widget-futbol-col",
+    "futbol-chi": "widget-futbol-chi",
+    "futbol-uru": "widget-futbol-uru",
+    "dolar-co": "widget-dolar-co",
+    "conversor-co": "widget-conversor-co",
+    "feriados-co": "widget-feriados-co",
+    "dolar-cl": "widget-dolar-cl",
+    "conversor-cl": "widget-conversor-cl",
+    "feriados-cl": "widget-feriados-cl",
+    "dolar-uy": "widget-dolar-uy",
+    "conversor-uy": "widget-conversor-uy",
+    "feriados-uy": "widget-feriados-uy",
     nba: "widget-nba",
     f1: "widget-f1",
     tenis: "widget-tenis"
@@ -94,6 +106,18 @@
     "futbol-laliga": "deportes.html",
     "futbol-premier": "deportes.html",
     "futbol-champions": "deportes.html",
+    "futbol-col": "deportes.html",
+    "futbol-chi": "deportes.html",
+    "futbol-uru": "deportes.html",
+    "dolar-co": "colombia.html",
+    "conversor-co": "colombia.html",
+    "feriados-co": "colombia.html",
+    "dolar-cl": "chile.html",
+    "conversor-cl": "chile.html",
+    "feriados-cl": "chile.html",
+    "dolar-uy": "uruguay.html",
+    "conversor-uy": "uruguay.html",
+    "feriados-uy": "uruguay.html",
     nba: "deportes.html",
     f1: "deportes.html",
     tenis: "deportes.html"
@@ -529,6 +553,18 @@
     "futbol-laliga": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-premier": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-champions": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-col": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-chi": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-uru": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "dolar-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
+    "conversor-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
+    "feriados-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
+    "dolar-cl": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Chile" },
+    "conversor-cl": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Chile" },
+    "feriados-cl": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Chile" },
+    "dolar-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
+    "conversor-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
+    "feriados-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
     nba: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     f1: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     tenis: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
@@ -607,6 +643,10 @@
         "futbol-arg": "520px", "futbol-libertadores": "520px",
         "futbol-sudamericana": "520px", "futbol-laliga": "520px",
         "futbol-premier": "520px", "futbol-champions": "520px",
+        "futbol-col": "520px", "futbol-chi": "520px", "futbol-uru": "520px",
+        "dolar-co": "260px", "conversor-co": "250px", "feriados-co": "340px",
+        "dolar-cl": "260px", "conversor-cl": "250px", "feriados-cl": "340px",
+        "dolar-uy": "260px", "conversor-uy": "250px", "feriados-uy": "340px",
         nba: "520px", f1: "340px", tenis: "360px"
       };
       var alto = altos[tipo] || "400px";
@@ -1496,6 +1536,152 @@
   }
   if (root.getElementById("widget-f1")) cargarF1();
   if (root.getElementById("widget-tenis")) cargarTenis();
+
+  // ===== Widgets por País (Colombia, Chile, Uruguay) =====
+  var PAISES_LATAM = [
+    { id: "co", cc: "CO", locale: "es-CO", moneda: "COP", simbolo: "$ ", decimales: 0 },
+    { id: "cl", cc: "CL", locale: "es-CL", moneda: "CLP", simbolo: "$ ", decimales: 0 },
+    { id: "uy", cc: "UY", locale: "es-UY", moneda: "UYU", simbolo: "$U ", decimales: 2 }
+  ];
+
+  function formatearMonedaPais(val, cfg) {
+    if (val == null || isNaN(Number(val))) return "-";
+    return cfg.simbolo + Number(val).toLocaleString(cfg.locale, {
+      minimumFractionDigits: cfg.decimales,
+      maximumFractionDigits: cfg.decimales
+    });
+  }
+
+  function cargarPaisDolar(cfg) {
+    var clave = "dolar-" + cfg.id;
+    var cont = root.getElementById(clave + "-contenido");
+    if (!cont || (vista !== "todo" && vista !== clave)) return;
+    var meta = root.getElementById(clave + "-fecha");
+
+    fetch("https://" + cfg.id + ".dolarapi.com/v1/cotizaciones")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (lista) {
+        if (!Array.isArray(lista) || !lista.length) throw new Error("Sin datos");
+        cont.innerHTML = lista.slice(0, 6).map(function (d) {
+          var compra = d.compra != null ? formatearMonedaPais(d.compra, cfg) : "-";
+          var venta = d.venta != null ? formatearMonedaPais(d.venta, cfg) : (d.ultimoCierre != null ? formatearMonedaPais(d.ultimoCierre, cfg) : "-");
+          return '<div class="dolar-card">' +
+            '<div class="dolar-nombre">' + esc(d.nombre || d.moneda) + '</div>' +
+            '<div class="dolar-valores">' +
+              '<div class="dolar-col"><span>Compra</span><strong>' + esc(compra) + '</strong></div>' +
+              '<div class="dolar-col"><span>Venta</span><strong>' + esc(venta) + '</strong></div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        if (meta && lista[0] && lista[0].fechaActualizacion) {
+          var f = new Date(lista[0].fechaActualizacion);
+          if (!isNaN(f.getTime())) {
+            meta.textContent = "Actualizado " + f.toLocaleTimeString(cfg.locale, { hour: "2-digit", minute: "2-digit" });
+          }
+        }
+      })
+      .catch(function () {
+        if (meta) meta.textContent = "";
+        cont.innerHTML = '<div class="estado">No se pudieron cargar las cotizaciones.</div>';
+      });
+  }
+
+  function inicializarConversorPais(cfg) {
+    var clave = "conversor-" + cfg.id;
+    var cont = root.getElementById(clave + "-contenido");
+    var inpMonto = root.getElementById("conv-" + cfg.id + "-monto");
+    var selModo = root.getElementById("conv-" + cfg.id + "-modo");
+    if (!cont || !inpMonto || !selModo || (vista !== "todo" && vista !== clave)) return;
+
+    var tasas = [];
+
+    function pintar() {
+      var monto = parseFloat(inpMonto.value);
+      if (isNaN(monto) || monto < 0) monto = 0;
+      var modo = selModo.value;
+      if (!tasas.length) return;
+
+      var cards = [];
+      if (modo === "usd-loc" || modo === "loc-usd") {
+        tasas.filter(function (d) { return (d.moneda || "").indexOf("USD") === 0; }).slice(0, 3).forEach(function (d) {
+          var rate = Number(d.venta || d.ultimoCierre || d.compra || 0);
+          if (!rate) return;
+          var res = modo === "usd-loc"
+            ? formatearMonedaPais(monto * rate, cfg)
+            : "US$ " + (monto / rate).toLocaleString(cfg.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          cards.push('<div class="dolar-card"><div class="dolar-nombre">' + esc(d.nombre || d.moneda) +
+            '</div><div class="dolar-col"><span>Resultado</span><strong>' + esc(res) + '</strong></div></div>');
+        });
+      } else {
+        var eur = tasas.find(function (d) { return d.moneda === "EUR"; });
+        if (eur) {
+          var eurRate = Number(eur.venta || eur.ultimoCierre || eur.compra || 0);
+          if (eurRate) {
+            var resEur = modo === "eur-loc"
+              ? formatearMonedaPais(monto * eurRate, cfg)
+              : "€ " + (monto / eurRate).toLocaleString(cfg.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            cards.push('<div class="dolar-card"><div class="dolar-nombre">' + esc(eur.nombre || "Euro") +
+              '</div><div class="dolar-col"><span>Resultado</span><strong>' + esc(resEur) + '</strong></div></div>');
+          }
+        }
+      }
+      cont.innerHTML = cards.length ? cards.join("") : '<div class="estado">Sin cotización disponible.</div>';
+    }
+
+    inpMonto.addEventListener("input", pintar);
+    selModo.addEventListener("change", pintar);
+
+    fetch("https://" + cfg.id + ".dolarapi.com/v1/cotizaciones")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (lista) {
+        tasas = Array.isArray(lista) ? lista : [];
+        pintar();
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudo cargar el conversor.</div>';
+      });
+  }
+
+  function cargarFeriadosNager(cfg) {
+    var clave = "feriados-" + cfg.id;
+    var cont = root.getElementById(clave + "-contenido");
+    if (!cont || (vista !== "todo" && vista !== clave)) return;
+
+    fetch("https://date.nager.at/api/v3/NextPublicHolidays/" + cfg.cc)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (lista) {
+        var hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+        var proximos = (Array.isArray(lista) ? lista : []).slice(0, 4);
+        if (!proximos.length) {
+          cont.innerHTML = '<div class="estado">No se encontraron próximos feriados.</div>';
+          return;
+        }
+        cont.innerHTML = proximos.map(function (f) {
+          var fechaObj = new Date(f.date + "T00:00:00");
+          var dias = Math.ceil((fechaObj - hoy) / 86400000);
+          var txtDias = dias <= 0 ? "¡Es hoy!" : (dias === 1 ? "Mañana" : "Faltan " + dias + " días");
+          var fechaLinda = !isNaN(fechaObj.getTime())
+            ? fechaObj.toLocaleDateString(cfg.locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+            : f.date;
+          var tipoTxt = Array.isArray(f.types) && f.types.length ? f.types[0] : "Feriado";
+          return '<div class="feriado-banner" style="margin-bottom:8px;">' +
+            '<div><strong>' + esc(f.localName || f.name) + '</strong><div class="widget-meta">' + esc(fechaLinda) + ' · ' + esc(tipoTxt) + '</div></div>' +
+            '<span class="feriado-dias">' + esc(txtDias) + '</span>' +
+          '</div>';
+        }).join("");
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudieron cargar los feriados.</div>';
+      });
+  }
+
+  PAISES_LATAM.forEach(function (cfg) {
+    cargarPaisDolar(cfg);
+    inicializarConversorPais(cfg);
+    cargarFeriadosNager(cfg);
+  });
   }
 
   window.RadioNubeWidgets = { init: init };

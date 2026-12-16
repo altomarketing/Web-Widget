@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header class="topbar-widgets">
@@ -29,12 +29,18 @@
           <a href="index.html">🏠 Inicio</a>
           <a href="generales.html">🌐 Generales</a>
           <a href="argentina.html">🇦🇷 Argentina</a>
+          <a href="colombia.html">🇨🇴 Colombia</a>
+          <a href="chile.html">🇨🇱 Chile</a>
+          <a href="uruguay.html">🇺🇾 Uruguay</a>
           <a href="deportes.html" class="activo">⚽ Deportes</a>
           <a href="cristiano.html">✝️ Cristiano</a>
         </nav>
       </div>
-      <nav class="nav-anclas" aria-label="Ir a widget">
+      <nav class="nav-anclas" data-seccion="Deportes" aria-label="Ir a widget">
         <a href="#widget-futbol-arg">🇦🇷 Liga Profesional</a>
+        <a href="#widget-futbol-col">🇨🇴 Liga BetPlay</a>
+        <a href="#widget-futbol-chi">🇨🇱 Primera Chile</a>
+        <a href="#widget-futbol-uru">🇺🇾 Liga Uruguaya</a>
         <a href="#widget-futbol-libertadores">🏆 Libertadores</a>
         <a href="#widget-futbol-sudamericana">🏆 Sudamericana</a>
         <a href="#widget-futbol-laliga">🇪🇸 La Liga</a>
@@ -61,6 +67,66 @@
           <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
           <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
           <button type="button" class="btn-copiar" data-copiar="futbol-arg">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Liga BetPlay (Colombia) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-col" data-liga="col.1" data-vista="futbol-col">
+      <header class="widget-head">
+        <div class="widget-titulo">🇨🇴 Liga BetPlay (Colombia)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-col">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Primera División (Chile) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-chi" data-liga="chi.1" data-vista="futbol-chi">
+      <header class="widget-head">
+        <div class="widget-titulo">🇨🇱 Primera División (Chile)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-chi">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="futbol-partidos">
+          <div class="estado">Cargando partidos...</div>
+        </div>
+        <div class="futbol-tabla" hidden>
+          <div class="estado">Cargando tabla de posiciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fútbol: Liga Uruguaya (Uruguay) -->
+    <section class="widget widget-futbol-liga" id="widget-futbol-uru" data-liga="uru.1" data-vista="futbol-uru">
+      <header class="widget-head">
+        <div class="widget-titulo">🇺🇾 Liga Uruguaya (Uruguay)</div>
+        <div class="controles">
+          <button type="button" class="tab-btn activo" data-tab="partidos">Resultados</button>
+          <button type="button" class="tab-btn" data-tab="tabla">Posiciones</button>
+          <button type="button" class="btn-copiar" data-copiar="futbol-uru">📋 Copiar código</button>
         </div>
       </header>
       <div class="widget-body">

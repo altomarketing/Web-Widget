@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget Dólar Hoy Colombia (TRM), Conversor COP y Feriados Gratis | RadioNube</title>
+  <meta name="description" content="Widget gratuito de cotización del Dólar y Euro en Colombia, conversor USD/EUR a COP y próximos feriados nacionales de Colombia para portales y radios.">
+  <link rel="canonical" href="https://widgets.radionube.online/colombia.html">
+  <link rel="icon" href="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://widgets.radionube.online/colombia.html">
+  <meta property="og:title" content="Widget Dólar Hoy Colombia, Conversor COP y Feriados Gratis | RadioNube">
+  <meta property="og:description" content="Copia y pega gratis en tu web la cotización del dólar en Colombia, conversor COP y próximos feriados nacionales.">
+  <meta property="og:image" content="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header class="topbar-widgets">
+    <div class="topbar-inner">
+      <div class="topbar-fila">
+        <a href="index.html" class="topbar-marca" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:7px;">
+          <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="22" height="22" style="border-radius:5px;">
+          <span>Widgets en Vivo · RadioNube</span>
+        </a>
+        <nav class="nav-secciones" aria-label="Secciones de widgets">
+          <a href="index.html">🏠 Inicio</a>
+          <a href="generales.html">🌐 Generales</a>
+          <a href="argentina.html">🇦🇷 Argentina</a>
+          <a href="colombia.html" class="activo">🇨🇴 Colombia</a>
+          <a href="chile.html">🇨🇱 Chile</a>
+          <a href="uruguay.html">🇺🇾 Uruguay</a>
+          <a href="deportes.html">⚽ Deportes</a>
+          <a href="cristiano.html">✝️ Cristiano</a>
+        </nav>
+      </div>
+      <nav class="nav-anclas" data-seccion="Colombia" aria-label="Ir a widget">
+        <a href="#widget-dolar-co">💵 Dólar y Divisas</a>
+        <a href="#widget-conversor-co">💱 Conversor COP</a>
+        <a href="#widget-feriados-co">🇨🇴 Feriados</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="seccion-header">
+    <h1>🇨🇴 Widgets de Colombia</h1>
+    <p>Cotización del dólar y divisas, conversor a pesos colombianos (COP) y próximos feriados.</p>
+  </div>
+
+  <div class="contenedor">
+    <section class="widget" id="widget-dolar-co">
+      <header class="widget-head">
+        <div class="widget-titulo">💵 Cotización del Dólar y Divisas (Colombia)</div>
+        <div class="controles">
+          <span class="widget-meta" id="dolar-co-fecha">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="dolar-co">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="grilla-dolar" id="dolar-co-contenido">
+          <div class="estado">Cargando cotizaciones...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-conversor-co">
+      <header class="widget-head">
+        <div class="widget-titulo">💱 Conversor USD / EUR ↔ COP</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="conversor-co">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles">
+          <input type="number" id="conv-co-monto" value="100" min="0" step="any" aria-label="Monto">
+          <select id="conv-co-modo" aria-label="Moneda">
+            <option value="usd-loc">USD → COP</option>
+            <option value="loc-usd">COP → USD</option>
+            <option value="eur-loc">EUR → COP</option>
+            <option value="loc-eur">COP → EUR</option>
+          </select>
+        </div>
+        <div class="grilla-dolar" id="conversor-co-contenido">
+          <div class="estado">Cargando tasas...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-feriados-co">
+      <header class="widget-head">
+        <div class="widget-titulo">🇨🇴 Próximos Feriados en Colombia</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="feriados-co">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="feriados-co-contenido">
+        <div class="estado">Cargando próximos feriados...</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer-catalogo">
+    Widgets gratuitos para diarios y emisoras por <a href="https://www.radionube.online/webs?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=colombia" target="_blank" rel="noopener" title="Diseño de Páginas Web con Noticias para Radios y Medios">RadioNube.online</a> ·
+    <a href="https://www.radionube.online/radio-planes-de-streaming?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=colombia" target="_blank" rel="noopener">Streaming HD</a> ·
+    <a href="https://www.radionube.online/apps?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=colombia" target="_blank" rel="noopener">Apps para Radios</a>
+  </footer>
+
+  <script src="js/widgets.js"></script>
+</body>
+</html>

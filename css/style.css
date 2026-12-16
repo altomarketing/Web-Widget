@@ -87,25 +87,38 @@ body.modo-embed {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--acento-suave);
+  border: 1px solid var(--acento-borde);
+}
+
+.nav-anclas::before {
+  content: "Estás en " attr(data-seccion) " →";
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--acento);
+  margin-right: 4px;
 }
 
 .nav-anclas a {
   text-decoration: none;
   font-size: .8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--texto-medio);
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--linea);
-  background: var(--carta-2);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
   transition: all .15s ease;
 }
 
 .nav-anclas a:hover {
-  background: var(--acento-suave);
+  background: var(--carta);
   color: var(--acento);
-  border-color: var(--acento-borde);
 }
 
 body.modo-embed .topbar-widgets { display: none; }
