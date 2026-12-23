@@ -68,6 +68,8 @@
     "futbol-col": "widget-futbol-col",
     "futbol-chi": "widget-futbol-chi",
     "futbol-uru": "widget-futbol-uru",
+    "futbol-mex": "widget-futbol-mex",
+    "futbol-concacaf": "widget-futbol-concacaf",
     "dolar-co": "widget-dolar-co",
     "conversor-co": "widget-conversor-co",
     "feriados-co": "widget-feriados-co",
@@ -77,6 +79,10 @@
     "dolar-uy": "widget-dolar-uy",
     "conversor-uy": "widget-conversor-uy",
     "feriados-uy": "widget-feriados-uy",
+    "dolar-mx": "widget-dolar-mx",
+    "conversor-mx": "widget-conversor-mx",
+    "feriados-mx": "widget-feriados-mx",
+    "sismos-mx": "widget-sismos-mx",
     nba: "widget-nba",
     f1: "widget-f1",
     tenis: "widget-tenis"
@@ -111,6 +117,8 @@
     "futbol-col": "deportes.html",
     "futbol-chi": "deportes.html",
     "futbol-uru": "deportes.html",
+    "futbol-mex": "deportes.html",
+    "futbol-concacaf": "deportes.html",
     "dolar-co": "colombia.html",
     "conversor-co": "colombia.html",
     "feriados-co": "colombia.html",
@@ -120,6 +128,10 @@
     "dolar-uy": "uruguay.html",
     "conversor-uy": "uruguay.html",
     "feriados-uy": "uruguay.html",
+    "dolar-mx": "mexico.html",
+    "conversor-mx": "mexico.html",
+    "feriados-mx": "mexico.html",
+    "sismos-mx": "mexico.html",
     nba: "deportes.html",
     f1: "deportes.html",
     tenis: "deportes.html"
@@ -560,6 +572,8 @@
     "futbol-col": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-chi": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-uru": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-mex": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-concacaf": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "dolar-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
     "conversor-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
     "feriados-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
@@ -569,6 +583,10 @@
     "dolar-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
     "conversor-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
     "feriados-uy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Uruguay" },
+    "dolar-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
+    "conversor-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
+    "feriados-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
+    "sismos-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
     nba: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     f1: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     tenis: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
@@ -648,9 +666,11 @@
         "futbol-sudamericana": "520px", "futbol-laliga": "520px",
         "futbol-premier": "520px", "futbol-champions": "520px",
         "futbol-col": "520px", "futbol-chi": "520px", "futbol-uru": "520px",
+        "futbol-mex": "520px", "futbol-concacaf": "520px",
         "dolar-co": "260px", "conversor-co": "250px", "feriados-co": "340px",
         "dolar-cl": "260px", "conversor-cl": "250px", "feriados-cl": "340px",
         "dolar-uy": "260px", "conversor-uy": "250px", "feriados-uy": "340px",
+        "dolar-mx": "200px", "conversor-mx": "250px", "feriados-mx": "340px", "sismos-mx": "360px",
         nba: "520px", f1: "340px", tenis: "360px"
       };
       var alto = altos[tipo] || "400px";
@@ -1545,7 +1565,8 @@
   var PAISES_LATAM = [
     { id: "co", cc: "CO", locale: "es-CO", moneda: "COP", simbolo: "$ ", decimales: 0 },
     { id: "cl", cc: "CL", locale: "es-CL", moneda: "CLP", simbolo: "$ ", decimales: 0 },
-    { id: "uy", cc: "UY", locale: "es-UY", moneda: "UYU", simbolo: "$U ", decimales: 2 }
+    { id: "uy", cc: "UY", locale: "es-UY", moneda: "UYU", simbolo: "$U ", decimales: 2 },
+    { id: "mx", cc: "MX", locale: "es-MX", moneda: "MXN", simbolo: "$ ", decimales: 2 }
   ];
 
   function formatearMonedaPais(val, cfg) {
@@ -1822,6 +1843,46 @@
   }
 
   inicializarQuiniela();
+
+  // ===== Últimos Sismos en México (USGS GeoJSON · CORS abierto) =====
+  function cargarSismosMx() {
+    var cont = root.getElementById("sismos-mx-contenido");
+    if (!cont || (vista !== "todo" && vista !== "sismos-mx")) return;
+
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+
+    fetch("https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minlatitude=14&maxlatitude=33&minlongitude=-118&maxlongitude=-86&limit=5&minmagnitude=3.5",
+      ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var feats = (data && data.features) || [];
+        if (!feats.length) {
+          cont.innerHTML = '<div class="estado">Sin sismos recientes ≥ 3.5 registrados.</div>';
+          return;
+        }
+        cont.innerHTML = feats.map(function (f) {
+          var p = f.properties || {};
+          var g = f.geometry && Array.isArray(f.geometry.coordinates) ? f.geometry.coordinates : [];
+          var mag = p.mag != null ? Number(p.mag).toFixed(1) : "-";
+          var prof = g[2] != null ? Math.round(g[2]) + " km prof." : "";
+          var fechaTxt = p.time
+            ? new Date(p.time).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+            : "";
+          return '<div class="feriado-banner" style="margin-bottom:8px;">' +
+            '<div><strong>' + esc(p.place || "México") + '</strong>' +
+            '<div class="widget-meta">' + esc([fechaTxt, prof].filter(Boolean).join(" · ")) + '</div></div>' +
+            '<span class="feriado-dias">M ' + esc(mag) + '</span>' +
+          '</div>';
+        }).join("");
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudo cargar el reporte sísmico.</div>';
+      })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  cargarSismosMx();
   }
 
   window.RadioNubeWidgets = { init: init };

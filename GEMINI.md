@@ -31,7 +31,7 @@
    - Registrar siempre la clave del nuevo widget en `DESTINO_SEO_WIDGET` (`js/widgets.js`) para que tanto `📋 Copiar Script` como `🖼️ iframe` incluyan en el HTML plano (*Light DOM*) la micro-firma dofollow (`rel="noopener"`) con el isotipo `13×13` (`alt="RadioNube"`) y enlace contextual con UTMs hacia `https://www.radionube.online/...`.
    - Utilizar siempre `https://widgets.radionube.online/` como dominio público canónico (nunca `radionube-widgets.pages.dev`) y mantener actualizado `sitemap.xml` si se agregan nuevas páginas HTML.
 
-## Catálogo Actual (41 Widgets en 7 Secciones)
+## Catálogo Actual (47 Widgets en 8 Secciones)
 | Clave (`?vista=`) | Página | Widget | Fuente / API |
 |---|---|---|---|
 | `cripto` | `generales.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
@@ -57,10 +57,16 @@
 | `dolar-uy` | `uruguay.html` | Dólar y Divisas (Uruguay) | `uy.dolarapi.com/v1/cotizaciones` |
 | `conversor-uy` | `uruguay.html` | Conversor USD / EUR ↔ UYU | `uy.dolarapi.com/v1/cotizaciones` |
 | `feriados-uy` | `uruguay.html` | Próximos Feriados (Uruguay) | `date.nager.at/api/v3/NextPublicHolidays/UY` |
+| `dolar-mx` | `mexico.html` | Dólar en México | `mx.dolarapi.com/v1/cotizaciones` |
+| `conversor-mx` | `mexico.html` | Conversor USD ↔ MXN | `mx.dolarapi.com/v1/cotizaciones` |
+| `feriados-mx` | `mexico.html` | Días Festivos (México) | `date.nager.at/api/v3/NextPublicHolidays/MX` |
+| `sismos-mx` | `mexico.html` | Últimos Sismos en México | `earthquake.usgs.gov` GeoJSON |
 | `futbol-arg` | `deportes.html` | Liga Profesional (Argentina) | ESPN `soccer/arg.1` |
 | `futbol-col` | `deportes.html` | Liga BetPlay (Colombia) | ESPN `soccer/col.1` |
 | `futbol-chi` | `deportes.html` | Primera División (Chile) | ESPN `soccer/chi.1` |
 | `futbol-uru` | `deportes.html` | Liga Uruguaya (Uruguay) | ESPN `soccer/uru.1` |
+| `futbol-mex` | `deportes.html` | Liga MX (México) | ESPN `soccer/mex.1` |
+| `futbol-concacaf` | `deportes.html` | Concacaf Champions Cup | ESPN `soccer/concacaf.champions` |
 | `futbol-libertadores` | `deportes.html` | Copa Libertadores | ESPN `soccer/conmebol.libertadores` |
 | `futbol-sudamericana` | `deportes.html` | Copa Sudamericana | ESPN `soccer/conmebol.sudamericana` |
 | `futbol-laliga` | `deportes.html` | La Liga (España) | ESPN `soccer/esp.1` |
