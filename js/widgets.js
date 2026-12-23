@@ -49,6 +49,7 @@
     reloj: "widget-reloj",
     efemerides: "widget-efemerides",
     feriados: "widget-feriados",
+    quiniela: "widget-quiniela",
     salmo: "widget-salmo",
     proverbio: "widget-proverbio",
     promesas: "widget-promesas",
@@ -86,6 +87,7 @@
     conversor: "argentina.html",
     economia: "argentina.html",
     feriados: "argentina.html",
+    quiniela: "argentina.html",
     salmo: "cristiano.html",
     proverbio: "cristiano.html",
     promesas: "cristiano.html",
@@ -515,6 +517,7 @@
     if (tipo === "reloj") o.ciudad = relojCiudadActual;
     if (tipo === "horoscopo") o.signo = signoActual;
     if (tipo === "radio") o.slug = radioSlugActual;
+    if (tipo === "quiniela") o.juris = quinielaJurisActual;
     if (tipo === "culto") {
       o.titulo = cultoTituloActual;
       o.dia = String(cultoDiaActual);
@@ -544,6 +547,7 @@
     conversor: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     economia: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     feriados: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    quiniela: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     clima: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "clima-5d": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     efemerides: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
@@ -636,7 +640,7 @@
       var altos = {
         dolar: "260px", "dolar-simple": "185px", conversor: "260px",
         cripto: "200px", economia: "190px", clima: "155px", "clima-5d": "240px", reloj: "210px",
-        efemerides: "360px", feriados: "340px", salmo: "230px",
+        efemerides: "360px", feriados: "340px", quiniela: "440px", salmo: "230px",
         proverbio: "230px", promesas: "240px", oracion: "230px",
         culto: "210px", lectura: "220px", frase: "210px",
         horoscopo: "310px", radio: "180px",
@@ -1682,6 +1686,142 @@
     inicializarConversorPais(cfg);
     cargarFeriadosNager(cfg);
   });
+
+  // ===== Quiniela en Vivo (Lotería de la Ciudad · CORS abierto) =====
+  var quinielaJurisActual = getOpt("juris") || "51";
+
+  function inicializarQuiniela() {
+    var cont = root.getElementById("quiniela-contenido");
+    if (!cont || (vista !== "todo" && vista !== "quiniela")) return;
+    var meta = root.getElementById("quiniela-meta");
+    var sel = root.getElementById("select-quiniela-juris");
+
+    var NOMBRES_JURIS = {
+      "51": "Ciudad (Nacional)",
+      "53": "Provincia Bs. As.",
+      "72": "Santa Fe",
+      "55": "Córdoba",
+      "59": "Entre Ríos",
+      "64": "Mendoza"
+    };
+    var MODALIDADES = {
+      PREV: { nombre: "La Previa", hora: "10:15 hs", orden: 1 },
+      PRIM: { nombre: "La Primera", hora: "12:00 hs", orden: 2 },
+      MATU: { nombre: "Matutina", hora: "15:00 hs", orden: 3 },
+      VESP: { nombre: "Vespertina", hora: "18:00 hs", orden: 4 },
+      NOCT: { nombre: "Nocturna", hora: "21:00 hs", orden: 5 }
+    };
+
+    if (sel) {
+      if ([].some.call(sel.options, function (o) { return o.value === quinielaJurisActual; })) {
+        sel.value = quinielaJurisActual;
+      } else {
+        quinielaJurisActual = "51";
+      }
+    }
+
+    var sorteosCargados = [];
+
+    function fetchConTimeout(url, ms) {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 8000) : null;
+      return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        .finally(function () { if (timer) clearTimeout(timer); });
+    }
+
+    function pintarPorJurisdiccion() {
+      if (!sorteosCargados.length) return;
+      var nombreJ = NOMBRES_JURIS[quinielaJurisActual] || "Quiniela";
+      if (meta) meta.textContent = nombreJ + " · Últimos 5 turnos";
+
+      // Mostrar en orden cronológico de turnos (Previa -> Nocturna) o del más reciente
+      var lista = sorteosCargados.filter(function (s) {
+        return s && s.jurisdicciones && s.jurisdicciones[quinielaJurisActual];
+      }).sort(function (a, b) {
+        var ma = MODALIDADES[a.modalidad] ? MODALIDADES[a.modalidad].orden : 99;
+        var mb = MODALIDADES[b.modalidad] ? MODALIDADES[b.modalidad].orden : 99;
+        return ma - mb;
+      });
+
+      if (!lista.length) {
+        cont.innerHTML = '<div class="estado">Sin resultados disponibles para esta jurisdicción.</div>';
+        return;
+      }
+
+      cont.innerHTML = lista.map(function (s) {
+        var j = s.jurisdicciones[quinielaJurisActual];
+        var nums = Array.isArray(j.numeros) ? j.numeros : [];
+        var cabeza = nums[0] ? nums[0].val : "----";
+        var mod = MODALIDADES[s.modalidad] || { nombre: s.modalidad || "Sorteo", hora: "" };
+        var subtitulo = (s.fecha || "") + (mod.hora ? " · " + mod.hora : "");
+
+        var grilla20 = nums.map(function (n) {
+          return '<div style="display:flex;justify-content:space-between;font-size:.78rem;padding:2px 6px;border-radius:6px;background:var(--carta-2);">' +
+            '<span style="color:var(--texto-suave);">' + esc(n.pos) + '°</span>' +
+            '<strong>' + esc(n.val) + '</strong>' +
+          '</div>';
+        }).join("");
+
+        return '<div class="dolar-card">' +
+          '<div class="dolar-nombre">' + esc(mod.nombre) + ' <span class="widget-meta" style="font-weight:500;">(' + esc(subtitulo) + ')</span></div>' +
+          '<div class="dolar-valores">' +
+            '<div class="dolar-col"><span>Cabeza (1°)</span><strong style="font-size:1.35rem;color:var(--acento);">' + esc(cabeza) + '</strong></div>' +
+            (j.letras ? '<div class="dolar-col"><span>Letras</span><strong>' + esc(j.letras) + '</strong></div>' : '') +
+          '</div>' +
+          '<details style="margin-top:8px;">' +
+            '<summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:var(--acento);">Ver los 20 premios</summary>' +
+            '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:8px;">' + grilla20 + '</div>' +
+          '</details>' +
+        '</div>';
+      }).join("");
+    }
+
+    if (sel) {
+      sel.addEventListener("change", function () {
+        quinielaJurisActual = sel.value || "51";
+        pintarPorJurisdiccion();
+      });
+    }
+
+    fetchConTimeout("https://quiniela.loteriadelaciudad.gob.ar/", 8000)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (html) {
+        var ids = [];
+        var mFirst = html.match(/resultados-data\.php\?sorteo=(\d+)/);
+        if (mFirst) ids.push(mFirst[1]);
+
+        var re = /data-value=['"](\d+)['"]/g;
+        var match;
+        while ((match = re.exec(html)) !== null && ids.length < 5) {
+          if (ids.indexOf(match[1]) === -1) ids.push(match[1]);
+        }
+
+        if (!ids.length) throw new Error("Sin sorteos");
+
+        return Promise.all(ids.map(function (id) {
+          return fetchConTimeout("https://quiniela.loteriadelaciudad.gob.ar/includes/resultados-data.php?sorteo=" + encodeURIComponent(id), 8000)
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (jsTxt) {
+              var m = jsTxt.match(/window\.RESULTADOS_DATA\s*=\s*(\[[\s\S]*\])\s*;?/);
+              if (!m) return null;
+              var arr = JSON.parse(m[1]);
+              return Array.isArray(arr) && arr.length ? arr[arr.length - 1] : null;
+            })
+            .catch(function () { return null; });
+        }));
+      })
+      .then(function (resultados) {
+        sorteosCargados = resultados.filter(Boolean);
+        if (!sorteosCargados.length) throw new Error("Sin datos");
+        pintarPorJurisdiccion();
+      })
+      .catch(function () {
+        if (meta) meta.textContent = "";
+        cont.innerHTML = '<div class="estado">No se pudieron cargar los resultados de quiniela.</div>';
+      });
+  }
+
+  inicializarQuiniela();
   }
 
   window.RadioNubeWidgets = { init: init };

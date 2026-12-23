@@ -42,6 +42,7 @@
         <a href="#widget-conversor">💱 Conversor</a>
         <a href="#widget-economia">📈 Economía</a>
         <a href="#widget-feriados">🇦🇷 Feriados</a>
+        <a href="#widget-quiniela">🎱 Quiniela</a>
       </nav>
     </div>
   </header>
@@ -132,6 +133,31 @@
       </header>
       <div class="widget-body" id="feriados-contenido">
         <div class="estado">Cargando próximos feriados...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-quiniela">
+      <header class="widget-head">
+        <div class="widget-titulo">🎱 Quiniela en Vivo (Nacional y Provincias)</div>
+        <div class="controles">
+          <span class="widget-meta" id="quiniela-meta">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="quiniela">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles" style="margin-bottom:14px;">
+          <select id="select-quiniela-juris" aria-label="Seleccionar provincia o ciudad" style="flex:1;min-width:220px;">
+            <option value="51">Ciudad de Buenos Aires (Nacional)</option>
+            <option value="53">Provincia de Buenos Aires</option>
+            <option value="72">Provincia de Santa Fe</option>
+            <option value="55">Provincia de Córdoba</option>
+            <option value="59">Provincia de Entre Ríos</option>
+            <option value="64">Provincia de Mendoza</option>
+          </select>
+        </div>
+        <div class="grilla-dolar" id="quiniela-contenido">
+          <div class="estado">Cargando resultados oficiales...</div>
+        </div>
       </div>
     </section>
 

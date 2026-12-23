@@ -31,7 +31,7 @@
    - Registrar siempre la clave del nuevo widget en `DESTINO_SEO_WIDGET` (`js/widgets.js`) para que tanto `📋 Copiar Script` como `🖼️ iframe` incluyan en el HTML plano (*Light DOM*) la micro-firma dofollow (`rel="noopener"`) con el isotipo `13×13` (`alt="RadioNube"`) y enlace contextual con UTMs hacia `https://www.radionube.online/...`.
    - Utilizar siempre `https://widgets.radionube.online/` como dominio público canónico (nunca `radionube-widgets.pages.dev`) y mantener actualizado `sitemap.xml` si se agregan nuevas páginas HTML.
 
-## Catálogo Actual (40 Widgets en 7 Secciones)
+## Catálogo Actual (41 Widgets en 7 Secciones)
 | Clave (`?vista=`) | Página | Widget | Fuente / API |
 |---|---|---|---|
 | `cripto` | `generales.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |
@@ -47,6 +47,7 @@
 | `conversor` | `argentina.html` | Conversor USD / EUR ↔ ARS | `dolarapi.com/v1/dolares` y `/cotizaciones/eur` |
 | `economia` | `argentina.html` | Inflación y Riesgo País (AR) | `api.argentinadatos.com/v1/finanzas/indices/` |
 | `feriados` | `argentina.html` | Próximos Feriados (Argentina) | `api.argentinadatos.com/v1/feriados/` |
+| `quiniela` | `argentina.html` | Quiniela en Vivo (Nacional y Provincias) | `quiniela.loteriadelaciudad.gob.ar` |
 | `dolar-co` | `colombia.html` | Dólar y Divisas (Colombia) | `co.dolarapi.com/v1/cotizaciones` |
 | `conversor-co` | `colombia.html` | Conversor USD / EUR ↔ COP | `co.dolarapi.com/v1/cotizaciones` |
 | `feriados-co` | `colombia.html` | Próximos Feriados (Colombia) | `date.nager.at/api/v3/NextPublicHolidays/CO` |

@@ -7,7 +7,7 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 ## Estructura por Secciones
 - `index.html` (**Inicio**): Portada explicativa con acceso a las categorías y CTA a modelos completos.
 - `generales.html` (**Generales**): Criptomonedas, Clima por Ciudad, Reloj Mundial, Efemérides, Frase del Día, Horóscopo y Radio en Vivo.
-- `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País) y Próximos Feriados.
+- `argentina.html` (**Argentina**): Cotización del Dólar, Dólar Oficial y Blue, Conversor USD/EUR ↔ ARS, Economía (Inflación y Riesgo País), Próximos Feriados y Quiniela en Vivo.
 - `colombia.html` (**Colombia**): Dólar y Divisas, Conversor USD/EUR ↔ COP y Próximos Feriados.
 - `chile.html` (**Chile**): Dólar y Divisas, Conversor USD/EUR ↔ CLP y Próximos Feriados.
 - `uruguay.html` (**Uruguay**): Dólar, eBROU y Divisas, Conversor USD/EUR ↔ UYU y Próximos Feriados.
@@ -23,7 +23,7 @@ Catálogo de widgets en vivo **100% estáticos** (HTML + CSS + JavaScript puro) 
 - **Sin backend / Sin PHP:** Todas las consultas se realizan directo desde el navegador hacia APIs abiertas con CORS habilitado.
 
 ## Parámetros por URL
-- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `clima-5d`, `reloj`, `efemerides`, `feriados`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol-arg`, `futbol-libertadores`, `futbol-sudamericana`, `futbol-laliga`, `futbol-premier`, `futbol-champions`, `nba`, `f1`, `tenis`).
+- `?vista=<nombre>`: Muestra un widget específico (`dolar`, `dolar-simple`, `conversor`, `cripto`, `economia`, `clima`, `clima-5d`, `reloj`, `efemerides`, `feriados`, `quiniela`, `salmo`, `proverbio`, `promesas`, `oracion`, `culto`, `lectura`, `frase`, `horoscopo`, `radio`, `futbol-arg`, `futbol-col`, `futbol-chi`, `futbol-uru`, `futbol-libertadores`, `futbol-sudamericana`, `futbol-laliga`, `futbol-premier`, `futbol-champions`, `nba`, `f1`, `tenis`, `dolar-co`, `conversor-co`, `feriados-co`, `dolar-cl`, `conversor-cl`, `feriados-cl`, `dolar-uy`, `conversor-uy`, `feriados-uy`).
 - `?embed=1`: Oculta la barra superior, el encabezado de sección y los formularios de configuración.
 - `?tema=oscuro`: Activa el modo oscuro.
 - `?color=%232563EB`: Personaliza el color de acento.
