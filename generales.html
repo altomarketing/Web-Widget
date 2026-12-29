@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="topbar-widgets">
@@ -25,18 +25,24 @@
           <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="22" height="22" style="border-radius:5px;">
           <span>Widgets en Vivo · RadioNube</span>
         </a>
-        <nav class="nav-secciones" aria-label="Secciones de widgets">
+        <nav class="nav-secciones nav-secciones-principales" aria-label="Secciones principales">
           <a href="index.html">🏠 Inicio</a>
           <a href="generales.html" class="activo">🌐 Generales</a>
-          <a href="argentina.html">🇦🇷 Argentina</a>
-          <a href="colombia.html">🇨🇴 Colombia</a>
-          <a href="chile.html">🇨🇱 Chile</a>
-          <a href="uruguay.html">🇺🇾 Uruguay</a>
-          <a href="mexico.html">🇲🇽 México</a>
           <a href="deportes.html">⚽ Deportes</a>
           <a href="cristiano.html">✝️ Cristiano</a>
         </nav>
       </div>
+      <nav class="nav-secciones nav-paises" aria-label="Widgets por país">
+        <a href="argentina.html">🇦🇷 Argentina</a>
+        <a href="colombia.html">🇨🇴 Colombia</a>
+        <a href="chile.html">🇨🇱 Chile</a>
+        <a href="uruguay.html">🇺🇾 Uruguay</a>
+        <a href="mexico.html">🇲🇽 México</a>
+        <a href="peru.html">🇵🇪 Perú</a>
+        <a href="paraguay.html">🇵🇾 Paraguay</a>
+        <a href="ecuador.html">🇪🇨 Ecuador</a>
+        <a href="espana.html">🇪🇸 España</a>
+      </nav>
       <nav class="nav-anclas" data-seccion="Generales" aria-label="Ir a widget">
         <a href="#widget-cripto">₿ Cripto</a>
         <a href="#widget-clima">🌤️ Clima</a>
@@ -46,6 +52,11 @@
         <a href="#widget-frase">💬 Frase</a>
         <a href="#widget-horoscopo">✨ Horóscopo</a>
         <a href="#widget-radio">📻 Radio</a>
+        <a href="#widget-aire-uv">🍃 Aire y UV</a>
+        <a href="#widget-sol-luna">🌅 Sol y Luna</a>
+        <a href="#widget-conversor-global">🌍 Conversor</a>
+        <a href="#widget-suenos">🔢 Sueños</a>
+        <a href="#widget-whatsapp">💬 WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -201,6 +212,107 @@
         <div id="radio-resultado">
           <div class="estado">Cargando radio...</div>
         </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-aire-uv">
+      <header class="widget-head">
+        <div class="widget-titulo">🍃 Calidad del Aire e Índice UV</div>
+        <div class="controles">
+          <span class="widget-meta" id="aire-uv-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="aire-uv">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-aire-uv">
+          <input type="text" id="input-aire-ciudad" placeholder="Escribí una ciudad (ej: Buenos Aires, Santiago, CDMX)" required>
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="grilla-dolar" id="aire-uv-resultado">
+          <div class="estado">Cargando calidad del aire...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-sol-luna">
+      <header class="widget-head">
+        <div class="widget-titulo">🌅 Salida del Sol y Fase Lunar</div>
+        <div class="controles">
+          <span class="widget-meta" id="sol-luna-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="sol-luna">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-sol-luna">
+          <input type="text" id="input-sol-ciudad" placeholder="Escribí una ciudad (ej: Córdoba, Bogotá, Madrid)" required>
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="grilla-dolar" id="sol-luna-resultado">
+          <div class="estado">Cargando datos astronómicos...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-conversor-global">
+      <header class="widget-head">
+        <div class="widget-titulo">🌍 Conversor de Monedas Global</div>
+        <div class="controles">
+          <span class="widget-meta" id="conv-global-meta">Tasas internacionales</span>
+          <button type="button" class="btn-copiar" data-copiar="conversor-global">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles">
+          <input type="number" id="conv-global-monto" value="100" min="0" step="any" aria-label="Monto">
+          <select id="conv-global-origen" aria-label="Moneda de origen">
+            <option value="USD">USD - Dólar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="ARS">ARS - Peso Argentino</option>
+            <option value="COP">COP - Peso Colombiano</option>
+            <option value="CLP">CLP - Peso Chileno</option>
+            <option value="UYU">UYU - Peso Uruguayo</option>
+            <option value="MXN">MXN - Peso Mexicano</option>
+            <option value="PEN">PEN - Sol Peruano</option>
+            <option value="PYG">PYG - Guaraní</option>
+            <option value="BRL">BRL - Real Brasileño</option>
+          </select>
+        </div>
+        <div class="grilla-dolar" id="conversor-global-contenido">
+          <div class="estado">Cargando tasas globales...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-suenos">
+      <header class="widget-head">
+        <div class="widget-titulo">🔢 Significado de los Sueños (Quiniela 00–99)</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="suenos">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles" style="margin-bottom:12px;">
+          <input type="text" id="input-suenos" placeholder="Buscá un número (ej: 48, 00) o palabra (ej: agua, perro, dinero)" style="flex:1;min-width:220px;">
+        </div>
+        <div class="grilla-dolar" id="suenos-contenido"></div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-whatsapp">
+      <header class="widget-head">
+        <div class="widget-titulo">💬 Pedí tu Tema / Mensaje por WhatsApp</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="whatsapp">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-whatsapp">
+          <input type="text" id="input-wa-tel" placeholder="WhatsApp con código país (ej: 5491122334455)" required>
+          <input type="text" id="input-wa-msg" placeholder="Mensaje prellenado (ej: Hola! Quiero pedir un tema...)">
+          <input type="text" id="input-wa-btn" placeholder="Texto del botón (ej: Enviar mensaje por WhatsApp)">
+          <button type="submit">Actualizar</button>
+        </form>
+        <div id="whatsapp-resultado"></div>
       </div>
     </section>
 

@@ -31,7 +31,8 @@
    - Registrar siempre la clave del nuevo widget en `DESTINO_SEO_WIDGET` (`js/widgets.js`) para que tanto `📋 Copiar Script` como `🖼️ iframe` incluyan en el HTML plano (*Light DOM*) la micro-firma dofollow (`rel="noopener"`) con el isotipo `13×13` (`alt="RadioNube"`) y enlace contextual con UTMs hacia `https://www.radionube.online/...`.
    - Utilizar siempre `https://widgets.radionube.online/` como dominio público canónico (nunca `radionube-widgets.pages.dev`) y mantener actualizado `sitemap.xml` si se agregan nuevas páginas HTML.
 
-## Catálogo Actual (47 Widgets en 8 Secciones)
+## Catálogo Actual (71 Widgets en 12 Secciones)
+*(Nota: Al agregar o quitar widgets o secciones, actualizar también el contador en `index.html`.)*
 | Clave (`?vista=`) | Página | Widget | Fuente / API |
 |---|---|---|---|
 | `cripto` | `generales.html` | Criptomonedas (BTC, ETH, USDT) | `api.coingecko.com/api/v3/simple/price` |

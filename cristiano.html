@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="topbar-widgets">
@@ -25,18 +25,24 @@
           <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="22" height="22" style="border-radius:5px;">
           <span>Widgets en Vivo · RadioNube</span>
         </a>
-        <nav class="nav-secciones" aria-label="Secciones de widgets">
+        <nav class="nav-secciones nav-secciones-principales" aria-label="Secciones principales">
           <a href="index.html">🏠 Inicio</a>
           <a href="generales.html">🌐 Generales</a>
-          <a href="argentina.html">🇦🇷 Argentina</a>
-          <a href="colombia.html">🇨🇴 Colombia</a>
-          <a href="chile.html">🇨🇱 Chile</a>
-          <a href="uruguay.html">🇺🇾 Uruguay</a>
-          <a href="mexico.html">🇲🇽 México</a>
           <a href="deportes.html">⚽ Deportes</a>
           <a href="cristiano.html" class="activo">✝️ Cristiano</a>
         </nav>
       </div>
+      <nav class="nav-secciones nav-paises" aria-label="Widgets por país">
+        <a href="argentina.html">🇦🇷 Argentina</a>
+        <a href="colombia.html">🇨🇴 Colombia</a>
+        <a href="chile.html">🇨🇱 Chile</a>
+        <a href="uruguay.html">🇺🇾 Uruguay</a>
+        <a href="mexico.html">🇲🇽 México</a>
+        <a href="peru.html">🇵🇪 Perú</a>
+        <a href="paraguay.html">🇵🇾 Paraguay</a>
+        <a href="ecuador.html">🇪🇨 Ecuador</a>
+        <a href="espana.html">🇪🇸 España</a>
+      </nav>
       <nav class="nav-anclas" data-seccion="Cristiano" aria-label="Ir a widget">
         <a href="#widget-salmo">🙏 Salmo</a>
         <a href="#widget-proverbio">📖 Proverbio</a>
@@ -44,6 +50,9 @@
         <a href="#widget-oracion">🤲 Oración</a>
         <a href="#widget-culto">⛪ Culto</a>
         <a href="#widget-lectura">📜 Lectura</a>
+        <a href="#widget-animo">💛 Tu Momento</a>
+        <a href="#widget-devocional">🌅 Devocional</a>
+        <a href="#widget-biblia">📖 Biblia RVR1960</a>
       </nav>
     </div>
   </header>
@@ -147,6 +156,58 @@
       </header>
       <div class="widget-body" id="lectura-contenido">
         <div class="estado">Cargando plan de lectura...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-animo">
+      <header class="widget-head">
+        <div class="widget-titulo">💛 Un Versículo para tu Momento</div>
+        <div class="controles">
+          <select id="select-animo" aria-label="¿Cómo te sentís hoy?">
+            <option value="ansioso">😰 Ansioso o preocupado</option>
+            <option value="triste">😢 Triste o desanimado</option>
+            <option value="sin-fuerzas">🔋 Sin fuerzas</option>
+            <option value="agradecido">🙌 Agradecido</option>
+            <option value="paz">🕊️ Busco paz</option>
+            <option value="dudas">🤔 Con dudas</option>
+          </select>
+          <button type="button" class="btn-copiar" data-copiar="animo">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="animo-contenido">
+        <div class="estado">Cargando promesa...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-devocional">
+      <header class="widget-head">
+        <div class="widget-titulo">🌅 Devocional Diario</div>
+        <div class="controles">
+          <span class="widget-meta" id="devocional-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="devocional">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="devocional-contenido">
+        <div class="estado">Cargando devocional...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-biblia">
+      <header class="widget-head">
+        <div class="widget-titulo">📖 Lector Rápido de la Biblia (RVR1960)</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="biblia">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles" style="margin-bottom:14px;">
+          <select id="select-biblia-libro" aria-label="Libro"></select>
+          <input type="number" id="input-biblia-cap" value="23" min="1" max="150" aria-label="Capítulo" style="width:90px;">
+          <button type="button" id="btn-biblia-leer" class="tab-btn activo">Leer</button>
+        </div>
+        <div id="biblia-contenido" style="max-height:280px;overflow:auto;">
+          <div class="estado">Cargando capítulo...</div>
+        </div>
       </div>
     </section>
 

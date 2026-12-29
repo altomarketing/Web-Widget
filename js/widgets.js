@@ -59,6 +59,11 @@
     frase: "widget-frase",
     horoscopo: "widget-horoscopo",
     radio: "widget-radio",
+    "aire-uv": "widget-aire-uv",
+    "sol-luna": "widget-sol-luna",
+    "conversor-global": "widget-conversor-global",
+    suenos: "widget-suenos",
+    whatsapp: "widget-whatsapp",
     "futbol-arg": "widget-futbol-arg",
     "futbol-libertadores": "widget-futbol-libertadores",
     "futbol-sudamericana": "widget-futbol-sudamericana",
@@ -70,6 +75,12 @@
     "futbol-uru": "widget-futbol-uru",
     "futbol-mex": "widget-futbol-mex",
     "futbol-concacaf": "widget-futbol-concacaf",
+    "futbol-per": "widget-futbol-per",
+    "futbol-par": "widget-futbol-par",
+    "futbol-ecu": "widget-futbol-ecu",
+    "futbol-ita": "widget-futbol-ita",
+    "futbol-ger": "widget-futbol-ger",
+    "futbol-fra": "widget-futbol-fra",
     "dolar-co": "widget-dolar-co",
     "conversor-co": "widget-conversor-co",
     "feriados-co": "widget-feriados-co",
@@ -83,9 +94,22 @@
     "conversor-mx": "widget-conversor-mx",
     "feriados-mx": "widget-feriados-mx",
     "sismos-mx": "widget-sismos-mx",
+    "cambio-pe": "widget-cambio-pe",
+    "feriados-pe": "widget-feriados-pe",
+    "cambio-py": "widget-cambio-py",
+    "feriados-py": "widget-feriados-py",
+    "cambio-ec": "widget-cambio-ec",
+    "feriados-ec": "widget-feriados-ec",
+    "cambio-es": "widget-cambio-es",
+    "feriados-es": "widget-feriados-es",
     nba: "widget-nba",
     f1: "widget-f1",
-    tenis: "widget-tenis"
+    tenis: "widget-tenis",
+    nfl: "widget-nfl",
+    ufc: "widget-ufc",
+    animo: "widget-animo",
+    devocional: "widget-devocional",
+    biblia: "widget-biblia"
   };
   var vistaPagina = {
     dolar: "argentina.html",
@@ -108,6 +132,11 @@
     frase: "generales.html",
     horoscopo: "generales.html",
     radio: "generales.html",
+    "aire-uv": "generales.html",
+    "sol-luna": "generales.html",
+    "conversor-global": "generales.html",
+    suenos: "generales.html",
+    whatsapp: "generales.html",
     "futbol-arg": "deportes.html",
     "futbol-libertadores": "deportes.html",
     "futbol-sudamericana": "deportes.html",
@@ -119,6 +148,12 @@
     "futbol-uru": "deportes.html",
     "futbol-mex": "deportes.html",
     "futbol-concacaf": "deportes.html",
+    "futbol-per": "deportes.html",
+    "futbol-par": "deportes.html",
+    "futbol-ecu": "deportes.html",
+    "futbol-ita": "deportes.html",
+    "futbol-ger": "deportes.html",
+    "futbol-fra": "deportes.html",
     "dolar-co": "colombia.html",
     "conversor-co": "colombia.html",
     "feriados-co": "colombia.html",
@@ -132,9 +167,22 @@
     "conversor-mx": "mexico.html",
     "feriados-mx": "mexico.html",
     "sismos-mx": "mexico.html",
+    "cambio-pe": "peru.html",
+    "feriados-pe": "peru.html",
+    "cambio-py": "paraguay.html",
+    "feriados-py": "paraguay.html",
+    "cambio-ec": "ecuador.html",
+    "feriados-ec": "ecuador.html",
+    "cambio-es": "espana.html",
+    "feriados-es": "espana.html",
     nba: "deportes.html",
     f1: "deportes.html",
-    tenis: "deportes.html"
+    tenis: "deportes.html",
+    nfl: "deportes.html",
+    ufc: "deportes.html",
+    animo: "cristiano.html",
+    devocional: "cristiano.html",
+    biblia: "cristiano.html"
   };
 
   if (vista !== "todo") {
@@ -526,10 +574,22 @@
     if (tipo === "futbol") o.liga = ligaActual;
     if (tipo === "clima") o.ciudad = ciudadActual;
     if (tipo === "clima-5d") o.ciudad = clima5dCiudadActual;
+    if (tipo === "aire-uv") o.ciudad = aireCiudadActual;
+    if (tipo === "sol-luna") o.ciudad = solCiudadActual;
     if (tipo === "reloj") o.ciudad = relojCiudadActual;
     if (tipo === "horoscopo") o.signo = signoActual;
     if (tipo === "radio") o.slug = radioSlugActual;
     if (tipo === "quiniela") o.juris = quinielaJurisActual;
+    if (tipo === "whatsapp") {
+      o.tel = waTelActual;
+      o.msg = waMsgActual;
+      o.btn = waBtnActual;
+    }
+    if (tipo === "animo") o.animo = animoActual;
+    if (tipo === "biblia") {
+      o.libro = bibliaLibroActual;
+      o.cap = bibliaCapActual;
+    }
     if (tipo === "culto") {
       o.titulo = cultoTituloActual;
       o.dia = String(cultoDiaActual);
@@ -562,6 +622,11 @@
     quiniela: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     clima: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "clima-5d": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "aire-uv": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "sol-luna": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "conversor-global": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    suenos: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    whatsapp: { path: "/apps", title: "RadioNube - Apps Móviles y Streaming para Radios Online" },
     efemerides: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "futbol-arg": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-libertadores": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
@@ -574,6 +639,12 @@
     "futbol-uru": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-mex": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-concacaf": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-per": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-par": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-ecu": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-ita": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-ger": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "futbol-fra": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "dolar-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
     "conversor-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
     "feriados-co": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Colombia" },
@@ -587,15 +658,28 @@
     "conversor-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
     "feriados-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
     "sismos-mx": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de México" },
+    "cambio-pe": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Perú" },
+    "feriados-pe": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Perú" },
+    "cambio-py": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Paraguay" },
+    "feriados-py": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Paraguay" },
+    "cambio-ec": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Ecuador" },
+    "feriados-ec": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de Ecuador" },
+    "cambio-es": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de España" },
+    "feriados-es": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios de España" },
     nba: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     f1: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     tenis: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
+    nfl: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
+    ufc: { path: "/webs", title: "RadioNube - Portales y Páginas Web para Radios" },
     salmo: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     proverbio: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     promesas: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     oracion: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     culto: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     lectura: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    animo: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    devocional: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    biblia: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     radio: { path: "/apps", title: "RadioNube - Apps Móviles y Streaming para Radios Online" }
   };
 
@@ -662,16 +746,25 @@
         proverbio: "230px", promesas: "240px", oracion: "230px",
         culto: "210px", lectura: "220px", frase: "210px",
         horoscopo: "310px", radio: "180px",
+        "aire-uv": "220px", "sol-luna": "220px", "conversor-global": "300px",
+        suenos: "340px", whatsapp: "150px",
         "futbol-arg": "520px", "futbol-libertadores": "520px",
         "futbol-sudamericana": "520px", "futbol-laliga": "520px",
         "futbol-premier": "520px", "futbol-champions": "520px",
         "futbol-col": "520px", "futbol-chi": "520px", "futbol-uru": "520px",
         "futbol-mex": "520px", "futbol-concacaf": "520px",
+        "futbol-per": "520px", "futbol-par": "520px", "futbol-ecu": "520px",
+        "futbol-ita": "520px", "futbol-ger": "520px", "futbol-fra": "520px",
         "dolar-co": "260px", "conversor-co": "250px", "feriados-co": "340px",
         "dolar-cl": "260px", "conversor-cl": "250px", "feriados-cl": "340px",
         "dolar-uy": "260px", "conversor-uy": "250px", "feriados-uy": "340px",
         "dolar-mx": "200px", "conversor-mx": "250px", "feriados-mx": "340px", "sismos-mx": "360px",
-        nba: "520px", f1: "340px", tenis: "360px"
+        "cambio-pe": "240px", "feriados-pe": "340px",
+        "cambio-py": "240px", "feriados-py": "340px",
+        "cambio-ec": "240px", "feriados-ec": "340px",
+        "cambio-es": "240px", "feriados-es": "340px",
+        nba: "520px", f1: "340px", tenis: "360px", nfl: "520px", ufc: "340px",
+        animo: "240px", devocional: "280px", biblia: "380px"
       };
       var alto = altos[tipo] || "400px";
       var firma = construirFirmaSeoHtml(tipo, "embed_iframe");
@@ -1883,6 +1976,414 @@
   }
 
   cargarSismosMx();
+
+  // ===== Feriados adicionales (PE, PY, EC, ES) =====
+  [
+    { id: "pe", cc: "PE", locale: "es-PE" },
+    { id: "py", cc: "PY", locale: "es-PY" },
+    { id: "ec", cc: "EC", locale: "es-EC" },
+    { id: "es", cc: "ES", locale: "es-ES" }
+  ].forEach(cargarFeriadosNager);
+
+  // ===== Tipo de Cambio Internacional (open.er-api.com · CORS abierto) =====
+  var erRatesCache = null;
+  function obtenerTasasEr() {
+    if (!erRatesCache) {
+      erRatesCache = fetch("https://open.er-api.com/v6/latest/USD")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    }
+    return erRatesCache;
+  }
+
+  function inicializarCambiosEr() {
+    var configs = [
+      { id: "pe", base: "PEN", items: [["USD", "Dólar (USD)"], ["EUR", "Euro (EUR)"], ["BRL", "Real (BRL)"], ["ARS", "Peso Arg (ARS)"]], dec: 2 },
+      { id: "py", base: "PYG", items: [["USD", "Dólar (USD)"], ["EUR", "Euro (EUR)"], ["BRL", "Real (BRL)"], ["ARS", "Peso Arg (ARS)"]], dec: 0 },
+      { id: "ec", base: "USD", items: [["EUR", "Euro (EUR)"], ["COP", "Peso Col (COP)"], ["PEN", "Sol Perú (PEN)"], ["MXN", "Peso Mex (MXN)"]], dec: 2 },
+      { id: "es", base: "EUR", items: [["USD", "Dólar (USD)"], ["GBP", "Libra (GBP)"], ["ARS", "Peso Arg (ARS)"], ["MXN", "Peso Mex (MXN)"]], dec: 2 }
+    ];
+
+    var activos = configs.filter(function (c) {
+      var k = "cambio-" + c.id;
+      return root.getElementById(k + "-contenido") && (vista === "todo" || vista === k);
+    });
+    if (!activos.length) return;
+
+    obtenerTasasEr().then(function (data) {
+      var r = (data && data.rates) || {};
+      activos.forEach(function (c) {
+        var cont = root.getElementById("cambio-" + c.id + "-contenido");
+        var meta = root.getElementById("cambio-" + c.id + "-fecha");
+        var rateBase = r[c.base] || 1;
+        if (meta) meta.textContent = "Base " + c.base;
+        cont.innerHTML = c.items.map(function (it) {
+          var code = it[0];
+          var label = it[1];
+          var val = c.base === "USD" ? r[code] : (rateBase / (r[code] || 1));
+          var txt = val ? Number(val).toLocaleString("es-AR", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec }) + " " + c.base : "-";
+          if (c.base === "USD" && val) txt = Number(val).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + code;
+          return '<div class="dolar-card"><div class="dolar-nombre">' + esc(label) + '</div><div class="dolar-col"><span>Referencia</span><strong>' + esc(txt) + '</strong></div></div>';
+        }).join("");
+      });
+    }).catch(function () {
+      activos.forEach(function (c) {
+        var cont = root.getElementById("cambio-" + c.id + "-contenido");
+        if (cont) cont.innerHTML = '<div class="estado">No se pudo cargar el tipo de cambio.</div>';
+      });
+    });
+  }
+  inicializarCambiosEr();
+
+  // ===== Conversor Global (generales.html) =====
+  function inicializarConversorGlobal() {
+    var cont = root.getElementById("conversor-global-contenido");
+    var inpMonto = root.getElementById("conv-global-monto");
+    var selOrigen = root.getElementById("conv-global-origen");
+    if (!cont || !inpMonto || !selOrigen || (vista !== "todo" && vista !== "conversor-global")) return;
+
+    var rates = null;
+    var DESTS = ["USD", "EUR", "ARS", "COP", "CLP", "UYU", "MXN", "PEN", "PYG", "BRL"];
+
+    function pintar() {
+      if (!rates) return;
+      var monto = parseFloat(inpMonto.value);
+      if (isNaN(monto) || monto < 0) monto = 0;
+      var orig = selOrigen.value;
+      var rOrig = rates[orig] || 1;
+      cont.innerHTML = DESTS.filter(function (d) { return d !== orig && rates[d]; }).slice(0, 6).map(function (d) {
+        var res = (monto / rOrig) * rates[d];
+        var dec = (d === "PYG" || d === "COP" || d === "CLP") ? 0 : 2;
+        var txt = res.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + " " + d;
+        return '<div class="dolar-card"><div class="dolar-nombre">' + esc(d) + '</div><div class="dolar-col"><span>Equivale</span><strong>' + esc(txt) + '</strong></div></div>';
+      }).join("");
+    }
+
+    inpMonto.addEventListener("input", pintar);
+    selOrigen.addEventListener("change", pintar);
+
+    obtenerTasasEr().then(function (data) {
+      rates = (data && data.rates) || null;
+      if (!rates) throw new Error("Sin tasas");
+      pintar();
+    }).catch(function () {
+      cont.innerHTML = '<div class="estado">No se pudo cargar el conversor global.</div>';
+    });
+  }
+  inicializarConversorGlobal();
+
+  // ===== Calidad del Aire e Índice UV (Open-Meteo) =====
+  var aireCiudadActual = getOpt("ciudad") || "Buenos Aires";
+  function inicializarAireUv() {
+    var cont = root.getElementById("aire-uv-resultado");
+    var form = root.getElementById("form-aire-uv");
+    var inp = root.getElementById("input-aire-ciudad");
+    var meta = root.getElementById("aire-uv-meta");
+    if (!cont || (vista !== "todo" && vista !== "aire-uv")) return;
+    if (inp) inp.value = aireCiudadActual;
+
+    function cargar(q) {
+      cont.innerHTML = '<div class="estado">Consultando aire y UV de ' + esc(q) + '...</div>';
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
+        .then(function (r) { return r.json(); })
+        .then(function (geo) {
+          var l = geo && geo.results && geo.results[0];
+          if (!l) throw new Error("NO_FOUND");
+          aireCiudadActual = l.name || q;
+          if (meta) meta.textContent = [l.name, l.country].filter(Boolean).join(", ");
+          return fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + encodeURIComponent(l.latitude) +
+            "&longitude=" + encodeURIComponent(l.longitude) + "&current=uv_index,pm2_5,european_aqi");
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var c = d && d.current;
+          if (!c) throw new Error("Sin datos");
+          var aqi = c.european_aqi != null ? c.european_aqi : "-";
+          var aqiTxt = aqi <= 20 ? "Excelente" : (aqi <= 40 ? "Buena" : (aqi <= 60 ? "Moderada" : "Alta"));
+          var uv = c.uv_index != null ? Number(c.uv_index).toFixed(1) : "-";
+          var uvTxt = uv < 3 ? "Bajo" : (uv < 6 ? "Moderado" : (uv < 8 ? "Alto" : "Muy alto"));
+          var pm = c.pm2_5 != null ? Number(c.pm2_5).toFixed(1) + " µg/m³" : "-";
+          cont.innerHTML =
+            '<div class="dolar-card"><div class="dolar-nombre">Calidad del Aire (AQI)</div><div class="dolar-col"><span>' + esc(aqiTxt) + '</span><strong>' + esc(aqi) + '</strong></div></div>' +
+            '<div class="dolar-card"><div class="dolar-nombre">Índice UV</div><div class="dolar-col"><span>' + esc(uvTxt) + '</span><strong>' + esc(uv) + '</strong></div></div>' +
+            '<div class="dolar-card"><div class="dolar-nombre">Partículas PM2.5</div><div class="dolar-col"><span>Actual</span><strong>' + esc(pm) + '</strong></div></div>';
+        })
+        .catch(function () {
+          cont.innerHTML = '<div class="estado">No se pudo cargar la calidad del aire.</div>';
+        });
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (inp) cargar(inp.value); });
+    cargar(aireCiudadActual);
+  }
+  inicializarAireUv();
+
+  // ===== Salida del Sol y Fase Lunar =====
+  var solCiudadActual = getOpt("ciudad") || "Buenos Aires";
+  function inicializarSolLuna() {
+    var cont = root.getElementById("sol-luna-resultado");
+    var form = root.getElementById("form-sol-luna");
+    var inp = root.getElementById("input-sol-ciudad");
+    var meta = root.getElementById("sol-luna-meta");
+    if (!cont || (vista !== "todo" && vista !== "sol-luna")) return;
+    if (inp) inp.value = solCiudadActual;
+
+    function faseLunar() {
+      var ref = new Date("2026-01-18T19:52:00Z").getTime();
+      var ciclo = 29.53058867 * 86400000;
+      var f = ((Date.now() - ref) % ciclo + ciclo) % ciclo / ciclo;
+      if (f < 0.06 || f >= 0.94) return "🌑 Luna Nueva";
+      if (f < 0.22) return "🌒 Creciente";
+      if (f < 0.28) return "🌓 Cuarto Creciente";
+      if (f < 0.44) return "🌔 Gibosa Creciente";
+      if (f < 0.56) return "🌕 Luna Llena";
+      if (f < 0.72) return "🌖 Gibosa Menguante";
+      if (f < 0.78) return "🌗 Cuarto Menguante";
+      return "🌘 Menguante";
+    }
+
+    function cargar(q) {
+      cont.innerHTML = '<div class="estado">Calculando sol y luna de ' + esc(q) + '...</div>';
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=es&format=json")
+        .then(function (r) { return r.json(); })
+        .then(function (geo) {
+          var l = geo && geo.results && geo.results[0];
+          if (!l) throw new Error("NO_FOUND");
+          solCiudadActual = l.name || q;
+          if (meta) meta.textContent = [l.name, l.country].filter(Boolean).join(", ");
+          return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(l.latitude) +
+            "&longitude=" + encodeURIComponent(l.longitude) + "&daily=sunrise,sunset&forecast_days=1&timezone=auto");
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var sr = d && d.daily && d.daily.sunrise && d.daily.sunrise[0];
+          var ss = d && d.daily && d.daily.sunset && d.daily.sunset[0];
+          var hSr = sr ? sr.slice(11, 16) + " hs" : "-";
+          var hSs = ss ? ss.slice(11, 16) + " hs" : "-";
+          cont.innerHTML =
+            '<div class="dolar-card"><div class="dolar-nombre">🌅 Amanecer</div><div class="dolar-col"><span>Hoy</span><strong>' + esc(hSr) + '</strong></div></div>' +
+            '<div class="dolar-card"><div class="dolar-nombre">🌇 Atardecer</div><div class="dolar-col"><span>Hoy</span><strong>' + esc(hSs) + '</strong></div></div>' +
+            '<div class="dolar-card"><div class="dolar-nombre">🌙 Fase Lunar</div><div class="dolar-col"><span>Actual</span><strong>' + esc(faseLunar()) + '</strong></div></div>';
+        })
+        .catch(function () {
+          cont.innerHTML = '<div class="estado">No se pudieron cargar los datos solares.</div>';
+        });
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (inp) cargar(inp.value); });
+    cargar(solCiudadActual);
+  }
+  inicializarSolLuna();
+
+  // ===== Significado de los Sueños (Quiniela 00-99) =====
+  function inicializarSuenos() {
+    var cont = root.getElementById("suenos-contenido");
+    var inp = root.getElementById("input-suenos");
+    if (!cont || (vista !== "todo" && vista !== "suenos")) return;
+
+    var SUENOS = [
+      ["00","Huevos"],["01","Agua"],["02","Niño"],["03","San Cono"],["04","La Cama"],["05","Gato"],["06","Perro"],["07","Revólver"],["08","Incendio"],["09","Arroyo"],
+      ["10","La Leche"],["11","Palito"],["12","Soldado"],["13","La Yeta"],["14","Borracho"],["15","Niña Bonita"],["16","Anillo"],["17","Desgracia"],["18","Sangre"],["19","Pescado"],
+      ["20","La Fiesta"],["21","La Mujer"],["22","El Loco"],["23","Cocinero"],["24","Caballo"],["25","Gallina"],["26","La Misa"],["27","El Peine"],["28","El Cerro"],["29","San Pedro"],
+      ["30","Santa Rosa"],["31","La Luz"],["32","Dinero"],["33","Cristo"],["34","Cabeza"],["35","Pajarito"],["36","Manteca"],["37","Dentista"],["38","Piedras"],["39","Lluvia"],
+      ["40","Cura"],["41","Cucho"],["42","Zapatilla"],["43","Balcón"],["44","La Cárcel"],["45","El Vino"],["46","Tomates"],["47","Muerto"],["48","Muerto que habla"],["49","La Carne"],
+      ["50","El Pan"],["51","Serrucho"],["52","Madre"],["53","El Barco"],["54","La Vaca"],["55","Los Gallegos"],["56","La Caída"],["57","Jorobado"],["58","Ahogado"],["59","Planta"],
+      ["60","Virgen"],["61","Escopeta"],["62","Inundación"],["63","Casamiento"],["64","Llanto"],["65","Cazador"],["66","Lombrices"],["67","Víbora"],["68","Sobrinos"],["69","Vicios"],
+      ["70","Muerto sueño"],["71","Excremento"],["72","Sorpresa"],["73","Hospital"],["74","Negros"],["75","Payaso"],["76","Llamas"],["77","Las Piernas"],["78","Ramera"],["79","Ladrón"],
+      ["80","La Bocha"],["81","Flores"],["82","Pelea"],["83","Mal Tiempo"],["84","Iglesia"],["85","Linterna"],["86","Humo"],["87","Piojos"],["88","El Papa"],["89","La Rata"],
+      ["90","El Miedo"],["91","Excusado"],["92","Médico"],["93","Enamorado"],["94","Cementerio"],["95","Anteojos"],["96","Marido"],["97","La Mesa"],["98","Lavandera"],["99","Hermanos"]
+    ];
+
+    function pintar(filtro) {
+      var q = String(filtro || "").trim().toLowerCase();
+      var lista = q
+        ? SUENOS.filter(function (s) { return s[0].indexOf(q) !== -1 || s[1].toLowerCase().indexOf(q) !== -1; })
+        : SUENOS.slice(0, 12);
+      cont.innerHTML = lista.length
+        ? lista.slice(0, 12).map(function (s) {
+            return '<div class="dolar-card"><div class="dolar-nombre">N° ' + esc(s[0]) + '</div><div class="dolar-col"><span>Significado</span><strong>' + esc(s[1]) + '</strong></div></div>';
+          }).join("")
+        : '<div class="estado">No encontramos coincidencias para "' + esc(q) + '".</div>';
+    }
+
+    if (inp) inp.addEventListener("input", function () { pintar(inp.value); });
+    pintar("");
+  }
+  inicializarSuenos();
+
+  // ===== Botón Pedí tu Tema por WhatsApp =====
+  var waTelActual = getOpt("tel") || "5491100000000";
+  var waMsgActual = getOpt("msg") || "¡Hola! Quiero pedir un tema musical en la radio.";
+  var waBtnActual = getOpt("btn") || "💬 Enviar mensaje por WhatsApp";
+
+  function inicializarWhatsapp() {
+    var cont = root.getElementById("whatsapp-resultado");
+    var form = root.getElementById("form-whatsapp");
+    var inpTel = root.getElementById("input-wa-tel");
+    var inpMsg = root.getElementById("input-wa-msg");
+    var inpBtn = root.getElementById("input-wa-btn");
+    if (!cont || (vista !== "todo" && vista !== "whatsapp")) return;
+
+    if (inpTel) inpTel.value = waTelActual;
+    if (inpMsg) inpMsg.value = waMsgActual;
+    if (inpBtn) inpBtn.value = waBtnActual;
+
+    function pintar() {
+      var tel = String(waTelActual).replace(/\D/g, "");
+      var href = "https://wa.me/" + encodeURIComponent(tel) + "?text=" + encodeURIComponent(waMsgActual);
+      cont.innerHTML = '<div style="text-align:center;padding:8px 0;">' +
+        '<a href="' + esc(href) + '" target="_blank" rel="noopener" class="home-cta" style="background:#16A34A;">' + esc(waBtnActual) + '</a>' +
+      '</div>';
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (inpTel && inpTel.value.trim()) waTelActual = inpTel.value.trim();
+        if (inpMsg && inpMsg.value.trim()) waMsgActual = inpMsg.value.trim();
+        if (inpBtn && inpBtn.value.trim()) waBtnActual = inpBtn.value.trim();
+        pintar();
+      });
+    }
+    pintar();
+  }
+  inicializarWhatsapp();
+
+  // ===== NFL y UFC (deportes.html) =====
+  var widgetNfl = root.getElementById("widget-nfl");
+  if (widgetNfl) {
+    inicializarTabsWidget(widgetNfl);
+    if (vista === "todo" || vista === "nfl") {
+      cargarPartidos("nfl", root.getElementById("nfl-partidos"), "football");
+      cargarTabla("nfl", root.getElementById("nfl-tabla"), "football");
+    }
+  }
+
+  function cargarUfc() {
+    var cont = root.getElementById("ufc-contenido");
+    var meta = root.getElementById("ufc-meta");
+    if (!cont || (vista !== "todo" && vista !== "ufc")) return;
+
+    fetch("https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var ev = data && data.events && data.events[0];
+        if (!ev) { cont.innerHTML = '<div class="estado">Sin cartelera UFC disponible ahora.</div>'; return; }
+        if (meta) meta.innerHTML = textoEstado(ev.status, ev.date);
+        var comps = (ev.competitions || []).slice(0, 6);
+        cont.innerHTML = '<div class="dolar-nombre" style="margin-bottom:10px;">🥊 ' + esc(ev.name || "UFC") + '</div>' +
+          '<div class="grilla-partidos">' + comps.map(function (c) {
+            var cs = c.competitors || [];
+            var filas = cs.slice(0, 2).map(function (p) {
+              var n = (p.athlete && p.athlete.displayName) || "Peleador";
+              var cls = p.winner ? "equipo-nombre ganador" : "equipo-nombre";
+              return '<div class="equipo-fila"><div class="equipo-info"><span class="' + cls + '">' + esc(n) + '</span></div>' +
+                '<span class="widget-meta">' + (p.winner ? "🏆" : "") + '</span></div>';
+            }).join("");
+            return '<article class="partido"><div class="partido-estado">' + textoEstado(c.status, c.date) + '</div>' + filas + '</article>';
+          }).join("") + '</div>';
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudo cargar UFC.</div>';
+      });
+  }
+  cargarUfc();
+
+  // ===== Widgets Cristianos Nuevos: Tu Momento, Devocional, Lector Biblia =====
+  var animoActual = getOpt("animo") || "ansioso";
+  function inicializarAnimo() {
+    var cont = root.getElementById("animo-contenido");
+    var sel = root.getElementById("select-animo");
+    if (!cont || (vista !== "todo" && vista !== "animo")) return;
+
+    var ANIMOS = {
+      ansioso: { t: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.", ref: "Filipenses 4:6" },
+      triste: { t: "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.", ref: "Salmos 34:18" },
+      "sin-fuerzas": { t: "El da esfuerzo al cansado, y multiplica las fuerzas al que no tiene ningunas.", ref: "Isaías 40:29" },
+      agradecido: { t: "Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.", ref: "1 Tesalonicenses 5:18" },
+      paz: { t: "La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.", ref: "Juan 14:27" },
+      dudas: { t: "Y si alguno de vosotros tiene falta de sabiduría, pídala a Dios, el cual da a todos abundantemente y sin reproche, y le será dada.", ref: "Santiago 1:5" }
+    };
+
+    if (sel) {
+      if (ANIMOS[animoActual]) sel.value = animoActual;
+      sel.addEventListener("change", function () { animoActual = sel.value; pintar(); });
+    }
+    function pintar() {
+      var a = ANIMOS[animoActual] || ANIMOS.ansioso;
+      cont.innerHTML = '<blockquote class="salmo-cita">“' + esc(a.t) + '”</blockquote>' +
+        '<div class="salmo-ref">' + esc(a.ref) + ' · Reina-Valera 1960</div>';
+    }
+    pintar();
+  }
+  inicializarAnimo();
+
+  function cargarDevocional() {
+    var cont = root.getElementById("devocional-contenido");
+    var meta = root.getElementById("devocional-fecha");
+    if (!cont || (vista !== "todo" && vista !== "devocional")) return;
+    if (meta) meta.textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    var DEVOS = [
+      { titulo: "Confiar en medio de la tormenta", ref: "Marcos 4:39", vers: "Y levantándose, reprendió al viento, y dijo al mar: Calla, enmudece.", reflex: "Aunque el viento parezca fuerte, la voz de Jesús sigue teniendo la última palabra sobre tu día. Descansá en Su cuidado." },
+      { titulo: "Un paso a la vez", ref: "Salmos 119:105", vers: "Lámpara es a mis pies tu palabra, y lumbrera a mi camino.", reflex: "Dios no siempre muestra todo el mapa, pero sí ilumina el próximo paso. Hoy caminá con fe en Su dirección." },
+      { titulo: "Fuerzas renovadas cada mañana", ref: "Lamentaciones 3:22-23", vers: "Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana.", reflex: "Cada amanecer es una oportunidad nueva que Dios te regala. Dejá atrás el peso de ayer." },
+      { titulo: "Propósito en cada detalle", ref: "Romanos 8:28", vers: "Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien.", reflex: "Nada en tu vida es casualidad. Incluso las esperas están siendo usadas para formar tu carácter y bendecirte." },
+      { titulo: "Paz que guarda el corazón", ref: "Filipenses 4:7", vers: "Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos.", reflex: "Cuando entregás tus cargas en oración, Dios mismo se encarga de custodiar tu mente y tu tranquilidad." }
+    ];
+    var d = DEVOS[diaDelAnio() % DEVOS.length];
+    cont.innerHTML = '<div class="horo-card">' +
+      '<div class="dolar-nombre" style="margin-bottom:6px;">🌅 ' + esc(d.titulo) + '</div>' +
+      '<blockquote class="salmo-cita" style="margin-bottom:8px;">“' + esc(d.vers) + '”</blockquote>' +
+      '<p class="horo-texto">' + esc(d.reflex) + '</p>' +
+      '<div class="salmo-ref">' + esc(d.ref) + ' · Reina-Valera 1960</div>' +
+    '</div>';
+  }
+  cargarDevocional();
+
+  var bibliaLibroActual = getOpt("libro") || "19";
+  var bibliaCapActual = getOpt("cap") || "23";
+  function inicializarBiblia() {
+    var cont = root.getElementById("biblia-contenido");
+    var sel = root.getElementById("select-biblia-libro");
+    var inp = root.getElementById("input-biblia-cap");
+    var btn = root.getElementById("btn-biblia-leer");
+    if (!cont || !sel || !inp || (vista !== "todo" && vista !== "biblia")) return;
+
+    var LIBROS = [
+      [1,"Génesis",50],[19,"Salmos",150],[20,"Proverbios",31],[23,"Isaías",66],
+      [40,"Mateo",28],[41,"Marcos",16],[42,"Lucas",24],[43,"Juan",21],
+      [44,"Hechos",28],[45,"Romanos",16],[49,"Efesios",6],[50,"Filipenses",4],
+      [59,"Santiago",5],[66,"Apocalipsis",22]
+    ];
+
+    sel.innerHTML = LIBROS.map(function (b) {
+      return '<option value="' + b[0] + '">' + esc(b[1]) + '</option>';
+    }).join("");
+    sel.value = String(bibliaLibroActual);
+    inp.value = String(bibliaCapActual);
+
+    function cargar() {
+      bibliaLibroActual = sel.value || "19";
+      bibliaCapActual = String(Math.max(1, parseInt(inp.value, 10) || 1));
+      cont.innerHTML = '<div class="estado">Cargando texto bíblico...</div>';
+      fetch("https://bolls.life/get-text/RV1960/" + encodeURIComponent(bibliaLibroActual) + "/" + encodeURIComponent(bibliaCapActual) + "/")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP"); return r.json(); })
+        .then(function (versos) {
+          if (!Array.isArray(versos) || !versos.length) throw new Error("Sin versos");
+          cont.innerHTML = versos.map(function (v) {
+            return '<p style="font-size:.88rem;margin-bottom:6px;line-height:1.55;"><strong>' + esc(v.verse) + '.</strong> ' + esc(limpiarHtml(v.text)) + '</p>';
+          }).join("");
+        })
+        .catch(function () {
+          cont.innerHTML = '<div class="estado">No se encontró ese capítulo en Reina-Valera 1960.</div>';
+        });
+    }
+
+    if (btn) btn.addEventListener("click", cargar);
+    sel.addEventListener("change", function () { inp.value = "1"; cargar(); });
+    cargar();
+  }
+  inicializarBiblia();
   }
 
   window.RadioNubeWidgets = { init: init };
