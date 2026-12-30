@@ -57,6 +57,8 @@
         <a href="#widget-conversor-global">🌍 Conversor</a>
         <a href="#widget-suenos">🔢 Sueños</a>
         <a href="#widget-whatsapp">💬 WhatsApp</a>
+        <a href="#widget-cuenta-regresiva">⏱️ Cuenta Regresiva</a>
+        <a href="#widget-qr">📲 Código QR</a>
       </nav>
     </div>
   </header>
@@ -313,6 +315,38 @@
           <button type="submit">Actualizar</button>
         </form>
         <div id="whatsapp-resultado"></div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-cuenta-regresiva">
+      <header class="widget-head">
+        <div class="widget-titulo">⏱️ Cuenta Regresiva a Evento</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="cuenta-regresiva">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-evento">
+          <input type="text" id="input-evento-titulo" placeholder="Nombre del evento (ej: Año Nuevo 2027)" required>
+          <input type="datetime-local" id="input-evento-fecha" required>
+          <button type="submit">Actualizar</button>
+        </form>
+        <div id="evento-resultado"></div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-qr">
+      <header class="widget-head">
+        <div class="widget-titulo">📲 Generador de Código QR</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="qr">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles" style="margin-bottom:14px;">
+          <input type="text" id="input-qr-texto" value="https://widgets.radionube.online" placeholder="Pegá una URL o texto para generar el QR" style="flex:1;min-width:220px;">
+        </div>
+        <div id="qr-resultado" style="text-align:center;"></div>
       </div>
     </section>
 

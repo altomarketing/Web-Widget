@@ -64,6 +64,13 @@
     "conversor-global": "widget-conversor-global",
     suenos: "widget-suenos",
     whatsapp: "widget-whatsapp",
+    "cuenta-regresiva": "widget-cuenta-regresiva",
+    qr: "widget-qr",
+    "plazo-fijo": "widget-plazo-fijo",
+    emergencias: "widget-emergencias",
+    "agenda-futbol": "widget-agenda-futbol",
+    "trivia-biblica": "widget-trivia-biblica",
+    himno: "widget-himno",
     "futbol-arg": "widget-futbol-arg",
     "futbol-libertadores": "widget-futbol-libertadores",
     "futbol-sudamericana": "widget-futbol-sudamericana",
@@ -137,6 +144,13 @@
     "conversor-global": "generales.html",
     suenos: "generales.html",
     whatsapp: "generales.html",
+    "cuenta-regresiva": "generales.html",
+    qr: "generales.html",
+    "plazo-fijo": "argentina.html",
+    emergencias: "argentina.html",
+    "agenda-futbol": "deportes.html",
+    "trivia-biblica": "cristiano.html",
+    himno: "cristiano.html",
     "futbol-arg": "deportes.html",
     "futbol-libertadores": "deportes.html",
     "futbol-sudamericana": "deportes.html",
@@ -590,6 +604,11 @@
       o.libro = bibliaLibroActual;
       o.cap = bibliaCapActual;
     }
+    if (tipo === "cuenta-regresiva") {
+      o.titulo = eventoTituloActual;
+      o.fecha = eventoFechaActual;
+    }
+    if (tipo === "qr") o.texto = qrTextoActual;
     if (tipo === "culto") {
       o.titulo = cultoTituloActual;
       o.dia = String(cultoDiaActual);
@@ -627,6 +646,13 @@
     "conversor-global": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     suenos: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     whatsapp: { path: "/apps", title: "RadioNube - Apps Móviles y Streaming para Radios Online" },
+    "cuenta-regresiva": { path: "/", title: "RadioNube - Streaming, Apps y Páginas Web para Radios" },
+    qr: { path: "/", title: "RadioNube - Streaming, Apps y Páginas Web para Radios" },
+    "plazo-fijo": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    emergencias: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "agenda-futbol": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
+    "trivia-biblica": { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
+    himno: { path: "/radio-planes-de-streaming", title: "RadioNube - Streaming HD y AutoDJ 24/7 para Radios e Iglesias" },
     efemerides: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "futbol-arg": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
     "futbol-libertadores": { path: "/webs", title: "RadioNube - Portales Deportivos y Streaming para Radios" },
@@ -748,6 +774,9 @@
         horoscopo: "310px", radio: "180px",
         "aire-uv": "220px", "sol-luna": "220px", "conversor-global": "300px",
         suenos: "340px", whatsapp: "150px",
+        "cuenta-regresiva": "210px", qr: "270px",
+        "plazo-fijo": "300px", emergencias: "240px", "agenda-futbol": "420px",
+        "trivia-biblica": "290px", himno: "320px",
         "futbol-arg": "520px", "futbol-libertadores": "520px",
         "futbol-sudamericana": "520px", "futbol-laliga": "520px",
         "futbol-premier": "520px", "futbol-champions": "520px",
@@ -2384,6 +2413,224 @@
     cargar();
   }
   inicializarBiblia();
+
+  // ===== Cuenta Regresiva a Evento =====
+  var anioSig = new Date().getFullYear() + 1;
+  var eventoTituloActual = getOpt("titulo") || ("Año Nuevo " + anioSig);
+  var eventoFechaActual = getOpt("fecha") || (anioSig + "-01-01T00:00");
+
+  function inicializarEvento() {
+    var cont = root.getElementById("evento-resultado");
+    var form = root.getElementById("form-evento");
+    var inpTit = root.getElementById("input-evento-titulo");
+    var inpFec = root.getElementById("input-evento-fecha");
+    if (!cont || (vista !== "todo" && vista !== "cuenta-regresiva")) return;
+
+    if (inpTit) inpTit.value = eventoTituloActual;
+    if (inpFec) inpFec.value = eventoFechaActual;
+
+    function pintar() {
+      var target = new Date(eventoFechaActual);
+      if (isNaN(target.getTime())) {
+        cont.innerHTML = '<div class="estado">Fecha inválida.</div>';
+        return;
+      }
+      var ms = Math.max(0, target.getTime() - Date.now());
+      var d = Math.floor(ms / 86400000);
+      var h = Math.floor((ms % 86400000) / 3600000);
+      var m = Math.floor((ms % 3600000) / 60000);
+      var s = Math.floor((ms % 60000) / 1000);
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      cont.innerHTML = '<div class="reloj-box">' +
+        '<div class="dolar-nombre" style="margin-bottom:4px;">⏱️ ' + esc(eventoTituloActual) + '</div>' +
+        '<div class="reloj-hora">' + (ms === 0 ? "¡Llegó el momento!" : (d + "d " + pad(h) + ":" + pad(m) + ":" + pad(s))) + '</div>' +
+        '<div class="reloj-tz">' + esc(target.toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" })) + '</div>' +
+      '</div>';
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (inpTit && inpTit.value.trim()) eventoTituloActual = inpTit.value.trim();
+        if (inpFec && inpFec.value) eventoFechaActual = inpFec.value;
+        pintar();
+      });
+    }
+    pintar();
+    setInterval(pintar, 1000);
+  }
+  inicializarEvento();
+
+  // ===== Generador de Código QR =====
+  var qrTextoActual = getOpt("texto") || "https://widgets.radionube.online";
+  function inicializarQr() {
+    var cont = root.getElementById("qr-resultado");
+    var inp = root.getElementById("input-qr-texto");
+    if (!cont || (vista !== "todo" && vista !== "qr")) return;
+    if (inp) inp.value = qrTextoActual;
+
+    function pintar() {
+      var val = String(qrTextoActual || "").trim() || "https://widgets.radionube.online";
+      var src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=" + encodeURIComponent(val);
+      cont.innerHTML = '<img src="' + esc(src) + '" alt="Código QR" width="160" height="160" style="border-radius:12px;border:1px solid var(--linea);background:#fff;padding:4px;">' +
+        '<div class="widget-meta" style="margin-top:8px;word-break:break-all;">' + esc(val) + '</div>';
+    }
+    if (inp) {
+      inp.addEventListener("input", function () { qrTextoActual = inp.value; pintar(); });
+    }
+    pintar();
+  }
+  inicializarQr();
+
+  // ===== Tasas de Plazo Fijo e Índice UVA (BCRA · ArgentinaDatos) =====
+  function cargarPlazoFijo() {
+    var cont = root.getElementById("plazo-fijo-contenido");
+    var meta = root.getElementById("plazo-fijo-meta");
+    if (!cont || (vista !== "todo" && vista !== "plazo-fijo")) return;
+
+    Promise.all([
+      fetch("https://api.argentinadatos.com/v1/finanzas/tasas/plazoFijo").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("https://api.argentinadatos.com/v1/finanzas/indices/uva").then(function (r) { return r.json(); }).catch(function () { return []; })
+    ]).then(function (res) {
+      var bancos = (Array.isArray(res[0]) ? res[0] : []).filter(function (b) { return b.tnaClientes > 0; })
+        .sort(function (a, b) { return b.tnaClientes - a.tnaClientes; }).slice(0, 5);
+      var uvas = Array.isArray(res[1]) ? res[1] : [];
+      var ultUva = uvas.length ? uvas[uvas.length - 1] : null;
+
+      if (meta && ultUva) meta.textContent = "UVA al " + ultUva.fecha;
+      var cards = [];
+      if (ultUva) {
+        cards.push('<div class="dolar-card"><div class="dolar-nombre">Valor UVA Hoy</div><div class="dolar-col"><span>BCRA</span><strong>$' +
+          esc(Number(ultUva.valor).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + '</strong></div></div>');
+      }
+      bancos.forEach(function (b) {
+        var tna = (Number(b.tnaClientes) * 100).toFixed(2) + "%";
+        cards.push('<div class="dolar-card"><div class="dolar-nombre">' + esc(b.entidad) + '</div><div class="dolar-col"><span>TNA 30d</span><strong>' + esc(tna) + '</strong></div></div>');
+      });
+      cont.innerHTML = cards.length ? cards.join("") : '<div class="estado">Sin datos disponibles del BCRA.</div>';
+    });
+  }
+  cargarPlazoFijo();
+
+  // ===== Teléfonos Útiles de Emergencia (AR) =====
+  function cargarEmergencias() {
+    var cont = root.getElementById("emergencias-contenido");
+    if (!cont || (vista !== "todo" && vista !== "emergencias")) return;
+    var NUMS = [
+      ["911", "Policía / Emergencias"],
+      ["107", "Ambulancia / SAME"],
+      ["100", "Bomberos"],
+      ["103", "Defensa Civil"],
+      ["144", "Violencia de Género"],
+      ["141", "Asistencia Sedronar"]
+    ];
+    cont.innerHTML = NUMS.map(function (n) {
+      return '<div class="dolar-card"><div class="dolar-nombre">' + esc(n[1]) + '</div><div class="dolar-col"><span>Línea gratuita</span><strong style="font-size:1.3rem;color:var(--acento);">' + esc(n[0]) + '</strong></div></div>';
+    }).join("");
+  }
+  cargarEmergencias();
+
+  // ===== Agenda Resumen: Partidos de Hoy (ESPN) =====
+  function cargarAgendaFutbol() {
+    var cont = root.getElementById("agenda-futbol-contenido");
+    var meta = root.getElementById("agenda-futbol-meta");
+    if (!cont || (vista !== "todo" && vista !== "agenda-futbol")) return;
+
+    var ligas = [
+      ["arg.1", "🇦🇷 Argentina"],
+      ["conmebol.libertadores", "🏆 Libertadores"],
+      ["uefa.champions", "⭐ Champions"],
+      ["esp.1", "🇪🇸 La Liga"],
+      ["eng.1", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier"]
+    ];
+    if (meta) meta.textContent = new Date().toLocaleDateString("es-AR", { weekday: "short", day: "numeric", month: "short" });
+
+    Promise.all(ligas.map(function (lg) {
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + lg[0] + "/scoreboard")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          return ((d && d.events) || []).slice(0, 3).map(function (ev) { return { liga: lg[1], ev: ev }; });
+        })
+        .catch(function () { return []; });
+    })).then(function (grupos) {
+      var todos = [].concat.apply([], grupos).slice(0, 9);
+      if (!todos.length) {
+        cont.innerHTML = '<div class="estado">No hay partidos destacados programados para hoy.</div>';
+        return;
+      }
+      cont.innerHTML = '<div class="grilla-partidos">' + todos.map(function (item) {
+        var ev = item.ev;
+        var comp = (ev.competitions && ev.competitions[0]) || {};
+        var eqs = comp.competitors || [];
+        var loc = eqs.find(function (c) { return c.homeAway === "home"; }) || eqs[0] || {};
+        var vis = eqs.find(function (c) { return c.homeAway === "away"; }) || eqs[1] || {};
+        var ini = ev.status && ev.status.type && ev.status.type.state !== "pre";
+        function row(e) {
+          var t = e.team || {};
+          return '<div class="equipo-fila"><div class="equipo-info"><span class="equipo-nombre">' +
+            esc(t.shortDisplayName || t.displayName || "Equipo") + '</span></div>' +
+            '<span class="equipo-gol">' + (ini ? esc(e.score != null ? e.score : "0") : "-") + '</span></div>';
+        }
+        return '<article class="partido"><div class="partido-estado"><span>' + esc(item.liga) + '</span>' + textoEstado(ev.status, ev.date) + '</div>' + row(loc) + row(vis) + '</article>';
+      }).join("") + '</div>';
+    });
+  }
+  cargarAgendaFutbol();
+
+  // ===== Trivia Bíblica del Día =====
+  function inicializarTrivia() {
+    var cont = root.getElementById("trivia-contenido");
+    var meta = root.getElementById("trivia-fecha");
+    if (!cont || (vista !== "todo" && vista !== "trivia-biblica")) return;
+    if (meta) meta.textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    var TRIVIAS = [
+      { p: "¿Cuántos días y noches llovió sobre la tierra durante el diluvio?", opts: ["30 días", "40 días", "70 días"], ok: 1, ref: "Génesis 7:12" },
+      { p: "¿Qué instrumento tocaba David para aliviar el espíritu de Saúl?", opts: ["Trompeta", "Flauta", "Arpa"], ok: 2, ref: "1 Samuel 16:23" },
+      { p: "¿En qué ciudad nació Jesús?", opts: ["Nazaret", "Belén", "Jerusalén"], ok: 1, ref: "Mateo 2:1" },
+      { p: "¿Quién fue arrojado al foso de los leones por orar a Dios?", opts: ["Daniel", "José", "Jonás"], ok: 0, ref: "Daniel 6:16" },
+      { p: "¿Cuál es el libro más corto del Antiguo Testamento?", opts: ["Malaquías", "Abdías", "Joel"], ok: 1, ref: "Abdías (1 capítulo)" }
+    ];
+    var q = TRIVIAS[diaDelAnio() % TRIVIAS.length];
+    cont.innerHTML = '<div class="horo-card"><div class="dolar-nombre" style="margin-bottom:10px;">' + esc(q.p) + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+      q.opts.map(function (o, i) { return '<button type="button" class="tab-btn btn-trivia-opt" data-idx="' + i + '">' + esc(o) + '</button>'; }).join("") +
+      '</div><div id="trivia-res" class="widget-meta">Elegí una respuesta</div></div>';
+
+    [].forEach.call(cont.querySelectorAll(".btn-trivia-opt"), function (b) {
+      b.addEventListener("click", function () {
+        var idx = parseInt(b.getAttribute("data-idx"), 10);
+        var res = cont.querySelector("#trivia-res");
+        if (idx === q.ok) {
+          res.innerHTML = '<strong style="color:var(--verde);">✅ ¡Correcto!</strong> · ' + esc(q.ref);
+        } else {
+          res.innerHTML = '<strong style="color:var(--rojo);">❌ Casi:</strong> la respuesta es <strong>' + esc(q.opts[q.ok]) + '</strong> · ' + esc(q.ref);
+        }
+      });
+    });
+  }
+  inicializarTrivia();
+
+  // ===== Himno Clásico del Día =====
+  function cargarHimno() {
+    var cont = root.getElementById("himno-contenido");
+    var meta = root.getElementById("himno-fecha");
+    if (!cont || (vista !== "todo" && vista !== "himno")) return;
+    if (meta) meta.textContent = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    var HIMNOS = [
+      { tit: "Sublime Gracia", autor: "John Newton (1779)", letra: "Sublime gracia del Señor, que a un infeliz salvó; yo ciego fui, mas hoy veo ya, perdido y Él me halló." },
+      { tit: "Castillo Fuerte es Nuestro Dios", autor: "Martín Lutero (1529)", letra: "Castillo fuerte es nuestro Dios, defensa y buen escudo; con Su poder nos librará en este trance agudo." },
+      { tit: "Santo, Santo, Santo", autor: "Reginald Heber (1826)", letra: "Santo, Santo, Santo, Señor Omnipotente; siempre el labio mío loores Te dará. Santo, Santo, Santo, Te adoro reverente, Dios en tres personas, bendita Trinidad." },
+      { tit: "En Jesucristo, Mártir de Paz", autor: "Anónimo / Himnario Clásico", letra: "En Jesucristo, mártir de paz, en horas negras de tempestad, hallan las almas dulce solaz, grato consuelo, felicidad." },
+      { tit: "Cerca de Ti, Señor", autor: "Sarah F. Adams (1841)", letra: "Cerca de Ti, Señor, quiero morar; Tu grande y tierno amor quiero gozar. Llena mi pobre ser, limpia mi corazón; hazme Tu rostro ver en comunión." }
+    ];
+    var h = HIMNOS[diaDelAnio() % HIMNOS.length];
+    cont.innerHTML = '<div class="horo-card"><div class="dolar-nombre" style="margin-bottom:6px;">🎶 ' + esc(h.tit) + '</div>' +
+      '<blockquote class="salmo-cita" style="margin-bottom:8px;">“' + esc(h.letra) + '”</blockquote>' +
+      '<div class="salmo-ref">' + esc(h.autor) + '</div></div>';
+  }
+  cargarHimno();
   }
 
   window.RadioNubeWidgets = { init: init };

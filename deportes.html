@@ -44,6 +44,7 @@
         <a href="espana.html">🇪🇸 España</a>
       </nav>
       <nav class="nav-anclas" data-seccion="Deportes" aria-label="Ir a widget">
+        <a href="#widget-agenda-futbol">📅 Partidos de Hoy</a>
         <a href="#widget-futbol-arg">🇦🇷 Liga Profesional</a>
         <a href="#widget-futbol-col">🇨🇴 Liga BetPlay</a>
         <a href="#widget-futbol-chi">🇨🇱 Primera Chile</a>
@@ -76,6 +77,22 @@
   </div>
 
   <div class="contenedor">
+    <!-- Agenda Resumen: Partidos de Hoy -->
+    <section class="widget" id="widget-agenda-futbol">
+      <header class="widget-head">
+        <div class="widget-titulo">📅 Agenda: Partidos de Hoy (Resumen)</div>
+        <div class="controles">
+          <span class="widget-meta" id="agenda-futbol-meta">Actualizando...</span>
+          <button type="button" class="btn-copiar" data-copiar="agenda-futbol">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div id="agenda-futbol-contenido">
+          <div class="estado">Cargando agenda del día...</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Fútbol: Liga Profesional (AR) -->
     <section class="widget widget-futbol-liga" id="widget-futbol-arg" data-liga="arg.1" data-vista="futbol-arg">
       <header class="widget-head">
