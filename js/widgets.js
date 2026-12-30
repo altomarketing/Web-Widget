@@ -61,6 +61,9 @@
     radio: "widget-radio",
     "aire-uv": "widget-aire-uv",
     "sol-luna": "widget-sol-luna",
+    "cumpleanos-hoy": "widget-cumpleanos-hoy",
+    "celebraciones-hoy": "widget-celebraciones-hoy",
+    "calculadora-edad": "widget-calculadora-edad",
     "conversor-global": "widget-conversor-global",
     suenos: "widget-suenos",
     whatsapp: "widget-whatsapp",
@@ -141,6 +144,9 @@
     radio: "generales.html",
     "aire-uv": "fechas-clima.html",
     "sol-luna": "fechas-clima.html",
+    "cumpleanos-hoy": "fechas-clima.html",
+    "celebraciones-hoy": "fechas-clima.html",
+    "calculadora-edad": "fechas-clima.html",
     "conversor-global": "generales.html",
     suenos: "generales.html",
     whatsapp: "generales.html",
@@ -643,6 +649,9 @@
     "clima-5d": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "aire-uv": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     "sol-luna": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "cumpleanos-hoy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "celebraciones-hoy": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
+    "calculadora-edad": { path: "/", title: "RadioNube - Streaming, Apps y Páginas Web para Radios" },
     "conversor-global": { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     suenos: { path: "/webs", title: "RadioNube - Páginas Web y Streaming para Radios y Medios" },
     whatsapp: { path: "/apps", title: "RadioNube - Apps Móviles y Streaming para Radios Online" },
@@ -772,7 +781,8 @@
         proverbio: "230px", promesas: "240px", oracion: "230px",
         culto: "210px", lectura: "220px", frase: "210px",
         horoscopo: "310px", radio: "180px",
-        "aire-uv": "220px", "sol-luna": "220px", "conversor-global": "300px",
+        "aire-uv": "220px", "sol-luna": "220px",
+        "cumpleanos-hoy": "360px", "celebraciones-hoy": "340px", "calculadora-edad": "230px", "conversor-global": "300px",
         suenos: "340px", whatsapp: "150px",
         "cuenta-regresiva": "210px", qr: "270px",
         "plazo-fijo": "300px", emergencias: "240px", "agenda-futbol": "420px",
@@ -2631,6 +2641,156 @@
       '<div class="salmo-ref">' + esc(h.autor) + '</div></div>';
   }
   cargarHimno();
+
+  // ===== Cumpleaños de Famosos Hoy y Celebraciones (Wikipedia REST · CORS abierto) =====
+  function cargarWikiOnThisDay(tipo, contId, metaId, modo) {
+    var cont = root.getElementById(contId);
+    var meta = root.getElementById(metaId);
+    if (!cont || (vista !== "todo" && vista !== modo)) return;
+
+    var hoy = new Date();
+    var mm = String(hoy.getMonth() + 1).padStart(2, "0");
+    var dd = String(hoy.getDate()).padStart(2, "0");
+    var anioActual = hoy.getFullYear();
+    if (meta) meta.textContent = hoy.toLocaleDateString("es-AR", { day: "numeric", month: "long" });
+
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+
+    fetch("https://es.wikipedia.org/api/rest_v1/feed/onthisday/" + tipo + "/" + mm + "/" + dd,
+      ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var lista = (data && data[tipo]) || [];
+        if (tipo === "births") {
+          lista = lista.filter(function (x) { return x.year && x.year >= 1940 && x.year <= anioActual - 10; });
+          lista.sort(function (a, b) { return b.year - a.year; });
+        }
+        if (tipo === "holidays") {
+          var vistos = {};
+          var limpios = [];
+          lista.forEach(function (it) {
+            var raw = String(it.text || "").replace(/\u00a0/g, " ").trim();
+            if (!raw) return;
+            var pais = "Mundo";
+            var resto = raw;
+            var mPais = raw.match(/^([^\n:]{2,60}):\s*\n([\s\S]+)$/);
+            if (mPais) {
+              var pRaw = mPais[1].trim();
+              // Limpiar repeticion de Wikipedia ("Estados Unidos Estados Unidos" -> "Estados Unidos", "FilipinasFilipinas Filipinas" -> "Filipinas")
+              var mitad = pRaw.match(/^(.+?)\1\s+\1$/);
+              if (mitad) {
+                pais = mitad[1].trim();
+              } else {
+                var w = pRaw.split(/\s+/);
+                var half = Math.floor(w.length / 2);
+                if (w.length >= 2 && w.length % 2 === 0 && w.slice(0, half).join(" ") === w.slice(half).join(" ")) {
+                  pais = w.slice(0, half).join(" ");
+                } else {
+                  pais = w.length > 1 && w[0].indexOf(w[w.length - 1]) !== -1 ? w[w.length - 1] : pRaw;
+                }
+              }
+              resto = mPais[2].trim();
+            }
+            var primeraLinea = resto.split("\n")[0].trim();
+            var puntoIdx = primeraLinea.indexOf(".");
+            var titulo = puntoIdx > 8 ? primeraLinea.slice(0, puntoIdx + 1) : primeraLinea;
+            if (titulo.length > 110) titulo = titulo.slice(0, 107) + "...";
+            var clave = pais + "|" + titulo;
+            if (!vistos[clave]) {
+              vistos[clave] = true;
+              limpios.push({ pais: pais, titulo: titulo });
+            }
+          });
+          var top = limpios.slice(0, 6);
+          if (!top.length) {
+            cont.innerHTML = '<div class="estado">Sin celebraciones registradas para hoy.</div>';
+            return;
+          }
+          cont.innerHTML = '<div class="grilla-dolar">' + top.map(function (c) {
+            return '<div class="dolar-card">' +
+              '<div class="dolar-nombre">🎉 ' + esc(c.pais) + '</div>' +
+              '<div style="font-size:.88rem;font-weight:600;line-height:1.45;color:var(--texto);">' + esc(c.titulo) + '</div>' +
+            '</div>';
+          }).join("") + '</div>';
+          return;
+        }
+        var items = lista.slice(0, 6);
+        if (!items.length) {
+          cont.innerHTML = '<div class="estado">Sin registros disponibles para hoy.</div>';
+          return;
+        }
+        cont.innerHTML = '<div class="grilla-dolar">' + items.map(function (it) {
+          var titulo = tipo === "births" && it.year
+            ? ("🎂 " + (anioActual - it.year) + " años · " + it.year)
+            : "🎂 Hoy";
+          return '<div class="dolar-card">' +
+            '<div class="dolar-nombre">' + esc(titulo) + '</div>' +
+            '<div style="font-size:.88rem;font-weight:600;line-height:1.45;color:var(--texto);">' + esc(it.text || "") + '</div>' +
+          '</div>';
+        }).join("") + '</div>';
+      })
+      .catch(function () {
+        cont.innerHTML = '<div class="estado">No se pudo cargar la información de Wikipedia.</div>';
+      })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  cargarWikiOnThisDay("births", "cumpleanos-hoy-contenido", "cumpleanos-hoy-fecha", "cumpleanos-hoy");
+  cargarWikiOnThisDay("holidays", "celebraciones-hoy-contenido", "celebraciones-hoy-fecha", "celebraciones-hoy");
+
+  // ===== Calculadora de Edad y Próximo Cumpleaños =====
+  function inicializarCalculadoraEdad() {
+    var cont = root.getElementById("calculadora-edad-contenido");
+    var inp = root.getElementById("input-edad-fecha");
+    if (!cont || !inp || (vista !== "todo" && vista !== "calculadora-edad")) return;
+
+    function signoZodiaco(d, m) {
+      var cortes = [20, 19, 21, 20, 21, 21, 23, 23, 23, 23, 22, 22];
+      var signos = ["♑ Capricornio", "♒ Acuario", "♓ Piscis", "♈ Aries", "♉ Tauro", "♊ Géminis", "♋ Cáncer", "♌ Leo", "♍ Virgo", "♎ Libra", "♏ Escorpio", "♐ Sagitario"];
+      return d < cortes[m - 1] ? signos[m - 1] : signos[m % 12];
+    }
+
+    function pintar() {
+      var val = inp.value;
+      if (!val) return;
+      var nac = new Date(val + "T00:00:00");
+      var hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      if (isNaN(nac.getTime()) || nac > hoy) {
+        cont.innerHTML = '<div class="estado">Ingresá una fecha de nacimiento válida.</div>';
+        return;
+      }
+
+      var anios = hoy.getFullYear() - nac.getFullYear();
+      var meses = hoy.getMonth() - nac.getMonth();
+      var dias = hoy.getDate() - nac.getDate();
+      if (dias < 0) {
+        meses -= 1;
+        dias += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate();
+      }
+      if (meses < 0) {
+        anios -= 1;
+        meses += 12;
+      }
+
+      var prox = new Date(hoy.getFullYear(), nac.getMonth(), nac.getDate());
+      if (prox < hoy) prox.setFullYear(hoy.getFullYear() + 1);
+      var faltan = Math.round((prox - hoy) / 86400000);
+      var proxTxt = faltan === 0 ? "🎂 ¡Hoy es tu cumple!" : (faltan === 1 ? "Mañana" : "Faltan " + faltan + " días");
+      var signo = signoZodiaco(nac.getDate(), nac.getMonth() + 1);
+
+      cont.innerHTML =
+        '<div class="dolar-card"><div class="dolar-nombre">Edad Exacta</div><div class="dolar-col"><span>' + meses + 'm ' + dias + 'd</span><strong>' + anios + ' años</strong></div></div>' +
+        '<div class="dolar-card"><div class="dolar-nombre">Próximo Cumpleaños</div><div class="dolar-col"><span>Cuenta regresiva</span><strong>' + esc(proxTxt) + '</strong></div></div>' +
+        '<div class="dolar-card"><div class="dolar-nombre">Signo Zodiacal</div><div class="dolar-col"><span>Horóscopo</span><strong>' + esc(signo) + '</strong></div></div>';
+    }
+
+    inp.addEventListener("input", pintar);
+    inp.addEventListener("change", pintar);
+    pintar();
+  }
+  inicializarCalculadoraEdad();
   }
 
   window.RadioNubeWidgets = { init: init };

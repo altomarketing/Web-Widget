@@ -51,6 +51,9 @@
         <a href="#widget-clima-5d">📅 Clima 5 Días</a>
         <a href="#widget-aire-uv">🍃 Aire y UV</a>
         <a href="#widget-sol-luna">🌅 Sol y Luna</a>
+        <a href="#widget-cumpleanos-hoy">🎂 Cumpleaños Hoy</a>
+        <a href="#widget-celebraciones-hoy">🎉 Qué se Celebra</a>
+        <a href="#widget-calculadora-edad">🧮 Calculadora Edad</a>
       </nav>
     </div>
   </header>
@@ -165,6 +168,47 @@
         <div class="grilla-dolar" id="sol-luna-resultado">
           <div class="estado">Cargando datos astronómicos...</div>
         </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-cumpleanos-hoy">
+      <header class="widget-head">
+        <div class="widget-titulo">🎂 ¿Quién Cumple Años Hoy?</div>
+        <div class="controles">
+          <span class="widget-meta" id="cumpleanos-hoy-fecha">Hoy</span>
+          <button type="button" class="btn-copiar" data-copiar="cumpleanos-hoy">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="cumpleanos-hoy-contenido">
+        <div class="estado">Cargando cumpleaños de hoy...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-celebraciones-hoy">
+      <header class="widget-head">
+        <div class="widget-titulo">🎉 ¿Qué se Celebra Hoy? (Días Mundiales)</div>
+        <div class="controles">
+          <span class="widget-meta" id="celebraciones-hoy-fecha">Hoy</span>
+          <button type="button" class="btn-copiar" data-copiar="celebraciones-hoy">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="celebraciones-hoy-contenido">
+        <div class="estado">Cargando celebraciones de hoy...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-calculadora-edad">
+      <header class="widget-head">
+        <div class="widget-titulo">🧮 Calculadora de Edad y Próximo Cumpleaños</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="calculadora-edad">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <div class="conv-controles" style="margin-bottom:14px;">
+          <input type="date" id="input-edad-fecha" value="1990-05-15" aria-label="Fecha de nacimiento" style="flex:1;min-width:190px;">
+        </div>
+        <div class="grilla-dolar" id="calculadora-edad-contenido"></div>
       </div>
     </section>
 
