@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widgets de Clima en Vivo, Reloj Mundial, Índice UV y Fase Lunar Gratis | RadioNube</title>
+  <meta name="description" content="Widgets gratuitos de clima actual, pronóstico 5 días, reloj mundial por ciudad, calidad del aire e índice UV y salida del sol y fase lunar para radios y portales.">
+  <link rel="canonical" href="https://widgets.radionube.online/fechas-clima.html">
+  <link rel="icon" href="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://widgets.radionube.online/fechas-clima.html">
+  <meta property="og:title" content="Widgets de Clima, Reloj Mundial, UV y Sol/Luna Gratis | RadioNube">
+  <meta property="og:description" content="Copia y pega gratis en tu web el clima en vivo, pronóstico a 5 días, reloj mundial, índice UV y salida del sol.">
+  <meta property="og:image" content="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <header class="topbar-widgets">
+    <div class="topbar-inner">
+      <div class="topbar-fila">
+        <a href="index.html" class="topbar-marca" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:7px;">
+          <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="22" height="22" style="border-radius:5px;">
+          <span>Widgets en Vivo · RadioNube</span>
+        </a>
+        <nav class="nav-secciones nav-secciones-principales" aria-label="Secciones principales">
+          <a href="index.html">🏠 Inicio</a>
+          <a href="generales.html">🌐 Generales</a>
+          <a href="fechas-clima.html" class="activo">🌤️ Fechas y Clima</a>
+          <a href="deportes.html">⚽ Deportes</a>
+          <a href="cristiano.html">✝️ Cristiano</a>
+        </nav>
+      </div>
+      <nav class="nav-secciones nav-paises" aria-label="Widgets por país">
+        <a href="argentina.html">🇦🇷 Argentina</a>
+        <a href="colombia.html">🇨🇴 Colombia</a>
+        <a href="chile.html">🇨🇱 Chile</a>
+        <a href="uruguay.html">🇺🇾 Uruguay</a>
+        <a href="mexico.html">🇲🇽 México</a>
+        <a href="peru.html">🇵🇪 Perú</a>
+        <a href="paraguay.html">🇵🇾 Paraguay</a>
+        <a href="ecuador.html">🇪🇨 Ecuador</a>
+        <a href="espana.html">🇪🇸 España</a>
+      </nav>
+      <nav class="nav-anclas" data-seccion="Fechas y Clima" aria-label="Ir a widget">
+        <a href="#widget-efemerides">📅 Efemérides</a>
+        <a href="#widget-reloj">🕒 Reloj Mundial</a>
+        <a href="#widget-clima">🌤️ Clima en Vivo</a>
+        <a href="#widget-clima-5d">📅 Clima 5 Días</a>
+        <a href="#widget-aire-uv">🍃 Aire y UV</a>
+        <a href="#widget-sol-luna">🌅 Sol y Luna</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="seccion-header">
+    <h1>🌤️ Widgets de Fechas y Clima</h1>
+    <p>Reloj mundial por ciudad, clima actual, pronóstico 5 días, calidad del aire, índice UV, sol y fase lunar.</p>
+  </div>
+
+  <div class="contenedor">
+    <section class="widget" id="widget-efemerides">
+      <header class="widget-head">
+        <div class="widget-titulo">📅 Efemérides Latinas</div>
+        <div class="controles">
+          <span class="widget-meta" id="efem-fecha"></span>
+          <button type="button" class="btn-copiar" data-copiar="efemerides">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body" id="efem-contenido">
+        <div class="estado">Cargando efemérides...</div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-reloj">
+      <header class="widget-head">
+        <div class="widget-titulo">🕒 Reloj Mundial por Ciudad</div>
+        <div class="controles">
+          <button type="button" class="btn-copiar" data-copiar="reloj">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-reloj">
+          <input type="text" id="input-reloj-ciudad" placeholder="Escribí una ciudad (ej: Londres, Miami, Buenos Aires)" required>
+          <button type="submit">Generar reloj</button>
+        </form>
+        <div id="reloj-resultado">
+          <div class="estado">Cargando hora local...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-clima">
+      <header class="widget-head">
+        <div class="widget-titulo">🌤️ Clima en Vivo</div>
+        <div class="controles">
+          <span class="widget-meta" id="clima-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="clima">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-clima">
+          <input type="text" id="input-ciudad" placeholder="Escribí una ciudad (ej: Buenos Aires, Londres, Córdoba)" required>
+          <button type="submit">Generar widget</button>
+        </form>
+        <div class="clima-preview" id="clima-resultado">
+          <div class="estado">Cargando clima...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-clima-5d">
+      <header class="widget-head">
+        <div class="widget-titulo">📅 Clima Próximos 5 Días</div>
+        <div class="controles">
+          <span class="widget-meta" id="clima5d-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="clima-5d">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-clima-5d">
+          <input type="text" id="input-ciudad-5d" placeholder="Escribí una ciudad (ej: Buenos Aires, Madrid, Miami)" required>
+          <button type="submit">Ver pronóstico</button>
+        </form>
+        <div class="grilla-dolar" id="clima5d-resultado">
+          <div class="estado">Cargando pronóstico de 5 días...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-aire-uv">
+      <header class="widget-head">
+        <div class="widget-titulo">🍃 Calidad del Aire e Índice UV</div>
+        <div class="controles">
+          <span class="widget-meta" id="aire-uv-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="aire-uv">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-aire-uv">
+          <input type="text" id="input-aire-ciudad" placeholder="Escribí una ciudad (ej: Buenos Aires, Santiago, CDMX)" required>
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="grilla-dolar" id="aire-uv-resultado">
+          <div class="estado">Cargando calidad del aire...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget-sol-luna">
+      <header class="widget-head">
+        <div class="widget-titulo">🌅 Salida del Sol y Fase Lunar</div>
+        <div class="controles">
+          <span class="widget-meta" id="sol-luna-meta"></span>
+          <button type="button" class="btn-copiar" data-copiar="sol-luna">📋 Copiar código</button>
+        </div>
+      </header>
+      <div class="widget-body">
+        <form class="clima-form" id="form-sol-luna">
+          <input type="text" id="input-sol-ciudad" placeholder="Escribí una ciudad (ej: Córdoba, Bogotá, Madrid)" required>
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="grilla-dolar" id="sol-luna-resultado">
+          <div class="estado">Cargando datos astronómicos...</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer-catalogo">
+    Widgets gratuitos para diarios y emisoras por <a href="https://www.radionube.online/webs?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=fechas_clima" target="_blank" rel="noopener" title="Diseño de Páginas Web con Noticias para Radios y Medios">RadioNube.online</a> ·
+    <a href="https://www.radionube.online/radio-planes-de-streaming?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=fechas_clima" target="_blank" rel="noopener">Streaming HD</a> ·
+    <a href="https://www.radionube.online/apps?utm_source=rn_widgets&amp;utm_medium=catalog_footer&amp;utm_campaign=fechas_clima" target="_blank" rel="noopener">Apps para Radios</a>
+  </footer>
+
+  <script src="js/widgets.js"></script>
+</body>
+</html>

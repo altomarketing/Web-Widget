@@ -131,16 +131,16 @@
     oracion: "cristiano.html",
     culto: "cristiano.html",
     lectura: "cristiano.html",
-    cripto: "generales.html",
-    clima: "generales.html",
-    "clima-5d": "generales.html",
-    reloj: "generales.html",
-    efemerides: "generales.html",
+    cripto: "argentina.html",
+    clima: "fechas-clima.html",
+    "clima-5d": "fechas-clima.html",
+    reloj: "fechas-clima.html",
+    efemerides: "fechas-clima.html",
     frase: "generales.html",
     horoscopo: "generales.html",
     radio: "generales.html",
-    "aire-uv": "generales.html",
-    "sol-luna": "generales.html",
+    "aire-uv": "fechas-clima.html",
+    "sol-luna": "fechas-clima.html",
     "conversor-global": "generales.html",
     suenos: "generales.html",
     whatsapp: "generales.html",
@@ -719,12 +719,12 @@
       "?utm_source=rn_widgets&amp;utm_medium=" + esc(medium) +
       "&amp;utm_campaign=" + esc(camp);
     return (
-      '  <div style="text-align:right;font:500 11px/1.35 system-ui,-apple-system,sans-serif;margin-top:4px;opacity:.72;">\n' +
-      '    <a href="' + href + '" target="_blank" rel="noopener" title="' + esc(cfg.title) + '" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">\n' +
-      '      <img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="13" height="13" style="border-radius:3px;vertical-align:middle;">\n' +
-      '      <span>RadioNube</span>\n' +
-      '    </a>\n' +
-      '  </div>'
+      '<div style="text-align:right;font:500 11px/1.35 system-ui,-apple-system,sans-serif;margin-top:4px;opacity:.72;">' +
+      '<a href="' + href + '" target="_blank" rel="noopener" title="' + esc(cfg.title) + '" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">' +
+      '<img src="https://cdnuploads.pages.dev/uploads/logos/radionube/radionube.png" alt="RadioNube" width="13" height="13" style="border-radius:3px;vertical-align:middle;">' +
+      '<span>RadioNube</span>' +
+      '</a>' +
+      '</div>'
     );
   }
 
@@ -747,10 +747,10 @@
       }).join("");
       var firma = construirFirmaSeoHtml(tipo, "embed_script");
       var codigo =
-        '<div class="rn-widget-wrap">\n' +
-        '  <div class="rn-widget"' + attrs + '></div>\n' +
-        firma + '\n' +
-        '</div>\n' +
+        '<div class="rn-widget-wrap">' +
+        '<div class="rn-widget"' + attrs + '></div>' +
+        firma +
+        '</div>' +
         '<script src="' + dirBase + 'embed.js" async><\/script>';
       copiarAlPortapapeles(codigo).then(function () {
         feedbackCopiar(btn, "📋 Copiar Script");
@@ -798,9 +798,9 @@
       var alto = altos[tipo] || "400px";
       var firma = construirFirmaSeoHtml(tipo, "embed_iframe");
       var codigo =
-        '<div class="rn-widget-wrap">\n' +
-        '  <iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;display:block;" loading="lazy" title="Widget en vivo RadioNube"></iframe>\n' +
-        firma + '\n' +
+        '<div class="rn-widget-wrap">' +
+        '<iframe src="' + url + '" style="width:100%;height:' + alto + ';border:0;border-radius:16px;display:block;" loading="lazy" title="Widget en vivo RadioNube"></iframe>' +
+        firma +
         '</div>';
 
       copiarAlPortapapeles(codigo).then(function () {
