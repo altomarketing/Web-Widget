@@ -2791,6 +2791,21 @@
     pintar();
   }
   inicializarCalculadoraEdad();
+
+  // ===== Fecha y Reloj en Vivo en la Home =====
+  var homeRelojEl = root.getElementById("home-reloj-vivo");
+  if (homeRelojEl) {
+    var MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    function actualizarHomeReloj() {
+      var ahora = new Date();
+      var fechaTxt = ahora.getDate() + " de " + MESES_ES[ahora.getMonth()] + " " + ahora.getFullYear();
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      var horaTxt = pad(ahora.getHours()) + ":" + pad(ahora.getMinutes()) + ":" + pad(ahora.getSeconds());
+      homeRelojEl.textContent = "Generados hoy " + fechaTxt + " · son las " + horaTxt;
+    }
+    actualizarHomeReloj();
+    setInterval(actualizarHomeReloj, 1000);
+  }
   }
 
   window.RadioNubeWidgets = { init: init };
